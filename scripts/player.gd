@@ -1,12 +1,33 @@
 extends CharacterBody2D
 
 @export var speed = 400
+@export var dash_speed = 900
+var dashing = false
+var can_dash = true
 
 func get_input():
 	var input_direction = Input.get_vector("move_left","move_right",
 	"move_up","move_down")
-	velocity = input_direction * speed
+	
+	if Input.is_action_just_pressed("dash") and can_dash:
+		dashing = true
+		can_dash = false
+		$dash_timer.start()
+		$can_dash_timer.start()
+	
+	if dashing:
+		velocity = input_direction * dash_speed
+	else:
+		velocity = input_direction * speed
 	
 func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
+
+
+func _on_dash_timer_timeout() -> void:
+	dashing = false
+
+
+func _on_can_dash_timer_timeout() -> void:
+	can_dash = true

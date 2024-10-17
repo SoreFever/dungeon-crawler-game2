@@ -1,6 +1,10 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1729193149
-icon.svg::CompressedTexture2D::5249883681477244922::1728519308::1729121038::1::::<><>::
+::res://::1729195933
+icon.svg::CompressedTexture2D::5249883681477244922::1728519308::1729197246::1::::<><>::
 README.md::TextFile::-1::1728519308::0::1::::<><>::
 ::res://assets/::1729193111
-::res://scenes/::1729193149
+::res://scenes/::1729195933
+game.tscn::PackedScene::9102198524956056110::1729195933::0::1::::<><>::uid://ds2ep5qay7h6j::::res://scenes/player.tscn
+player.tscn::PackedScene::8478670691253853251::1729195933::0::1::::<><>::res://scripts/player.gd<>uid://cg2c21x4uh5i1::::res://icon.svg
+::res://scripts/::1729195933
+player.gd::GDScript::-1::1729195933::0::1::::<>CharacterBody2D<>::
