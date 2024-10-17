@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ds2ep5qay7h6j"]
+
+[ext_resource type="Texture2D" uid="uid://cg2c21x4uh5i1" path="res://icon.svg" id="1_hwe36"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vljxb"]
+size = Vector2(120, 120)
+
+[node name="Player" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_hwe36")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vljxb")
