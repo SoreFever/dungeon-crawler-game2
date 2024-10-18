@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var dash_speed = 900
 var dashing = false
 var can_dash = true
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func get_input():
 	var input_direction = Input.get_vector("move_left","move_right",
@@ -19,6 +20,17 @@ func get_input():
 		velocity = input_direction * dash_speed
 	else:
 		velocity = input_direction * speed
+	
+	if Input.is_action_pressed("move_up"):
+		animated_sprite.play("walk_up")
+	elif Input.is_action_pressed("move_down"):
+		animated_sprite.play("walk_down")
+	elif Input.is_action_pressed("move_right"):
+		animated_sprite.play("walk_right")
+	elif Input.is_action_pressed("move_left"):
+		animated_sprite.play("walk_left")
+	else:
+		animated_sprite.play("idle")
 	
 func _physics_process(delta: float) -> void:
 	get_input()
