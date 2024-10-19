@@ -5,6 +5,7 @@ extends CharacterBody2D
 var dashing = false
 var can_dash = true
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+var last_direction = Vector2(0,1)
 
 func get_input():
 	var input_direction = Input.get_vector("move_left","move_right",
@@ -23,14 +24,25 @@ func get_input():
 	
 	if Input.is_action_pressed("move_up"):
 		animated_sprite.play("walk_up")
+		last_direction = Vector2(0,-1)
 	elif Input.is_action_pressed("move_down"):
 		animated_sprite.play("walk_down")
+		last_direction = Vector2(0,1)
 	elif Input.is_action_pressed("move_right"):
 		animated_sprite.play("walk_right")
+		last_direction = Vector2(1,0)
 	elif Input.is_action_pressed("move_left"):
 		animated_sprite.play("walk_left")
+		last_direction = Vector2(-1,0)
 	else:
-		animated_sprite.play("idle")
+		if last_direction == Vector2(-1,0):
+			animated_sprite.play("idle_left")
+		elif last_direction == Vector2(1,0):
+			animated_sprite.play("idle_right")
+		elif last_direction == Vector2(0,-1):
+			animated_sprite.play("idle_up")
+		else:
+			animated_sprite.play("idle_down")
 	
 func _physics_process(delta: float) -> void:
 	get_input()
