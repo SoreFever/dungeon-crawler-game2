@@ -1,23 +1,25 @@
 extends CharacterBody2D
 class_name Obstacle
 @export var max_distance := 400.0
-@export var accel := 500.0
+@export var accel := 5000.0
 @export var vector := Vector2.ZERO
 @export var rotate_speed := 0.0
 @export var corner := 1
 @export var min_speed := 100.0
-@export var max_speed := 5000.0
-@export var this_speed := 5000.0
+@export var max_speed := 200.0
+@export var this_speed := 200.0
 # set to -1 to invert direction
 # @export var rebound := 1
 @export var y_vector := 0
 @export var x_vector := 0
+var stopped = false
 @onready var player = get_node("/root/MainScene/Player")
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# setAsteroidDirection()
+	vector = ((player.get_global_position() - position).normalized())
 	pass
 	
 	
@@ -72,9 +74,14 @@ func _physics_process(delta: float) -> void:
 	
 	# move asteroid along randomized vector
 	# velocity += (this_speed * vector * delta)
-	vector = ((player.get_global_position() - position).normalized())
-	velocity += (accel * delta * vector)
-	velocity = velocity.limit_length(this_speed)
+	
+	# if on the start cycle of the stop/start timer loop...
+	# vector is set by the start timer
+	if !(stopped):
+		velocity += (accel * delta * vector)
+		velocity = velocity.limit_length(this_speed)
+	else:
+		velocity = (0 * 0 * Vector2.ZERO)
 	# collision detection with ship
 	# move_and_slide()
 	
@@ -125,3 +132,13 @@ func _on_live_timer_timeout() -> void:
 # simulating force effect
 #func _on_rebound_timer_timeout() -> void:
 	#rebound = -1
+
+
+func _on_stop_timer_timeout() -> void:
+	stopped = true
+	$StartTimer.start(0.5)
+
+func _on_start_timer_timeout() -> void:
+	stopped = false
+	vector = ((player.get_global_position() - position).normalized())
+	$StopTimer.start(0.5)

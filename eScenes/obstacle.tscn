@@ -45,5 +45,13 @@ polygon = PackedVector2Array(0, 12, -12, 12, -12, 4, -12, 0, -12, -8, 4, -12, 12
 sprite_frames = SubResource("SpriteFrames_p5r61")
 animation = &"new_animation"
 
+[node name="StopTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="StartTimer" type="Timer" parent="."]
+
 [connection signal="timeout" from="LiveTimer" to="." method="_on_live_timer_timeout"]
 [connection signal="timeout" from="ReboundTimer" to="." method="_on_rebound_timer_timeout"]
+[connection signal="timeout" from="StopTimer" to="." method="_on_stop_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
