@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://dvpypv38oyur0"]
+
+[ext_resource type="Script" path="res://bullet.gd" id="1_36u8o"]
+[ext_resource type="Texture2D" uid="uid://vh7eudc8ausa" path="res://sg_lsr00.png" id="2_kxvm1"]
+[ext_resource type="AudioStream" uid="uid://dn1a2haiwcv2g" path="res://sfx/Pew Sound Effect.ogg" id="3_plv8l"]
+[ext_resource type="AudioStream" uid="uid://bo2hu703w6hep" path="res://sfx/Ding - SFX.ogg" id="4_4ebke"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uk8ea"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jl7jp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b5j3k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kxvm1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bullet" type="CharacterBody2D"]
+position = Vector2(417, -21)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_36u8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_uk8ea")
+
+[node name="Area2D" type="Area2D" parent="CollisionShape2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D/Area2D"]
+shape = SubResource("CircleShape2D_jl7jp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D/Area2D/CollisionShape2D"]
+position = Vector2(-2, 8)
+sprite_frames = SubResource("SpriteFrames_b5j3k")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_plv8l")
+
+[node name="HitAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_4ebke")
+
+[node name="ExpireTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="ExpireTimer" to="." method="_on_expire_timer_timeout"]
