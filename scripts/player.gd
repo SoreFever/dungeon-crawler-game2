@@ -36,13 +36,26 @@ func get_input():
 		last_direction = Vector2(-1,0)
 	else:
 		if last_direction == Vector2(-1,0):
-			animated_sprite.play("idle_left")
+			if animated_sprite.animation_finished:
+				animated_sprite.play("idle_left")
+			if Input.is_action_pressed("attack"):
+				animated_sprite.play("attack_left")
 		elif last_direction == Vector2(1,0):
-			animated_sprite.play("idle_right")
+			if animated_sprite.animation_finished:
+				animated_sprite.play("idle_right")
+			if Input.is_action_pressed("attack"):
+				animated_sprite.play("attack_right")
 		elif last_direction == Vector2(0,-1):
-			animated_sprite.play("idle_up")
-		else:
-			animated_sprite.play("idle_down")
+			if animated_sprite.animation_finished:	
+				animated_sprite.play("idle_up")
+			if Input.is_action_pressed("attack"):
+				animated_sprite.play("attack_up")
+		elif last_direction == Vector2(0,1):
+			if animated_sprite.animation_finished:
+				animated_sprite.play("idle_down")
+			if Input.is_action_pressed("attack"):
+				animated_sprite.play("attack_down")
+				animated_sprite.animation_finished
 	
 func _physics_process(delta: float) -> void:
 	get_input()
