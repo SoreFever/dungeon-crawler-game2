@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwehjxpie3cyn"
-path="res://.godot/imported/images.jpg-828aec76970545e387c8e5ec74aa0b53.ctex"
+uid="uid://c0yc3ymrvvfk4"
+path="res://.godot/imported/suguri.png-7975bf4a536f8d4856d7c0241e61bba1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images.jpg"
-dest_files=["res://.godot/imported/images.jpg-828aec76970545e387c8e5ec74aa0b53.ctex"]
+source_file="res://eAssets/suguri.png"
+dest_files=["res://.godot/imported/suguri.png-7975bf4a536f8d4856d7c0241e61bba1.ctex"]
 
 [params]
 

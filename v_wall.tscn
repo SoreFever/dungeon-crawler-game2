@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dhttjayvmx0l6"]
 
-[ext_resource type="Script" path="res://node_2d.gd" id="1_px4k4"]
-[ext_resource type="Script" path="res://area_2d.gd" id="2_3anlu"]
+[ext_resource type="Script" path="res://eScripts/node_2d.gd" id="1_px4k4"]
+[ext_resource type="Script" path="res://eScripts/area_2d.gd" id="2_3anlu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ywxn"]
 size = Vector2(573, 10)

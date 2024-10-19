@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://38j08w4xg55q"
-path="res://.godot/imported/Asteroid Brown.png-78c028467c86eb0b03964acba2ce5448.ctex"
+uid="uid://bwehjxpie3cyn"
+path="res://.godot/imported/images.jpg-34c2fac55ecc6d2b02b14db409f43dba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Asteroid Brown.png"
-dest_files=["res://.godot/imported/Asteroid Brown.png-78c028467c86eb0b03964acba2ce5448.ctex"]
+source_file="res://eAssets/images.jpg"
+dest_files=["res://.godot/imported/images.jpg-34c2fac55ecc6d2b02b14db409f43dba.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bnlxqj55gdul3"]
 
-[ext_resource type="Script" path="res://obstacle.gd" id="1_5jcqy"]
-[ext_resource type="Texture2D" uid="uid://38j08w4xg55q" path="res://Asteroid Brown.png" id="2_v8xu8"]
+[ext_resource type="Script" path="res://eScripts/obstacle.gd" id="1_5jcqy"]
+[ext_resource type="Texture2D" uid="uid://38j08w4xg55q" path="res://eAssets/Asteroid Brown.png" id="2_v8xu8"]
 [ext_resource type="AudioStream" uid="uid://bo2hu703w6hep" path="res://sfx/Ding - SFX.ogg" id="3_8q4eq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_p5r61"]
@@ -16,7 +16,7 @@ animations = [{
 }]
 
 [node name="Obstacle" type="CharacterBody2D"]
-position = Vector2(3, -170)
+position = Vector2(15, -16)
 collision_layer = 3
 collision_mask = 5
 safe_margin = 0.001

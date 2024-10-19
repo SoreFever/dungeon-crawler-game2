@@ -6,12 +6,13 @@ class_name Obstacle
 @export var rotate_speed := 0.0
 @export var corner := 1
 @export var min_speed := 100.0
-@export var max_speed := 200.0
-@export var this_speed := 0.0
+@export var max_speed := 5000.0
+@export var this_speed := 5000.0
 # set to -1 to invert direction
 # @export var rebound := 1
 @export var y_vector := 0
 @export var x_vector := 0
+@onready var player = get_node("/root/MainScene/Player")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -71,10 +72,12 @@ func _physics_process(delta: float) -> void:
 	
 	# move asteroid along randomized vector
 	# velocity += (this_speed * vector * delta)
+	vector = ((player.get_global_position() - position).normalized())
 	velocity += (accel * delta * vector)
 	velocity = velocity.limit_length(this_speed)
 	# collision detection with ship
 	# move_and_slide()
+	
 	if (move_and_slide()):
 		var collision = get_last_slide_collision()
 		if collision.get_collider().name != "Bullet":
@@ -85,7 +88,7 @@ func _physics_process(delta: float) -> void:
 			$AudioStreamPlayer2D.play(0)
 			self.visible = false
 			$CollisionPolygon2D.disabled = true
-			$CollisionPolygon2D/Area2D/CollisionPolygon2D.disabled = true
+			$Area2D/CollisionPolygon2D.disabled = true
 			
 			# increase score
 			get_node("/root/MainScene/Score").score += 1

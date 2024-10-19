@@ -1,82 +1,81 @@
-[gd_scene load_steps=37 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=36 format=3 uid="uid://b86tahgf5vrmr"]
 
-[ext_resource type="Shader" path="res://main_scene.gdshader" id="1_7qqp5"]
-[ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://images.jpg" id="2_mlilv"]
-[ext_resource type="Script" path="res://player.gd" id="2_o65qd"]
-[ext_resource type="Texture2D" uid="uid://c0yc3ymrvvfk4" path="res://suguri.png" id="3_tae6j"]
-[ext_resource type="Script" path="res://invincible_timer.gd" id="4_huoir"]
-[ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://obstacle.tscn" id="4_nlubj"]
-[ext_resource type="Script" path="res://camera_2d.gd" id="4_v7qar"]
-[ext_resource type="Script" path="res://spawn_manager.gd" id="5_5ce7h"]
-[ext_resource type="AudioStream" uid="uid://cj07mqy35v1kf" path="res://sfx/TF2_ Frying Pan Hit Sound Download.ogg" id="5_itc4a"]
-[ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://QDOfWd.png" id="7_wvv6u"]
-[ext_resource type="PackedScene" uid="uid://dvpypv38oyur0" path="res://bullet.tscn" id="8_2awer"]
-[ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="10_3pmfk"]
-[ext_resource type="Script" path="res://h_wall.gd" id="11_gxynr"]
-[ext_resource type="Script" path="res://health_bar.gd" id="12_hi5fm"]
-[ext_resource type="Script" path="res://progress_bar.gd" id="12_ykk3w"]
-[ext_resource type="Script" path="res://score.gd" id="14_l2opq"]
+[ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
+[ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
+[ext_resource type="Script" path="res://player.gd" id="3_qadi8"]
+[ext_resource type="Script" path="res://eScripts/invincible_timer.gd" id="4_xw4ld"]
+[ext_resource type="Texture2D" uid="uid://c0yc3ymrvvfk4" path="res://eAssets/suguri.png" id="5_jlc2f"]
+[ext_resource type="AudioStream" uid="uid://cj07mqy35v1kf" path="res://sfx/TF2_ Frying Pan Hit Sound Download.ogg" id="6_i2ukk"]
+[ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://eAssets/QDOfWd.png" id="7_hu6bw"]
+[ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
+[ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/obstacle.tscn" id="9_eplln"]
+[ext_resource type="Script" path="res://eScripts/spawn_manager.gd" id="10_0sk8g"]
+[ext_resource type="PackedScene" uid="uid://dvpypv38oyur0" path="res://eScenes/bullet.tscn" id="11_ty1qs"]
+[ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="12_h1ju2"]
+[ext_resource type="Script" path="res://eScripts/h_wall.gd" id="13_4gh5a"]
+[ext_resource type="Script" path="res://eScripts/health_bar.gd" id="14_yjwmw"]
+[ext_resource type="Script" path="res://eScenes/score.gd" id="16_42ad4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
-shader = ExtResource("1_7qqp5")
+shader = ExtResource("1_4bnn5")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nfoe5"]
 radius = 8.24621
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2gjhj"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(0, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tt10f"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(0, 512, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y7noc"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(256, 512, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1qoqy"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(768, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rsato"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(256, 768, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8o6oe"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(256, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6el6o"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(512, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w5tbi"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(0, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n6fpe"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(256, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6uwpt"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(512, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l0gqp"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(768, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2co5v"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(512, 512, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vv1j7"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(768, 512, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a5a7y"]
-atlas = ExtResource("3_tae6j")
+atlas = ExtResource("5_jlc2f")
 region = Rect2(0, 768, 256, 256)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gl2ch"]
@@ -181,14 +180,14 @@ offset_left = -287.0
 offset_top = -161.0
 offset_right = 290.0
 offset_bottom = 183.0
-texture = ExtResource("2_mlilv")
+texture = ExtResource("2_isrpy")
 
 [node name="Player" type="CharacterBody2D" parent="."]
-script = ExtResource("2_o65qd")
+script = ExtResource("3_qadi8")
 
 [node name="HurtTimer" type="Timer" parent="Player"]
 wait_time = 4.0
-script = ExtResource("4_huoir")
+script = ExtResource("4_xw4ld")
 
 [node name="InvincibleTimer" type="Timer" parent="Player"]
 
@@ -206,22 +205,22 @@ animation = &"idle"
 shape = SubResource("CircleShape2D_r4l6p")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player"]
-stream = ExtResource("5_itc4a")
+stream = ExtResource("6_i2ukk")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Player"]
 emitting = false
 amount = 2
-texture = ExtResource("7_wvv6u")
+texture = ExtResource("7_hu6bw")
 
 [node name="DeadTimer" type="Timer" parent="Player"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 ignore_rotation = false
 zoom = Vector2(2, 2)
-script = ExtResource("4_v7qar")
+script = ExtResource("8_kwalt")
 
-[node name="Obstacle" parent="." instance=ExtResource("4_nlubj")]
-position = Vector2(1, -169)
+[node name="Obstacle" parent="." instance=ExtResource("9_eplln")]
+position = Vector2(52, -33)
 collision_layer = 7
 
 [node name="LifeTimer" type="Timer" parent="Obstacle"]
@@ -230,21 +229,21 @@ autostart = true
 [node name="ActiveTimer" type="Timer" parent="Obstacle"]
 
 [node name="SpawnManager" type="Node" parent="." node_paths=PackedStringArray("target_node")]
-script = ExtResource("5_5ce7h")
-obstacle_scene = ExtResource("4_nlubj")
-obstacle_scene_two = ExtResource("8_2awer")
+script = ExtResource("10_0sk8g")
+obstacle_scene = ExtResource("9_eplln")
+obstacle_scene_two = ExtResource("11_ty1qs")
 target_node = NodePath("..")
 
-[node name="Bullet" parent="." instance=ExtResource("8_2awer")]
+[node name="Bullet" parent="." instance=ExtResource("11_ty1qs")]
 position = Vector2(341, 4)
 collision_layer = 0
 collision_mask = 0
 safe_margin = 6.999
 
-[node name="VWall" parent="." instance=ExtResource("10_3pmfk")]
+[node name="VWall" parent="." instance=ExtResource("12_h1ju2")]
 
 [node name="HWall" type="Node2D" parent="."]
-script = ExtResource("11_gxynr")
+script = ExtResource("13_4gh5a")
 
 [node name="Area2D" type="Area2D" parent="HWall"]
 
@@ -257,7 +256,7 @@ position = Vector2(299.5, -1.5)
 shape = SubResource("RectangleShape2D_qf1aa")
 
 [node name="HealthBar" type="Node2D" parent="."]
-script = ExtResource("12_hi5fm")
+script = ExtResource("14_yjwmw")
 
 [node name="ProgressBar" type="ProgressBar" parent="HealthBar"]
 offset_left = -272.0
@@ -266,7 +265,6 @@ offset_right = -72.0
 offset_bottom = -92.0
 max_value = 2.0
 show_percentage = false
-script = ExtResource("12_ykk3w")
 
 [node name="Label" type="Label" parent="HealthBar"]
 offset_left = -271.0
@@ -275,7 +273,7 @@ offset_right = -231.0
 offset_bottom = -140.0
 
 [node name="Score" type="Node2D" parent="."]
-script = ExtResource("14_l2opq")
+script = ExtResource("16_42ad4")
 
 [node name="Label" type="Label" parent="Score"]
 offset_left = -18.0

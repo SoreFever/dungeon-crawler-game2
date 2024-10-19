@@ -27,6 +27,6 @@ func _physics_process(delta: float) -> void:
 		target_node.add_child(new_obstacle)
 		next_time_to_spawn = Time.get_unix_time_from_system() + (1.0 / spawn_rate)
 	
-	if Input.is_action_just_pressed("ui_select"):
-		var new_bullet := obstacle_scene_two.instantiate()
-		target_node.add_child(new_bullet)
+	#if Input.is_action_just_pressed("ui_select"):
+		#var new_bullet := obstacle_scene_two.instantiate()
+		#target_node.add_child(new_bullet)

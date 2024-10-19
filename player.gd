@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 @export var max_speed := 500.0
-@export var accel := 500.0
+@export var accel := 1000.0
 @export var vector := Vector2.ZERO
 @export var rotate_speed := 4.0
 @export var is_hit := false
@@ -52,13 +52,15 @@ func hurt(delta:float) -> void:
 	
 func _on_hurt_timer_timeout() -> void:
 	is_hurt = false	
-	$CollisionShape2D.disabled = false
-	$CollisionShape2D/PlayerSprite/Area2D/CollisionShape2D.disabled = false
-	$CPUParticles2D.emitting = false
+	
 	if (is_dead):
 		visible = false
 		# wait a sec, then restart
 		$DeadTimer.start(1)
+	else:
+		$CollisionShape2D.disabled = false
+		$CollisionShape2D/PlayerSprite/Area2D/CollisionShape2D.disabled = false
+		$CPUParticles2D.emitting = false
 	
 
 func _physics_process(delta: float) -> void:
@@ -84,7 +86,9 @@ func _physics_process(delta: float) -> void:
 		#if (Input.is_anything_pressed()==false):
 			#$CollisionShape2D/PlayerSprite.play("idle")
 		#
-	#move(delta)
+	#velocity = (player.get_global_position() - position).normalized() * movementSpeed * delta
+	
+	move(delta)
 		
 # shoot a gun every time spacebar is pressed
 func attack(delta: float) -> void:

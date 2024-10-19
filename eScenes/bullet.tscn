@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dvpypv38oyur0"]
 
-[ext_resource type="Script" path="res://bullet.gd" id="1_36u8o"]
-[ext_resource type="Texture2D" uid="uid://vh7eudc8ausa" path="res://sg_lsr00.png" id="2_kxvm1"]
+[ext_resource type="Script" path="res://eScripts/bullet.gd" id="1_36u8o"]
+[ext_resource type="Texture2D" uid="uid://vh7eudc8ausa" path="res://eAssets/sg_lsr00.png" id="2_kxvm1"]
 [ext_resource type="AudioStream" uid="uid://dn1a2haiwcv2g" path="res://sfx/Pew Sound Effect.ogg" id="3_plv8l"]
 [ext_resource type="AudioStream" uid="uid://bo2hu703w6hep" path="res://sfx/Ding - SFX.ogg" id="4_4ebke"]
 
