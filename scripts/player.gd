@@ -24,6 +24,8 @@ func get_input():
 	
 	if Input.is_action_pressed("attack"):
 		animated_sprite.play("attack_"+last_direction)
+	elif Input.is_action_pressed("special"):
+		animated_sprite.play("special_"+last_direction)
 	elif Input.is_action_pressed("move_up"):
 		animated_sprite.play("walk_up")
 		last_direction = "up"
