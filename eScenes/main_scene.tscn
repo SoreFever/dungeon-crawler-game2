@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=35 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://eAssets/QDOfWd.png" id="7_hu6bw"]
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
 [ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/obstacle.tscn" id="9_eplln"]
-[ext_resource type="Script" path="res://eScripts/spawn_manager.gd" id="10_0sk8g"]
 [ext_resource type="PackedScene" uid="uid://dvpypv38oyur0" path="res://eScenes/bullet.tscn" id="11_ty1qs"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="12_h1ju2"]
 [ext_resource type="Script" path="res://eScripts/h_wall.gd" id="13_4gh5a"]
@@ -223,16 +222,7 @@ script = ExtResource("8_kwalt")
 position = Vector2(52, -33)
 collision_layer = 7
 
-[node name="LifeTimer" type="Timer" parent="Obstacle"]
-autostart = true
-
-[node name="ActiveTimer" type="Timer" parent="Obstacle"]
-
-[node name="SpawnManager" type="Node" parent="." node_paths=PackedStringArray("target_node")]
-script = ExtResource("10_0sk8g")
-obstacle_scene = ExtResource("9_eplln")
-obstacle_scene_two = ExtResource("11_ty1qs")
-target_node = NodePath("..")
+[node name="SpawnManager" type="Node" parent="."]
 
 [node name="Bullet" parent="." instance=ExtResource("11_ty1qs")]
 position = Vector2(341, 4)
@@ -295,5 +285,3 @@ NSID: ogt386"
 [connection signal="timeout" from="Player/InvincibleTimer" to="Player" method="_on_invincible_timer_timeout"]
 [connection signal="body_entered" from="Player/CollisionShape2D/PlayerSprite/Area2D" to="Player" method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="Player/DeadTimer" to="Player" method="_on_dead_timer_timeout"]
-[connection signal="timeout" from="Obstacle/LifeTimer" to="Obstacle" method="_on_timer_timeout"]
-[connection signal="timeout" from="Obstacle/ActiveTimer" to="Obstacle" method="_on_active_timer_timeout"]

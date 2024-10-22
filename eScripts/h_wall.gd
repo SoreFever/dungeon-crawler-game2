@@ -7,12 +7,12 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	# back up a bit from the wall, then invert x
-	if body.name == "Player":
-		if body.position.x > 0:
-			body.position.x -= 25
-		else:
-			body.position.x += 25
-		body.position.x = -body.position.x
+	# if body.name == "Player":
+	if body.position.x > 0:
+		body.position.x -= 100
+	else:
+		body.position.x += 100
+	# body.position.x = -body.position.x
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
