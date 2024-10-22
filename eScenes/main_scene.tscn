@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=36 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://eAssets/QDOfWd.png" id="7_hu6bw"]
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
 [ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/obstacle.tscn" id="9_eplln"]
-[ext_resource type="PackedScene" uid="uid://dvpypv38oyur0" path="res://eScenes/bullet.tscn" id="11_ty1qs"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="12_h1ju2"]
 [ext_resource type="Script" path="res://eScripts/h_wall.gd" id="13_4gh5a"]
 [ext_resource type="Script" path="res://eScripts/health_bar.gd" id="14_yjwmw"]
+[ext_resource type="PackedScene" uid="uid://mwj80k1lxqja" path="res://eScenes/skeleton.tscn" id="15_wqm2u"]
+[ext_resource type="Script" path="res://eScenes/skeleton.gd" id="15_y1cj2"]
 [ext_resource type="Script" path="res://eScenes/score.gd" id="16_42ad4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
@@ -224,12 +225,6 @@ collision_layer = 7
 
 [node name="SpawnManager" type="Node" parent="."]
 
-[node name="Bullet" parent="." instance=ExtResource("11_ty1qs")]
-position = Vector2(341, 4)
-collision_layer = 0
-collision_mask = 0
-safe_margin = 6.999
-
 [node name="VWall" parent="." instance=ExtResource("12_h1ju2")]
 
 [node name="HWall" type="Node2D" parent="."]
@@ -280,6 +275,12 @@ offset_right = 271.0
 offset_bottom = -124.0
 text = "Name: Mark Luu
 NSID: ogt386"
+
+[node name="Skeleton" parent="." instance=ExtResource("15_wqm2u")]
+script = ExtResource("15_y1cj2")
+max_speed = 100.0
+this_speed = 100.0
+bullet = null
 
 [connection signal="timeout" from="Player/HurtTimer" to="Player" method="_on_hurt_timer_timeout"]
 [connection signal="timeout" from="Player/InvincibleTimer" to="Player" method="_on_invincible_timer_timeout"]

@@ -25,7 +25,6 @@ var stopped = false
 func _ready() -> void:
 	# setAsteroidDirection()
 	vector = ((player.get_global_position() - position).normalized())
-	pass
 	
 	
 
@@ -124,7 +123,7 @@ func hurt(delta:float, damage:float) -> void:
 	# $CPUParticles2D.emitting = true
 	# play animations and audio
 	$Area2D/CollisionPolygon2D/AnimatedSprite2D.play("hurt")
-	$AudioStreamPlayer2D.play(0)
+	$HurtSFX.play(0)
 	# move away from player
 	vector = -((player.get_global_position() - position).normalized())
 	velocity = (knockback * vector)
@@ -134,11 +133,13 @@ func hurt(delta:float, damage:float) -> void:
 		$HurtTimer.start(0.25)
 	
 
+# Function for when monster is dead.
 func dead(delta:float) -> void:
 	$Area2D/CollisionPolygon2D/AnimatedSprite2D.play("dead")
 	self.visible = false
 	$CollisionPolygon2D.disabled = true
 	$Area2D/CollisionPolygon2D.disabled = true
+	$DeadTimer.start(0.5)
 			
 	# increase score
 	# get_node("/root/MainScene/Score").score += 1

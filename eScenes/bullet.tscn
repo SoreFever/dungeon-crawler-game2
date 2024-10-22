@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" path="res://eScripts/bullet.gd" id="1_36u8o"]
 [ext_resource type="Texture2D" uid="uid://vh7eudc8ausa" path="res://eAssets/sg_lsr00.png" id="2_kxvm1"]
-[ext_resource type="AudioStream" uid="uid://dn1a2haiwcv2g" path="res://sfx/Pew Sound Effect.ogg" id="3_plv8l"]
+[ext_resource type="AudioStream" uid="uid://c3e17hnyln1rp" path="res://sfx/SA2 Sonic andor Shadow Jump SFX (1080p HD).ogg" id="3_s7fnk"]
 [ext_resource type="AudioStream" uid="uid://bo2hu703w6hep" path="res://sfx/Ding - SFX.ogg" id="4_4ebke"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uk8ea"]
+radius = 4.47214
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jl7jp"]
 
@@ -35,16 +36,18 @@ shape = SubResource("CircleShape2D_uk8ea")
 shape = SubResource("CircleShape2D_jl7jp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D/Area2D/CollisionShape2D"]
-position = Vector2(-2, 8)
+position = Vector2(-0.999992, 1)
+scale = Vector2(0.23125, 0.20625)
 sprite_frames = SubResource("SpriteFrames_b5j3k")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("3_plv8l")
+stream = ExtResource("3_s7fnk")
 
 [node name="HitAudio" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_4ebke")
 
 [node name="ExpireTimer" type="Timer" parent="."]
+wait_time = 10.0
 autostart = true
 
 [connection signal="timeout" from="ExpireTimer" to="." method="_on_expire_timer_timeout"]
