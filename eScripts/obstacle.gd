@@ -5,7 +5,7 @@ class_name Obstacle
 @export var vector := Vector2.ZERO
 @export var rotate_speed := 0.0
 @export var corner := 1
-@export var min_speed := 100.0
+@export var min_speed := 200.0
 @export var max_speed := 200.0
 @export var this_speed := 200.0
 @export var knockback := 300.0

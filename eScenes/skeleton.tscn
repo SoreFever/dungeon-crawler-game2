@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://mwj80k1lxqja"]
 
-[ext_resource type="Script" path="res://eScripts/obstacle.gd" id="1_5jcqy"]
+[ext_resource type="Script" path="res://eScenes/skeleton.gd" id="1_gg58y"]
 [ext_resource type="AudioStream" uid="uid://c6sbakjglvtuf" path="res://eAssets/sword slash (sound effects) mani creation.ogg" id="2_gs7vm"]
 [ext_resource type="Texture2D" uid="uid://38j08w4xg55q" path="res://eAssets/Asteroid Brown.png" id="2_v8xu8"]
 [ext_resource type="Script" path="res://eScripts/spawn_manager.gd" id="4_03j7o"]
@@ -37,7 +37,9 @@ position = Vector2(15, -16)
 collision_layer = 3
 collision_mask = 5
 safe_margin = 3.46
-script = ExtResource("1_5jcqy")
+script = ExtResource("1_gg58y")
+max_speed = 200.0
+this_speed = 200.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 scale = Vector2(0.25, 0.25)
