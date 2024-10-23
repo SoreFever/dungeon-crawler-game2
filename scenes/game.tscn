@@ -1,9 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://d2xf46d7fn5yo"]
+[gd_scene load_steps=3 format=3 uid="uid://d2xf46d7fn5yo"]
 
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://scenes/player.tscn" id="1_b4k4d"]
-[ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://scenes/powerup.tscn" id="2_d3gfx"]
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="3_6d3k0"]
-[ext_resource type="PackedScene" uid="uid://bdysowt6be1s5" path="res://scenes/hud.tscn" id="4_qobk1"]
 
 [node name="Game" type="Node2D"]
 
@@ -11,11 +9,6 @@
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="Powerup" parent="." instance=ExtResource("2_d3gfx")]
-position = Vector2(0, -229)
-
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("3_6d3k0")
-
-[node name="HUD" parent="." instance=ExtResource("4_qobk1")]
