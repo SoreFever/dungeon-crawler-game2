@@ -5,11 +5,11 @@ extends CharacterBody2D
 var dashing := false
 var can_dash := true
 var can_special := true
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 var last_direction := "down"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 var state_machine
 var hp = 3
+var is_hurt := false
 
 func _ready() -> void:
 	state_machine = $AnimationTree.get("parameters/playback")
@@ -30,28 +30,30 @@ func get_input():
 	else:
 		velocity = input_direction * speed
 	
-	if Input.is_action_just_pressed("attack"):
-		state_machine.travel("attack_"+last_direction)
-		return
-	elif Input.is_action_just_pressed("special") and can_special:
-		can_special = false
-		$can_special_timer.start()
-		state_machine.travel("special_"+last_direction)
-		return
-	elif velocity.y < 0:
-		state_machine.travel("walk_up")
-		last_direction = "up"
-	elif velocity.y > 0:
-		state_machine.travel("walk_down")
-		last_direction = "down"
-	elif velocity.x > 0:
-		state_machine.travel("walk_right")
-		last_direction = "right"
-	elif velocity.x < 0:
-		state_machine.travel("walk_left")
-		last_direction = "left"
-	else:
-		state_machine.travel("idle_"+last_direction)
+	#While still in hurting animation
+	if !is_hurt:
+		if Input.is_action_just_pressed("attack"):
+			state_machine.travel("attack_"+last_direction)
+			return
+		if Input.is_action_just_pressed("special") and can_special:
+			can_special = false
+			$can_special_timer.start()
+			state_machine.travel("special_"+last_direction)
+			return
+		if velocity.y < 0:
+			state_machine.travel("walk_up")
+			last_direction = "up"
+		if velocity.y > 0:
+			state_machine.travel("walk_down")
+			last_direction = "down"
+		if velocity.x > 0:
+			state_machine.travel("walk_right")
+			last_direction = "right"
+		if velocity.x < 0:
+			state_machine.travel("walk_left")
+			last_direction = "left"
+		if velocity.x == 0 and velocity.y == 0:
+			state_machine.travel("idle_"+last_direction)
 	
 	
 func _physics_process(delta: float) -> void:
@@ -75,17 +77,28 @@ func _on_sword_hit_area_entered(area: Area2D) -> void:
 		area.take_damage()
 
 func hurt():
-	print("You took 1 damage")
-	hp -= 1
-	if hp <= 0:
-		die()
+	if !is_hurt:
+		is_hurt = true
+		print("You took 1 damage")
+		state_machine.travel("hurt_"+last_direction)
+		hp -= 1
+		if hp <= 0:
+			die()
+		else:
+			$hurt_timer.start()
 
 func die():
 	print("You're dead")
-	get_tree().reload_current_scene()
+	state_machine.travel("die")
+	set_physics_process(false) # we wont be able to move anymore
+	#get_tree().reload_current_scene()
 
 
 
 func _on_damage_zone_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemy"):
 		hurt()
+
+
+func _on_hurt_timer_timeout() -> void:
+	is_hurt = false
