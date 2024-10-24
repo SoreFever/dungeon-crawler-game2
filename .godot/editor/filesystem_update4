@@ -1,3 +1,6 @@
-res://scenes/player.tscn
 res://scenes/game.tscn
+res://scenes/player.tscn
 res://scenes/powerup.tscn
+res://shaders/player.gdshader
+res://scripts/player.gd
+res://scripts/powerup.gd

@@ -105,7 +105,7 @@ _data = {
 "pickup_powerup": SubResource("Animation_awdhn")
 }
 
-[node name="Powerup" type="Area2D" groups=["hurtbox"]]
+[node name="Powerup" type="Area2D" groups=["enemy"]]
 script = ExtResource("1_ry6ki")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
