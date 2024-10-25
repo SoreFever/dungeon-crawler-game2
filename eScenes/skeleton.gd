@@ -1,5 +1,5 @@
 extends CharacterBody2D
-class_name Zombie
+class_name Skeleton
 # skeleton variables
 @export var max_distance := 400.0
 @export var accel := 5000.0

@@ -1,160 +1,20 @@
-[gd_scene load_steps=36 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=16 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
-[ext_resource type="Script" path="res://player.gd" id="3_qadi8"]
-[ext_resource type="Script" path="res://eScripts/invincible_timer.gd" id="4_xw4ld"]
-[ext_resource type="Texture2D" uid="uid://c0yc3ymrvvfk4" path="res://eAssets/suguri.png" id="5_jlc2f"]
-[ext_resource type="AudioStream" uid="uid://cj07mqy35v1kf" path="res://sfx/TF2_ Frying Pan Hit Sound Download.ogg" id="6_i2ukk"]
-[ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://eAssets/QDOfWd.png" id="7_hu6bw"]
+[ext_resource type="PackedScene" uid="uid://nu0tab686r7r" path="res://player.tscn" id="3_0pbys"]
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
-[ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/obstacle.tscn" id="9_eplln"]
+[ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/slime.tscn" id="9_eplln"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="12_h1ju2"]
 [ext_resource type="Script" path="res://eScripts/h_wall.gd" id="13_4gh5a"]
 [ext_resource type="Script" path="res://eScripts/health_bar.gd" id="14_yjwmw"]
 [ext_resource type="PackedScene" uid="uid://mwj80k1lxqja" path="res://eScenes/skeleton.tscn" id="15_wqm2u"]
 [ext_resource type="Script" path="res://eScenes/score.gd" id="16_42ad4"]
 [ext_resource type="PackedScene" uid="uid://biahnd4qtj5cu" path="res://eScenes/zombie.tscn" id="16_pi0jr"]
+[ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="16_uvamu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("1_4bnn5")
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_nfoe5"]
-radius = 8.24621
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2gjhj"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(0, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tt10f"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(0, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y7noc"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(256, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1qoqy"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(768, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rsato"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(256, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8o6oe"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(256, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6el6o"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(512, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w5tbi"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(0, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n6fpe"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(256, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6uwpt"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(512, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0gqp"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(768, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2co5v"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(512, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vv1j7"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(768, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a5a7y"]
-atlas = ExtResource("5_jlc2f")
-region = Rect2(0, 768, 256, 256)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gl2ch"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2gjhj")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tt10f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y7noc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1qoqy")
-}],
-"loop": true,
-"name": &"ouch",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rsato")
-}],
-"loop": true,
-"name": &"shoot",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8o6oe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6el6o")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w5tbi")
-}],
-"loop": true,
-"name": &"turn_left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n6fpe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6uwpt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l0gqp")
-}],
-"loop": true,
-"name": &"turn_right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2co5v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vv1j7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a5a7y")
-}],
-"loop": true,
-"name": &"warp",
-"speed": 5.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_r4l6p"]
-radius = 32.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtqe3"]
 size = Vector2(21, 352)
@@ -182,45 +42,15 @@ offset_right = 290.0
 offset_bottom = 183.0
 texture = ExtResource("2_isrpy")
 
-[node name="Player" type="CharacterBody2D" parent="."]
-script = ExtResource("3_qadi8")
-
-[node name="HurtTimer" type="Timer" parent="Player"]
-wait_time = 4.0
-script = ExtResource("4_xw4ld")
-
-[node name="InvincibleTimer" type="Timer" parent="Player"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
-shape = SubResource("CircleShape2D_nfoe5")
-
-[node name="PlayerSprite" type="AnimatedSprite2D" parent="Player/CollisionShape2D"]
-scale = Vector2(0.25, 0.25)
-sprite_frames = SubResource("SpriteFrames_gl2ch")
-animation = &"idle"
-
-[node name="Area2D" type="Area2D" parent="Player/CollisionShape2D/PlayerSprite"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/CollisionShape2D/PlayerSprite/Area2D"]
-shape = SubResource("CircleShape2D_r4l6p")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player"]
-stream = ExtResource("6_i2ukk")
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="Player"]
-emitting = false
-amount = 2
-texture = ExtResource("7_hu6bw")
-
-[node name="DeadTimer" type="Timer" parent="Player"]
+[node name="Player" parent="." instance=ExtResource("3_0pbys")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 ignore_rotation = false
 zoom = Vector2(2, 2)
 script = ExtResource("8_kwalt")
 
-[node name="Obstacle" parent="." instance=ExtResource("9_eplln")]
-position = Vector2(52, -33)
+[node name="Slime" parent="." instance=ExtResource("9_eplln")]
+position = Vector2(415, -283)
 collision_layer = 7
 
 [node name="SpawnManager" type="Node" parent="."]
@@ -241,6 +71,7 @@ position = Vector2(299.5, -1.5)
 shape = SubResource("RectangleShape2D_qf1aa")
 
 [node name="HealthBar" type="Node2D" parent="."]
+position = Vector2(-38, -20)
 script = ExtResource("14_yjwmw")
 
 [node name="ProgressBar" type="ProgressBar" parent="HealthBar"]
@@ -258,6 +89,7 @@ offset_right = -231.0
 offset_bottom = -140.0
 
 [node name="Score" type="Node2D" parent="."]
+position = Vector2(-68, 2)
 script = ExtResource("16_42ad4")
 
 [node name="Label" type="Label" parent="Score"]
@@ -277,13 +109,13 @@ text = "Name: Mark Luu
 NSID: ogt386"
 
 [node name="Skeleton" parent="." instance=ExtResource("15_wqm2u")]
-position = Vector2(-107, -106)
+position = Vector2(414, -277)
 max_speed = 100.0
 this_speed = 100.0
 
 [node name="Zombie" parent="." instance=ExtResource("16_pi0jr")]
+position = Vector2(406, -266)
 
-[connection signal="timeout" from="Player/HurtTimer" to="Player" method="_on_hurt_timer_timeout"]
-[connection signal="timeout" from="Player/InvincibleTimer" to="Player" method="_on_invincible_timer_timeout"]
-[connection signal="body_entered" from="Player/CollisionShape2D/PlayerSprite/Area2D" to="Player" method="_on_area_2d_body_entered"]
-[connection signal="timeout" from="Player/DeadTimer" to="Player" method="_on_dead_timer_timeout"]
+[node name="Spawner" type="Marker2D" parent="."]
+position = Vector2(180, 111)
+script = ExtResource("16_uvamu")

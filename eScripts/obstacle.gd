@@ -1,5 +1,5 @@
 extends CharacterBody2D
-class_name Obstacle
+class_name Slime
 @export var max_distance := 400.0
 @export var accel := 5000.0
 @export var vector := Vector2.ZERO

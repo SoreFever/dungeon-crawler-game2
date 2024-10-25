@@ -1,0 +1,181 @@
+[gd_scene load_steps=23 format=3 uid="uid://nu0tab686r7r"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_r341v"]
+[ext_resource type="Script" path="res://eScripts/invincible_timer.gd" id="2_0nknh"]
+[ext_resource type="Texture2D" uid="uid://c0yc3ymrvvfk4" path="res://eAssets/suguri.png" id="3_djkb8"]
+[ext_resource type="AudioStream" uid="uid://cj07mqy35v1kf" path="res://sfx/TF2_ Frying Pan Hit Sound Download.ogg" id="4_nxglp"]
+[ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://eAssets/QDOfWd.png" id="5_5ud4g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nfoe5"]
+radius = 8.24621
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gjhj"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tt10f"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7noc"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qoqy"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsato"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8o6oe"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6el6o"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5tbi"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6fpe"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uwpt"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0gqp"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2co5v"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vv1j7"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(768, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5a7y"]
+atlas = ExtResource("3_djkb8")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gl2ch"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gjhj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tt10f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7noc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qoqy")
+}],
+"loop": true,
+"name": &"ouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsato")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8o6oe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6el6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5tbi")
+}],
+"loop": true,
+"name": &"turn_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6fpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uwpt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0gqp")
+}],
+"loop": true,
+"name": &"turn_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2co5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vv1j7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5a7y")
+}],
+"loop": true,
+"name": &"warp",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r4l6p"]
+radius = 32.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_r341v")
+
+[node name="HurtTimer" type="Timer" parent="."]
+wait_time = 4.0
+script = ExtResource("2_0nknh")
+
+[node name="InvincibleTimer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nfoe5")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="CollisionShape2D"]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_gl2ch")
+animation = &"idle"
+
+[node name="Area2D" type="Area2D" parent="CollisionShape2D/PlayerSprite"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D/PlayerSprite/Area2D"]
+shape = SubResource("CircleShape2D_r4l6p")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_nxglp")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 2
+texture = ExtResource("5_5ud4g")
+
+[node name="DeadTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
+[connection signal="body_entered" from="CollisionShape2D/PlayerSprite/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="DeadTimer" to="." method="_on_dead_timer_timeout"]

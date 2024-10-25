@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdcio3jeue02l"]
+
+[ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="1_rowji"]
+[ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/slime.tscn" id="2_8t5nu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvmni"]
+
+[node name="SpawnPoint" type="Node"]
+script = ExtResource("1_rowji")
+obstacle_scene = ExtResource("2_8t5nu")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(182, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_cvmni")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(182, 75)
