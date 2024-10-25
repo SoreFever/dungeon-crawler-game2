@@ -33,7 +33,6 @@ animations = [{
 }]
 
 [node name="Obstacle" type="CharacterBody2D"]
-position = Vector2(15, -16)
 collision_layer = 3
 collision_mask = 5
 safe_margin = 3.46
@@ -70,9 +69,6 @@ wait_time = 0.5
 [node name="BulletManager" type="Node" parent="."]
 script = ExtResource("4_03j7o")
 obstacle_scene = ExtResource("5_v3615")
-
-[node name="Bullet" parent="." instance=ExtResource("5_v3615")]
-position = Vector2(-72, 3)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="StopTimer" to="." method="_on_stop_timer_timeout"]

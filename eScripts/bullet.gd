@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Bullet
 
 @export var max_speed := 100
-@export var accel := 500.0
+@export var accel := 5000.0
 @export var vector := Vector2.ZERO
 @export var rotate_speed := 4.0
 @export var is_hit := false
@@ -87,7 +87,7 @@ func attack(delta: float) -> void:
 
 # carry over velocity from last frame into the next
 func move(delta: float) -> void:
-	velocity += (max_speed * delta * vector)
+	velocity += (accel * delta * vector)
 	velocity = velocity.limit_length(max_speed)
 	# move_and_slide()
 	# if hit by rocks...
