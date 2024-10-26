@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bafrpe8epgv0f"
-path="res://.godot/imported/base-attack-sheet.png-4bee06e379f4ad7588dd0da9a1afd59d.ctex"
+uid="uid://w0kbflwiru5t"
+path="res://.godot/imported/slime_purple.png-7b3b4f88b14c94902b7042172a11e54c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PlayerAssets/sprites/base-attack-sheet.png"
-dest_files=["res://.godot/imported/base-attack-sheet.png-4bee06e379f4ad7588dd0da9a1afd59d.ctex"]
+source_file="res://PlayerAssets/sprites/enemies/slime_purple.png"
+dest_files=["res://.godot/imported/slime_purple.png-7b3b4f88b14c94902b7042172a11e54c.ctex"]
 
 [params]
 

@@ -1,10 +1,5 @@
-res://scenes/player.tscn
-res://shaders/player.gdshader
-res://scenes/powerup.tscn
-res://scenes/game.tscn
+res://PlayerScenes/game.tscn
+res://PlayerShaders/player.gdshader
 res://PlayerScenes/player.tscn
 res://PlayerScenes/powerup.tscn
-res://PlayerScripts/player.gd
-res://PlayerShaders/player.gdshader
-res://PlayerScenes/game.tscn
-res://PlayerScripts/powerup.gd
+res://PlayerScenes/test_enemy.tscn

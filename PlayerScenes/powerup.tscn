@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bpq4meyon2s8i"]
 
 [ext_resource type="Script" path="res://PlayerScripts/powerup.gd" id="1_ry6ki"]
-[ext_resource type="Texture2D" uid="uid://coq2j4frg5l3c" path="res://PlayerAssets/sprites/base-powerups1.png" id="1_shqed"]
+[ext_resource type="Texture2D" uid="uid://coq2j4frg5l3c" path="res://PlayerAssets/sprites/powerups/base-powerups1.png" id="1_shqed"]
 [ext_resource type="AudioStream" uid="uid://b6fgi2jo5hh0g" path="res://PlayerAssets/music/power_up.wav" id="3_fhuws"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b6v1f"]
@@ -105,7 +105,7 @@ _data = {
 "pickup_powerup": SubResource("Animation_awdhn")
 }
 
-[node name="Powerup" type="Area2D" groups=["enemy", "hurtbox"]]
+[node name="Powerup" type="Area2D"]
 script = ExtResource("1_ry6ki")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

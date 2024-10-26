@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l0twkns2bnvh"
-path="res://.godot/imported/base-powerups3.png-245e416068ed92c8e4bbe176199c9c54.ctex"
+uid="uid://c6jale5btkehd"
+path="res://.godot/imported/character-topdown-special-right-Sheet.png-4fcce157f452f0bfb106a7dcfa1e60fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PlayerAssets/sprites/base-powerups3.png"
-dest_files=["res://.godot/imported/base-powerups3.png-245e416068ed92c8e4bbe176199c9c54.ctex"]
+source_file="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-right-Sheet.png"
+dest_files=["res://.godot/imported/character-topdown-special-right-Sheet.png-4fcce157f452f0bfb106a7dcfa1e60fd.ctex"]
 
 [params]
 

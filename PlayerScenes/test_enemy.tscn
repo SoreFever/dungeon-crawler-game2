@@ -1,0 +1,86 @@
+[gd_scene load_steps=13 format=3 uid="uid://dim6j4a8h3ih6"]
+
+[ext_resource type="Texture2D" uid="uid://w0kbflwiru5t" path="res://PlayerAssets/sprites/enemies/slime_purple.png" id="1_2rwfr"]
+[ext_resource type="Script" path="res://PlayerScripts/test_enemy.gd" id="1_co2w7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd84h"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txywr"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iylrc"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ku6q7"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfbwv"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs0q1"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irw4x"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avqah"]
+atlas = ExtResource("1_2rwfr")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ag132"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd84h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txywr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iylrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ku6q7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfbwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qs0q1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irw4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avqah")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8nv6"]
+size = Vector2(10, 13)
+
+[node name="TestEnemy" type="Node2D"]
+script = ExtResource("1_co2w7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Dangers", "Targets"]]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ag132")
+autoplay = "default"
+frame_progress = 0.390852
+
+[node name="Area2D" type="Area2D" parent="." groups=["Dangers", "Targets"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_v8nv6")

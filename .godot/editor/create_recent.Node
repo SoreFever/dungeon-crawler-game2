@@ -1,6 +1,7 @@
-Timer
-Area2D
 CollisionShape2D
+Area2D
+AnimatedSprite2D
+Timer
 AnimationTree
 AnimationPlayer
 CanvasLayer
@@ -9,6 +10,5 @@ Node
 AudioStreamPlayer2D
 Sprite2D
 StaticBody2D
-AnimatedSprite2D
 Camera2D
 CharacterBody2D

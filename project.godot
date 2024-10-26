@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [global_group]
 
-hurtbox="Stuff that can be damaged by player"
-enemy="Can damage player"
+Dangers="Can damage player"
+Targets="Stuff that can be damaged by player"
 
 [input]
 

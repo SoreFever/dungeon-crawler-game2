@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3hn4fkysng6b"
-path="res://.godot/imported/base-powerups4.png-aab9080d8db1c827f5222c68755e5c22.ctex"
+uid="uid://l0twkns2bnvh"
+path="res://.godot/imported/base-powerups3.png-5820bc5c92469f2c50c955ccd5771024.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PlayerAssets/sprites/base-powerups4.png"
-dest_files=["res://.godot/imported/base-powerups4.png-aab9080d8db1c827f5222c68755e5c22.ctex"]
+source_file="res://PlayerAssets/sprites/powerups/base-powerups3.png"
+dest_files=["res://.godot/imported/base-powerups3.png-5820bc5c92469f2c50c955ccd5771024.ctex"]
 
 [params]
 

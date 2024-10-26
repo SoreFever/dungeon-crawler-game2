@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://d2xf46d7fn5yo"]
 
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="1_b4k4d"]
-[ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="2_qbylg"]
+[ext_resource type="PackedScene" uid="uid://dim6j4a8h3ih6" path="res://PlayerScenes/test_enemy.tscn" id="3_asexy"]
 
 [node name="Game" type="Node2D"]
 
@@ -9,11 +9,6 @@
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="Powerup" parent="." instance=ExtResource("2_qbylg")]
-position = Vector2(0, 150)
-
-[node name="Powerup2" parent="." instance=ExtResource("2_qbylg")]
-position = Vector2(100, 150)
-
-[node name="Powerup3" parent="." instance=ExtResource("2_qbylg")]
-position = Vector2(-100, 150)
+[node name="TestEnemy" parent="." groups=["Dangers", "Targets"] instance=ExtResource("3_asexy")]
+position = Vector2(0, -150)
+scale = Vector2(4, 4)
