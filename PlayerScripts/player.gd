@@ -62,6 +62,23 @@ func move_check():
 		if velocity.x < 0:
 			state_machine.travel("dash_left")
 			last_direction = "left"
+		if velocity.x == 0 and velocity.y == 0:
+			state_machine.travel("idle_"+last_direction)
+	elif on_second_wind:
+		if velocity.y < 0:
+			state_machine.travel("bwalk_up")
+			last_direction = "up"
+		if velocity.y > 0:
+			state_machine.travel("bwalk_down")
+			last_direction = "down"
+		if velocity.x > 0:
+			state_machine.travel("bwalk_right")
+			last_direction = "right"
+		if velocity.x < 0:
+			state_machine.travel("bwalk_left")
+			last_direction = "left"
+		if velocity.x == 0 and velocity.y == 0:
+			state_machine.travel("bidle_"+last_direction)
 	else:
 		if velocity.y < 0:
 			state_machine.travel("walk_up")
@@ -75,8 +92,8 @@ func move_check():
 		if velocity.x < 0:
 			state_machine.travel("walk_left")
 			last_direction = "left"
-	if velocity.x == 0 and velocity.y == 0:
-		state_machine.travel("idle_"+last_direction)
+		if velocity.x == 0 and velocity.y == 0:
+			state_machine.travel("idle_"+last_direction)
 
 # STATES
 func hurt():

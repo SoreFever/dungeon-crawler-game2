@@ -1,5 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1730060742
+::res://::1730064675
 icon.svg::CompressedTexture2D::5249883681477244922::1728519308::1730059564::1::::<><>::
 README.md::TextFile::-1::1728519308::0::1::::<><>::
 ::res://PlayerAssets/::1729977551
@@ -9,20 +9,24 @@ power_up.wav::AudioStreamWAV::4572976746260405516::1729977550::1730059564::1::::
 ::res://PlayerAssets/sprites/Character-Base-Topdown/::1730059564
 character-topdown-die-right.png::CompressedTexture2D::287280744721333209::1729977551::1730059564::1::::<><>::
 Read me... Please....txt::TextFile::-1::1729977551::0::1::::<><>::
-::res://PlayerAssets/sprites/Character-Base-Topdown/_BASE/::1730060742
+::res://PlayerAssets/sprites/Character-Base-Topdown/_BASE/::1730064675
 ::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/::1729977551
 ::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/IDLE/::1729977551
 ::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/JUST SWORD/::1729977551
 ::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/WALK/::1729977551
 ::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/WITH SWORD/::1729977551
 ::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/WITHOUT SWORD/::1729977551
-::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/::1730060742
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/::1730064675
 character-topdown-dash-cycle-down-Sheet.png::CompressedTexture2D::2604277999505115439::1730060588::1730060743::1::::<><>::
 character-topdown-dash-cycle-right-Sheet.png::CompressedTexture2D::4031171889083301448::1730060620::1730060743::1::::<><>::
 character-topdown-dash-cycle-up-Sheet.png::CompressedTexture2D::1649640073516817174::1730060549::1730060627::1::::<><>::
+character-topdown-idle-cycle-berserk-Sheet.png::CompressedTexture2D::7496201972838683983::1730064571::1730064675::1::::<><>::
+character-topdown-idle-cycle-right-berserk-Sheet.png::CompressedTexture2D::3499588749045556325::1730064552::1730064675::1::::<><>::
 character-topdown-special-down-Sheet.png::CompressedTexture2D::6693610988246583886::1729977551::1730059564::1::::<><>::
 character-topdown-special-right-Sheet.png::CompressedTexture2D::6967294820193454625::1729977551::1730059564::1::::<><>::
 character-topdown-special-up-Sheet.png::CompressedTexture2D::3220687305130471219::1729977551::1730059564::1::::<><>::
+character-topdown-walk-cycle-down-berserk-Sheet.png::CompressedTexture2D::931393592410726421::1730064522::1730064675::1::::<><>::
+character-topdown-walk-cycle-right-berserk-Sheet.png::CompressedTexture2D::5519949081192990223::1730064470::1730064576::1::::<><>::
 ::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/::1730059564
 character-topdown-idle-cycle-down.png::CompressedTexture2D::4171075582652679612::1729977551::1730059564::1::::<><>::
 character-topdown-idle-cycle-right.png::CompressedTexture2D::4434646389374701172::1729977551::1730059564::1::::<><>::
@@ -57,14 +61,14 @@ base-powerups1.png::CompressedTexture2D::5790172185016239766::1729977551::173005
 base-powerups2.png::CompressedTexture2D::6251909077325414808::1729977551::1730059564::1::::<><>::
 base-powerups3.png::CompressedTexture2D::824880180368253757::1729977551::1730059564::1::::<><>::
 base-powerups4.png::CompressedTexture2D::4367000337945450303::1729977551::1730059564::1::::<><>::
-::res://PlayerScenes/::1730059530
-game.tscn::PackedScene::9102198524956056110::1729979016::0::1::::<><>::uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>uid://dim6j4a8h3ih6::::res://PlayerScenes/test_enemy.tscn
-player.tscn::PackedScene::8478670691253853251::1730059530::0::1::::<><>::res://PlayerScripts/player.gd<>uid://fqosvymem2my::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-down.png<>res://PlayerShaders/player.gdshader<>uid://ca2xvejd67dve::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-left.png<>uid://cckaumoayiews::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-right.png<>uid://c4qkcbxhvyvha::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-up.png<>uid://b0oragj8ydcjk::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-down.png<>uid://b4gf8iyfb0esi::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-right.png<>uid://edfqbrka87gf::::res://PlayerAssets/sprites/Character-Base-Topdown/character-topdown-die-right.png<>uid://b85l34b5exath::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-up.png<>uid://b1arw8lnwwk7w::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-down.png<>uid://c2mo2bb1a4kne::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-down-Sheet.png<>uid://dqbqcestgh4mh::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-right.png<>uid://c6jale5btkehd::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-right-Sheet.png<>uid://bl5eiqjemhr60::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-up-Sheet.png
-powerup.tscn::PackedScene::3474065852468887450::1729978748::0::1::::<><>::res://PlayerScripts/powerup.gd<>uid://coq2j4frg5l3c::::res://PlayerAssets/sprites/powerups/base-powerups1.png<>uid://b6fgi2jo5hh0g::::res://PlayerAssets/music/power_up.wav
-test_enemy.tscn::PackedScene::7747445156840171549::1729978748::0::1::::<><>::uid://w0kbflwiru5t::::res://PlayerAssets/sprites/enemies/slime_purple.png<>res://PlayerScripts/test_enemy.gd
-::res://PlayerScripts/::1729977551
-player.gd::GDScript::-1::1729977551::0::1::::<>CharacterBody2D<>::
+::res://PlayerScenes/::1730062939
+game.tscn::PackedScene::9102198524956056110::1730062939::0::1::::<><>::uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>uid://dim6j4a8h3ih6::::res://PlayerScenes/test_enemy.tscn
+player.tscn::PackedScene::8478670691253853251::1730062939::0::1::::<><>::res://PlayerScripts/player.gd<>uid://fqosvymem2my::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-down.png<>res://PlayerShaders/player.gdshader<>uid://ca2xvejd67dve::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-left.png<>uid://cckaumoayiews::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-right.png<>uid://c4qkcbxhvyvha::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-up.png<>uid://b0oragj8ydcjk::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-down.png<>uid://b4gf8iyfb0esi::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-right.png<>uid://bddscwmc14rqd::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-down-Sheet.png<>uid://edfqbrka87gf::::res://PlayerAssets/sprites/Character-Base-Topdown/character-topdown-die-right.png<>uid://b85l34b5exath::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-up.png<>uid://bxoy2uy42txwy::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-right-Sheet.png<>uid://xrdlivpb6t2m::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-up-Sheet.png<>uid://b1arw8lnwwk7w::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-down.png<>uid://c2mo2bb1a4kne::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-down-Sheet.png<>uid://dqbqcestgh4mh::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-right.png<>uid://c6jale5btkehd::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-right-Sheet.png<>uid://bl5eiqjemhr60::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-up-Sheet.png
+powerup.tscn::PackedScene::3474065852468887450::1730062939::0::1::::<><>::res://PlayerScripts/powerup.gd<>uid://coq2j4frg5l3c::::res://PlayerAssets/sprites/powerups/base-powerups1.png<>uid://b6fgi2jo5hh0g::::res://PlayerAssets/music/power_up.wav
+test_enemy.tscn::PackedScene::7747445156840171549::1730062939::0::1::::<><>::uid://w0kbflwiru5t::::res://PlayerAssets/sprites/enemies/slime_purple.png<>res://PlayerScripts/test_enemy.gd
+::res://PlayerScripts/::1730061370
+player.gd::GDScript::-1::1730061370::0::1::::<>CharacterBody2D<>::
 powerup.gd::GDScript::-1::1729977551::0::1::::<>Area2D<>::
 test_enemy.gd::GDScript::-1::1729977551::0::1::::<>Node2D<>::
-::res://PlayerShaders/::1729979026
-player.gdshader::Shader::-1::1729979026::0::1::::<><>::
+::res://PlayerShaders/::1730062939
+player.gdshader::Shader::-1::1730062939::0::1::::<><>::
