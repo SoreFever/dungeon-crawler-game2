@@ -49,18 +49,32 @@ func dash_check(input_direction: Vector2):
 		velocity = input_direction * speed
 
 func move_check():
-	if velocity.y < 0:
-		state_machine.travel("walk_up")
-		last_direction = "up"
-	if velocity.y > 0:
-		state_machine.travel("walk_down")
-		last_direction = "down"
-	if velocity.x > 0:
-		state_machine.travel("walk_right")
-		last_direction = "right"
-	if velocity.x < 0:
-		state_machine.travel("walk_left")
-		last_direction = "left"
+	if dashing:
+		if velocity.y < 0:
+			state_machine.travel("dash_up")
+			last_direction = "up"
+		if velocity.y > 0:
+			state_machine.travel("dash_down")
+			last_direction = "down"
+		if velocity.x > 0:
+			state_machine.travel("dash_right")
+			last_direction = "right"
+		if velocity.x < 0:
+			state_machine.travel("dash_left")
+			last_direction = "left"
+	else:
+		if velocity.y < 0:
+			state_machine.travel("walk_up")
+			last_direction = "up"
+		if velocity.y > 0:
+			state_machine.travel("walk_down")
+			last_direction = "down"
+		if velocity.x > 0:
+			state_machine.travel("walk_right")
+			last_direction = "right"
+		if velocity.x < 0:
+			state_machine.travel("walk_left")
+			last_direction = "left"
 	if velocity.x == 0 and velocity.y == 0:
 		state_machine.travel("idle_"+last_direction)
 
