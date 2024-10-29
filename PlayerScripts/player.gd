@@ -126,20 +126,35 @@ func second_wind():
 	
 
 # Attack checks
-func _on_sword_hit_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Targets"):
+func _on_sword_hit_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Targets"):
 		if on_second_wind:
 			on_second_wind = false
 			hp = 1
 			print("Entering normal mode")
 			$second_wind_timer.stop()
 		# Temporary to get rid of the enemy visually
-		area.get_parent().queue_free()
+		body.queue_free()
 		print("Killed an enemy")
 
-func _on_damage_zone_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Dangers"):
+func _on_damage_zone_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Dangers"):
 		hurt()
+	
+#func _on_sword_hit_area_entered(area: Area2D) -> void:
+	#if area.is_in_group("Targets"):
+		#if on_second_wind:
+			#on_second_wind = false
+			#hp = 1
+			#print("Entering normal mode")
+			#$second_wind_timer.stop()
+		## Temporary to get rid of the enemy visually
+		#area.get_parent().queue_free()
+		#print("Killed an enemy")
+#
+#func _on_damage_zone_area_entered(area: Area2D) -> void:
+	#if area.is_in_group("Dangers"):
+		#hurt()
 
 # Timers for transition states
 func _on_dash_timer_timeout() -> void:
