@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AnimatedSprite2D/SwordHit/AudioStreamPlayer2D
 @export var speed := 400
 @export var dash_speed := 900
 @export var hp := 3
@@ -28,6 +29,7 @@ func get_input():
 	if !is_hurt:
 		if Input.is_action_just_pressed("attack"):
 			state_machine.travel("attack_"+last_direction)
+			audio_stream_player_2d.play()
 			return
 		if Input.is_action_just_pressed("special") and can_special:
 			can_special = false
