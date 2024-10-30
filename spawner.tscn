@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cy0k5ov7gyywh"]
+
+[ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="1_ros72"]
+
+[node name="Spawner" type="Marker2D"]
+position = Vector2(180, 111)
+script = ExtResource("1_ros72")
