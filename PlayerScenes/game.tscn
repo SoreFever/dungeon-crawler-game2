@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2xf46d7fn5yo"]
+
+[ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="1_b4k4d"]
+[ext_resource type="PackedScene" uid="uid://dim6j4a8h3ih6" path="res://PlayerScenes/test_enemy.tscn" id="3_asexy"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_b4k4d")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TestEnemy" parent="." groups=["Dangers", "Targets"] instance=ExtResource("3_asexy")]
+position = Vector2(0, -150)
+scale = Vector2(4, 4)
