@@ -2,14 +2,20 @@ extends CharacterBody2D
 
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
-@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AnimatedSprite2D/SwordHit/AudioStreamPlayer2D
+@onready var attack_sound: AudioStreamPlayer2D = $AnimatedSprite2D/SwordHit/attack_sound
+@onready var special_sound: AudioStreamPlayer2D = $AnimatedSprite2D/SwordHit/special_sound
+@onready var dash_sound: AudioStreamPlayer2D = $dash_sound
+@onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
+@onready var die_sound: AudioStreamPlayer2D = $die_sound
 @export var speed := 400
-@export var dash_speed := 900
+@export var dash_speed := speed + 500
 @export var hp := 3
+var can_attack := true
 var dashing := false
 var can_dash := true
 var can_special := true
 var is_hurt := false
+var can_hurt := true
 var is_dying := false
 var on_second_wind := false
 var last_direction := "down"
@@ -27,14 +33,17 @@ func get_input():
 	
 	# Prevents animations from playing until hurt animation is done
 	if !is_hurt:
-		if Input.is_action_just_pressed("attack"):
+		if Input.is_action_just_pressed("attack") and can_attack:
+			can_attack = false
+			$can_attack_timer.start()
 			state_machine.travel("attack_"+last_direction)
-			audio_stream_player_2d.play()
+			attack_sound.play()
 			return
 		if Input.is_action_just_pressed("special") and can_special:
 			can_special = false
 			$can_special_timer.start()
 			state_machine.travel("special_"+last_direction)
+			special_sound.play()
 			return
 		move_check()
 
@@ -44,6 +53,7 @@ func dash_check(input_direction: Vector2):
 		can_dash = false
 		$dash_timer.start()
 		$can_dash_timer.start()
+		dash_sound.play()
 		
 	if dashing:
 		velocity = input_direction * dash_speed
@@ -99,17 +109,20 @@ func move_check():
 
 # STATES
 func hurt():
-	if !is_hurt:
+	if !is_hurt and can_hurt:
 		is_hurt = true
 		print("You took 1 damage")
 		state_machine.travel("hurt_"+last_direction)
 		hp -= 1
+		hurt_sound.play()
 		if on_second_wind:
 			die()
 		elif hp <= 0:
 			second_wind()
 		else:
+			can_hurt = false
 			$hurt_timer.start()
+			$can_hurt_timer.start()
 
 func die():
 	is_dying = true
@@ -117,6 +130,7 @@ func die():
 	$second_wind_timer.stop()
 	print("You're dead")
 	state_machine.travel("die")
+	die_sound.play()
 	set_physics_process(false) # we wont be able to move anymore
 	$dying_timer.start()
 	
@@ -127,6 +141,28 @@ func second_wind():
 	$second_wind_timer.start()
 	
 
+func buff_movement():
+	print("Gained movement speed")
+	if speed < 900:
+		speed += 100
+		dash_speed += 100
+
+func buff_health():
+	print("Gained an extra heart")
+	if hp < 10:
+		hp += 1
+
+func buff_dash_cooldown():
+	print("Dash cooldown reduced")
+	if $can_dash_timer.wait_time > .25:
+		$can_dash_timer.wait_time -= .25
+
+func buff_special_cooldown():
+	print("Special cooldown reduced")
+	if $can_special_timer.wait_time > .25:
+		$can_special_timer.wait_time -= .25
+	
+
 # Attack checks
 func _on_sword_hit_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Targets"):
@@ -134,31 +170,20 @@ func _on_sword_hit_body_entered(body: Node2D) -> void:
 			on_second_wind = false
 			hp = 1
 			print("Entering normal mode")
+			# The enemy contains a hurt function
+			body.hurt()
 			$second_wind_timer.stop()
-		# Temporary to get rid of the enemy visually
-		body.queue_free()
-		print("Killed an enemy")
+		else:
+			body.hurt()
 
 func _on_damage_zone_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Dangers"):
 		hurt()
-	
-#func _on_sword_hit_area_entered(area: Area2D) -> void:
-	#if area.is_in_group("Targets"):
-		#if on_second_wind:
-			#on_second_wind = false
-			#hp = 1
-			#print("Entering normal mode")
-			#$second_wind_timer.stop()
-		## Temporary to get rid of the enemy visually
-		#area.get_parent().queue_free()
-		#print("Killed an enemy")
-#
-#func _on_damage_zone_area_entered(area: Area2D) -> void:
-	#if area.is_in_group("Dangers"):
-		#hurt()
 
 # Timers for transition states
+func _on_can_attack_timer_timeout() -> void:
+	can_attack = true
+	
 func _on_dash_timer_timeout() -> void:
 	dashing = false
 
@@ -171,6 +196,9 @@ func _on_can_special_timer_timeout() -> void:
 func _on_second_wind_timer_timeout() -> void:
 	die()
 
+func _on_can_hurt_timer_timeout() -> void:
+	can_hurt = true
+	
 func _on_hurt_timer_timeout() -> void:
 	is_hurt = false
 
