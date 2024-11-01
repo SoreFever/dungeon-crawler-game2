@@ -1,0 +1,5 @@
+res://PlayerScenes/game.tscn
+res://PlayerShaders/player.gdshader
+res://PlayerScenes/player.tscn
+res://PlayerScenes/powerup.tscn
+res://PlayerScenes/test_enemy.tscn
