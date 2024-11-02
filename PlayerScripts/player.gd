@@ -125,6 +125,7 @@ func hurt():
 			$can_hurt_timer.start()
 
 func die():
+	can_hurt = false
 	is_dying = true
 	on_second_wind = false
 	$second_wind_timer.stop()
@@ -200,7 +201,8 @@ func _on_can_hurt_timer_timeout() -> void:
 	can_hurt = true
 	
 func _on_hurt_timer_timeout() -> void:
-	is_hurt = false
+	if !(is_dying):
+		is_hurt = false
 
 func _on_dying_timer_timeout() -> void:
 	is_dying = false

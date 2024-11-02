@@ -1,5 +1,12 @@
-res://PlayerScenes/game.tscn
-res://PlayerShaders/player.gdshader
 res://PlayerScenes/player.tscn
+res://eScripts/obstacle.gd
+res://PlayerShaders/player.gdshader
+res://eScripts/spawn_manager.gd
+res://eScenes/spawn_point.gd
+res://PlayerScripts/player.gd
+res://eScenes/main_scene.tscn
+res://PlayerScenes/game.tscn
 res://PlayerScenes/powerup.tscn
 res://PlayerScenes/test_enemy.tscn
+res://eScenes/slime.tscn
+res://eScripts/v_wall.gd

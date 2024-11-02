@@ -1,9 +1,9 @@
+AnimationPlayer
 CollisionShape2D
 Area2D
 AnimatedSprite2D
 Timer
 AnimationTree
-AnimationPlayer
 CanvasLayer
 Label
 Node

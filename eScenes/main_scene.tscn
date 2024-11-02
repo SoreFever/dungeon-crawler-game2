@@ -2,9 +2,9 @@
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
-[ext_resource type="PackedScene" uid="uid://nu0tab686r7r" path="res://player.tscn" id="3_0pbys"]
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
 [ext_resource type="PackedScene" uid="uid://bnlxqj55gdul3" path="res://eScenes/slime.tscn" id="9_eplln"]
+[ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="12_46iyp"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="12_h1ju2"]
 [ext_resource type="Script" path="res://eScripts/h_wall.gd" id="13_4gh5a"]
 [ext_resource type="Script" path="res://eScripts/health_bar.gd" id="14_yjwmw"]
@@ -42,14 +42,12 @@ offset_right = 290.0
 offset_bottom = 183.0
 texture = ExtResource("2_isrpy")
 
-[node name="Player" parent="." instance=ExtResource("3_0pbys")]
-
 [node name="Camera2D" type="Camera2D" parent="."]
 ignore_rotation = false
 zoom = Vector2(2, 2)
 script = ExtResource("8_kwalt")
 
-[node name="Slime" parent="." instance=ExtResource("9_eplln")]
+[node name="Slime" parent="." groups=["Dangers"] instance=ExtResource("9_eplln")]
 position = Vector2(415, -283)
 collision_layer = 7
 
@@ -108,14 +106,18 @@ offset_bottom = -124.0
 text = "Name: Mark Luu
 NSID: ogt386"
 
-[node name="Skeleton" parent="." instance=ExtResource("15_wqm2u")]
+[node name="Skeleton" parent="." groups=["Dangers"] instance=ExtResource("15_wqm2u")]
 position = Vector2(414, -277)
 max_speed = 100.0
 this_speed = 100.0
 
-[node name="Zombie" parent="." instance=ExtResource("16_pi0jr")]
+[node name="Zombie" parent="." groups=["Dangers"] instance=ExtResource("16_pi0jr")]
 position = Vector2(406, -266)
 
 [node name="Spawner" type="Marker2D" parent="."]
 position = Vector2(180, 111)
 script = ExtResource("16_uvamu")
+
+[node name="Player" parent="." instance=ExtResource("12_46iyp")]
+scale = Vector2(2, 2)
+speed = 200
