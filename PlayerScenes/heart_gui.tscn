@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcd7b50p0q3fc"]
+
+[ext_resource type="Script" path="res://PlayerScripts/heart_gui.gd" id="1_qjjid"]
+[ext_resource type="Texture2D" uid="uid://cyfdky7l5ag8o" path="res://HUD.png" id="1_u17d7"]
+
+[node name="HeartGui" type="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(17, 16)
+offset_right = 17.0
+offset_bottom = 16.0
+script = ExtResource("1_qjjid")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-6, -13)
+texture = ExtResource("1_u17d7")
+centered = false
+hframes = 2
+vframes = 2
+frame = 1

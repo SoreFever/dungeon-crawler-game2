@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://d2xf46d7fn5yo"]
+[gd_scene load_steps=7 format=3 uid="uid://d2xf46d7fn5yo"]
 
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="1_b4k4d"]
+[ext_resource type="Script" path="res://PlayerScripts/game.gd" id="1_bl2av"]
 [ext_resource type="PackedScene" uid="uid://dim6j4a8h3ih6" path="res://PlayerScenes/test_enemy.tscn" id="3_asexy"]
 [ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="3_v1b3u"]
+[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="4_hmfih"]
+[ext_resource type="PackedScene" uid="uid://0hrso0woo5tx" path="res://PlayerScenes/powerup_container.tscn" id="6_8dbxn"]
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_bl2av")
 
 [node name="Player" parent="." instance=ExtResource("1_b4k4d")]
 
@@ -16,3 +20,15 @@ scale = Vector2(4, 4)
 
 [node name="Powerup" parent="." instance=ExtResource("3_v1b3u")]
 position = Vector2(284, -20)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Hearts_Container" parent="CanvasLayer" instance=ExtResource("4_hmfih")]
+scale = Vector2(4, 4)
+
+[node name="PowerupContainer" parent="CanvasLayer" instance=ExtResource("6_8dbxn")]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+scale = Vector2(2, 2)
