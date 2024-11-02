@@ -3067,7 +3067,6 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_gps8i")
 animation = &"die"
 frame = 6
-flip_h = true
 
 [node name="SwordHit" type="Area2D" parent="AnimatedSprite2D"]
 
