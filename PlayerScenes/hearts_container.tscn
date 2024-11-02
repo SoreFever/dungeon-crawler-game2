@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dplt4yw4l3o6i"]
+
+[ext_resource type="Script" path="res://PlayerScripts/hearts_container.gd" id="1_tldr5"]
+
+[node name="Hearts_Container" type="HBoxContainer"]
+script = ExtResource("1_tldr5")
