@@ -115,7 +115,8 @@ func normalMove(delta: float) -> void:
 	if (move_and_slide()):
 		var collision = get_last_slide_collision()
 		if collision.get_collider().name == "Player":
-			vector = vector * collision.get_collider().vector
+			pass
+			# vector = vector * collision.get_collider().vector
 			# to let full audio play, instead of immediate deleting
 			# we disable collision instead
 
@@ -196,7 +197,8 @@ func _on_start_timer_timeout() -> void:
 # Function for hitting the player.
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == player:
-		player.is_hit = true
+		pass
+		# player.is_hit = true
 
 # Function for timing out invincibility.
 func _on_hurt_timer_timeout() -> void:

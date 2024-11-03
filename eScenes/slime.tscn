@@ -1,17 +1,82 @@
-[gd_scene load_steps=5 format=3 uid="uid://bnlxqj55gdul3"]
+[gd_scene load_steps=16 format=3 uid="uid://bnlxqj55gdul3"]
 
 [ext_resource type="Script" path="res://eScripts/obstacle.gd" id="1_5jcqy"]
 [ext_resource type="AudioStream" uid="uid://c6sbakjglvtuf" path="res://eAssets/sword slash (sound effects) mani creation.ogg" id="2_gs7vm"]
-[ext_resource type="Texture2D" uid="uid://38j08w4xg55q" path="res://eAssets/Asteroid Brown.png" id="2_v8xu8"]
+[ext_resource type="Texture2D" uid="uid://cvvbwfef55a8i" path="res://eAssets/slime.png" id="3_ufqdg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6p2t"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_log6g"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sqv7"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqipx"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8q24"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgby7"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgu0e"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8f0m"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm8vx"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkog3"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18a23"]
+atlas = ExtResource("3_ufqdg")
+region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_p5r61"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6p2t")
+}],
 "loop": true,
 "name": &"dead",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_log6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sqv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sqv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sqv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sqv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sqv7")
+}],
 "loop": true,
 "name": &"hop",
 "speed": 5.0
@@ -23,7 +88,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_v8xu8")
+"texture": SubResource("AtlasTexture_wqipx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8q24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgby7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgu0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8f0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm8vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkog3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18a23")
 }],
 "loop": true,
 "name": &"stand",
@@ -31,7 +117,6 @@ animations = [{
 }]
 
 [node name="Obstacle" type="CharacterBody2D"]
-position = Vector2(15, -16)
 collision_layer = 3
 collision_mask = 5
 safe_margin = 0.001
@@ -50,9 +135,10 @@ scale = Vector2(0.25, 0.25)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
 polygon = PackedVector2Array(0, 12, -12, 12, -12, 4, -12, 0, -12, -8, 4, -12, 12, 4, 4, 12)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D/CollisionPolygon2D"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D/CollisionPolygon2D" groups=["Dangers", "Targets"]]
+position = Vector2(0, 8)
 sprite_frames = SubResource("SpriteFrames_p5r61")
-animation = &"stand"
+animation = &"dead"
 
 [node name="StopTimer" type="Timer" parent="."]
 wait_time = 0.5

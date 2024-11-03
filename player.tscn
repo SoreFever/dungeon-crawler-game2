@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d313obvd7hcxv" path="res://eAssets/QDOfWd.png" id="5_5ud4g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nfoe5"]
-radius = 8.24621
+radius = 3.16228
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2gjhj"]
 atlas = ExtResource("3_djkb8")

@@ -101,21 +101,25 @@ func normalMove(delta: float) -> void:
 	if !(stopped):
 		velocity += (accel * delta * vector)
 		velocity = velocity.limit_length(this_speed)
+		$Area2D/CollisionPolygon2D/AnimatedSprite2D.play("hop")
 	else:
 		velocity = (0 * 0 * Vector2.ZERO)
+		$Area2D/CollisionPolygon2D/AnimatedSprite2D.play("stand")
 	# collision detection with ship
 	# move_and_slide()
 	
 	if (move_and_slide()):
 		var collision = get_last_slide_collision()
 		if collision.get_collider().name == "Player":
-			vector = vector * collision.get_collider().vector
+			pass
+			# vector = -vector
 			# to let full audio play, instead of immediate deleting
 			# we disable collision instead
 
 
-func hurt(delta:float, damage:float) -> void:
-	health -= damage
+func hurt() -> void:
+	# health -= damage
+	health -= 1
 	# default invincibility is 4 seconds
 	is_hurt = true
 	$CollisionShape2D.disabled = true
@@ -128,15 +132,14 @@ func hurt(delta:float, damage:float) -> void:
 	vector = -((player.get_global_position() - position).normalized())
 	velocity = (knockback * vector)
 	if (health <= 0.0):
-		dead(delta)
+		dead()
 	else:
 		$HurtTimer.start(0.25)
 	
 
 # Function for when monster is dead.
-func dead(delta:float) -> void:
+func dead() -> void:
 	$Area2D/CollisionPolygon2D/AnimatedSprite2D.play("dead")
-	self.visible = false
 	$CollisionPolygon2D.disabled = true
 	$Area2D/CollisionPolygon2D.disabled = true
 	$DeadTimer.start(0.5)
@@ -190,7 +193,8 @@ func _on_start_timer_timeout() -> void:
 # Function for hitting the player.
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == player:
-		player.is_hit = true
+		player.hurt()
+		# player.is_hit = true
 
 # Function for timing out invincibility.
 func _on_hurt_timer_timeout() -> void:
