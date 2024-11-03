@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bo2hu703w6hep"
+path="res://.godot/imported/Ding - SFX.ogg-01935fd23c289f11d82455fbd6d99087.oggvorbisstr"
+
+[deps]
+
+source_file="res://sfx/Ding - SFX.ogg"
+dest_files=["res://.godot/imported/Ding - SFX.ogg-01935fd23c289f11d82455fbd6d99087.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
