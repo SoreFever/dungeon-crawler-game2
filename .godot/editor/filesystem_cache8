@@ -1,5 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1730592231
+::res://::1730596282
 default_bus_layout.tres::AudioBusLayout::2999170461527426903::1730504790::0::1::::<><>::
 export_presets.cfg::TextFile::-1::1727752996::0::1::::<><>::
 gitlog.txt::TextFile::-1::1730504790::0::1::::<><>::
@@ -10,27 +10,33 @@ player.gd::GDScript::-1::1729310598::0::1::::Player<>CharacterBody2D<>::
 Player.png::CompressedTexture2D::712431353070485962::1730512227::1730512247::1::::<><>::
 player.tscn::PackedScene::955294380277611965::1730515507::0::1::::<><>::res://player.gd<>res://eScripts/invincible_timer.gd<>uid://c0yc3ymrvvfk4::::res://eAssets/suguri.png<>uid://cj07mqy35v1kf::::res://sfx/TF2_ Frying Pan Hit Sound Download.ogg<>uid://d313obvd7hcxv::::res://eAssets/QDOfWd.png
 README.md::TextFile::-1::1729307140::0::1::::<><>::
+h_wall.tscn::PackedScene::7254804245337321341::1730596282::0::1::::<><>::res://eScripts/h_wall.gd
 spawn_point.tscn::PackedScene::4988048875630918309::1729827605::0::1::::<><>::res://eScenes/spawn_point.gd<>uid://bnlxqj55gdul3::::res://eScenes/slime.tscn
 v_wall.tscn::PackedScene::7690976866926791697::1729827593::0::1::::<><>::res://eScripts/v_wall.gd<>res://eScripts/area_2d.gd
-::res://eAssets/::1730592462
+::res://eAssets/::1730597057
 Asteroid Brown.png::CompressedTexture2D::2034004954136286404::1727732292::1730504825::1::::<><>::
+Dash.png::CompressedTexture2D::6667107600120776653::1730597051::1730597064::1::::<><>::
+heart.png::CompressedTexture2D::642449876529849292::1730594886::1730595496::1::::<><>::
+heartEmpty.png::CompressedTexture2D::3645661428583308117::1730595653::1730596803::1::::<><>::
 images.jpg::CompressedTexture2D::3939275077419613861::1727751619::1730504825::1::::<><>::
+noDash.png::CompressedTexture2D::2297937907124245621::1730597018::1730597064::1::::<><>::
 QDOfWd.png::CompressedTexture2D::9179948656605483779::1727752569::1730504825::1::::<><>::
 sg_lsr00.png::CompressedTexture2D::1490367502857654724::1727744755::1730504825::1::::<><>::
 slime.png::CompressedTexture2D::6290259290143227482::1730592462::1730592464::1::::<><>::
 suguri.png::CompressedTexture2D::6577280240548669597::1727658605::1730504826::1::::<><>::
 sword slash (sound effects) mani creation.ogg::AudioStreamOggVorbis::6985915576155949905::1729560298::1730504825::1::::<><>::
-::res://eScenes/::1730516100
+::res://eScenes/::1730596374
 bullet.tscn::PackedScene::8665678576287769835::1729827605::0::1::::<><>::res://eScripts/bullet.gd<>uid://vh7eudc8ausa::::res://eAssets/sg_lsr00.png<>uid://c3e17hnyln1rp::::res://sfx/SA2 Sonic andor Shadow Jump SFX (1080p HD).ogg<>uid://bo2hu703w6hep::::res://sfx/Ding - SFX.ogg
 main_scene.tscn::PackedScene::4767802234186975765::1730516100::0::1::::<><>::res://main_scene.gdshader<>uid://bwehjxpie3cyn::::res://eAssets/images.jpg<>res://eScripts/camera_2d.gd<>uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>uid://dhttjayvmx0l6::::res://v_wall.tscn<>res://eScripts/h_wall.gd<>res://eScripts/health_bar.gd<>res://eScenes/score.gd<>res://eScenes/spawn_point.gd
+health.gd::GDScript::-1::1730596374::0::1::::<>Node2D<>::
 score.gd::GDScript::-1::1727751356::0::1::::<>Node2D<>::
 skeleton.gd::GDScript::-1::1730515483::0::1::::Skeleton<>CharacterBody2D<>::
 skeleton.tscn::PackedScene::888289148108204698::1729827605::0::1::::<><>::res://eScenes/skeleton.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://38j08w4xg55q::::res://eAssets/Asteroid Brown.png<>res://eScripts/spawn_manager.gd<>uid://dvpypv38oyur0::::res://eScenes/bullet.tscn
-slime.tscn::PackedScene::3323009390243792538::1730516100::0::1::::<><>::res://eScripts/obstacle.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://38j08w4xg55q::::res://eAssets/Asteroid Brown.png
-spawn_point.gd::GDScript::-1::1730513480::0::1::::SpawnPoint<>Node<>::
+slime.tscn::PackedScene::3323009390243792538::1730593908::0::1::::<><>::res://eScripts/obstacle.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://cvvbwfef55a8i::::res://eAssets/slime.png
+spawn_point.gd::GDScript::-1::1730592852::0::1::::SpawnPoint<>Node<>::
 zombie.gd::GDScript::-1::1729821664::0::1::::Zombie<>CharacterBody2D<>::
 zombie.tscn::PackedScene::2948379870189613192::1729827605::0::1::::<><>::res://eScenes/zombie.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://38j08w4xg55q::::res://eAssets/Asteroid Brown.png
-::res://eScripts/::1730515956
+::res://eScripts/::1730593908
 area_2d.gd::GDScript::-1::1727748888::0::1::::<>Area2D<>::
 bullet.gd::GDScript::-1::1729819674::0::1::::Bullet<>CharacterBody2D<>::
 camera_2d.gd::GDScript::-1::1727734263::0::1::::<>Camera2D<>::
@@ -38,7 +44,7 @@ health_bar.gd::GDScript::-1::1730509881::0::1::::<>Node2D<>::
 h_door.gd::GDScript::-1::1729827772::0::1::::<>Node2D<>::
 h_wall.gd::GDScript::-1::1729559499::0::1::::<>Node2D<>::
 invincible_timer.gd::GDScript::-1::1727675218::0::1::::<>Timer<>::
-obstacle.gd::GDScript::-1::1730515956::0::1::::Slime<>CharacterBody2D<>::
+obstacle.gd::GDScript::-1::1730593908::0::1::::Slime<>CharacterBody2D<>::
 spawn_manager.gd::GDScript::-1::1730513480::0::1::::SpawnManager<>Node<>::
 v_wall.gd::GDScript::-1::1730514287::0::1::::VWall<>Node2D<>::
 ::res://PlayerAssets/::1730504790
@@ -96,7 +102,7 @@ character-topdown-attack-up-no-sword.png::CompressedTexture2D::83966616282755713
 ::res://PlayerAssets/sprites/enemies/::1730504825
 slime_green.png::CompressedTexture2D::5318355683746411072::1730504790::1730504825::1::::<><>::
 slime_purple.png::CompressedTexture2D::1596373240230338023::1730504790::1730504825::1::::<><>::
-::res://PlayerAssets/sprites/MyCharacter/::1730504825
+::res://PlayerAssets/sprites/MyCharacter/::1730595493
 base-attack-sheet.png::CompressedTexture2D::2397801809522997259::1730504790::1730504825::1::::<><>::
 base-Sheet.png::CompressedTexture2D::1533218147531212592::1730504790::1730504825::1::::<><>::
 base-special-Sheet.png::CompressedTexture2D::8928253002098054035::1730504790::1730504825::1::::<><>::
@@ -120,8 +126,8 @@ powerup.gd::GDScript::-1::1730504790::0::1::::<>Area2D<>::
 test_door.gd::GDScript::-1::1730504790::0::1::::<>Area2D<>::
 test_door_2.gd::GDScript::-1::1730504790::0::1::::<>Area2D<>::
 test_enemy.gd::GDScript::-1::1730504790::0::1::::<>Node2D<>::
-::res://PlayerShaders/::1730516100
-player.gdshader::Shader::-1::1730516100::0::1::::<><>::
+::res://PlayerShaders/::1730593908
+player.gdshader::Shader::-1::1730593908::0::1::::<><>::
 ::res://sfx/::1730504825
 Ding - SFX.ogg::AudioStreamOggVorbis::3425265149482764491::1727747293::1730504825::1::::<><>::
 Pew Sound Effect.ogg::AudioStreamOggVorbis::8125439424471148128::1727747036::1730504825::1::::<><>::

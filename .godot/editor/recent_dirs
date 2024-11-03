@@ -1,7 +1,7 @@
-res://eScenes
 res://eAssets
-res://PlayerAssets/sprites/enemies
 res://
+res://eScenes
+res://PlayerAssets/sprites/enemies
 res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT
 res://PlayerScripts
 res://PlayerScenes

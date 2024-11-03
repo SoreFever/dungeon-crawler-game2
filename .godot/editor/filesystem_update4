@@ -2,3 +2,11 @@ res://eScenes/slime.tscn
 res://PlayerShaders/player.gdshader
 res://eScenes/spawn_point.gd
 res://eScripts/obstacle.gd
+res://eScenes/main_scene.tscn
+res://eScripts/spawn_manager.gd
+res://eScenes/health.gd
+res://PlayerScenes/powerup.tscn
+res://PlayerScenes/test_enemy.tscn
+res://PlayerScenes/player.tscn
+res://eScenes/zombie.tscn
+res://PlayerScenes/game.tscn
