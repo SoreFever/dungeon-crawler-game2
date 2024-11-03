@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dn1a2haiwcv2g"
+path="res://.godot/imported/Pew Sound Effect.ogg-7d7b30884c3db39b248c17f374ae4a55.oggvorbisstr"
+
+[deps]
+
+source_file="res://sfx/Pew Sound Effect.ogg"
+dest_files=["res://.godot/imported/Pew Sound Effect.ogg-7d7b30884c3db39b248c17f374ae4a55.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
