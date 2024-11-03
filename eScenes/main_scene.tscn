@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=19 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
@@ -16,11 +16,17 @@
 [ext_resource type="Script" path="res://eScripts/health_bar.gd" id="14_yjwmw"]
 [ext_resource type="Script" path="res://eScenes/score.gd" id="16_42ad4"]
 [ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="16_uvamu"]
+[ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="16_yus8q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("1_4bnn5")
 
 [node name="MainScene" type="Node2D"]
+
+[node name="PauseMenu" parent="." instance=ExtResource("16_yus8q")]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -177,3 +183,4 @@ texture = ExtResource("12_jguk7")
 position = Vector2(1, -12)
 stream = ExtResource("14_6ooaf")
 autoplay = true
+bus = &"BGM"

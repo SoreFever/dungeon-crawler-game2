@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cdm1r341jdlt7"]
+[gd_scene load_steps=3 format=3 uid="uid://cdm1r341jdlt7"]
 
 [ext_resource type="Script" path="res://PlayerScripts/option_menu.gd" id="1_5q74s"]
+[ext_resource type="PackedScene" uid="uid://co23lr34ioukj" path="res://PlayerScenes/volume_slider.tscn" id="2_juk4f"]
 
 [node name="OptionMenu" type="Control"]
 layout_mode = 3
@@ -12,20 +13,52 @@ grow_vertical = 2
 script = ExtResource("1_5q74s")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -86.0
+offset_right = 103.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="Volume" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="master_label" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Volume"
+theme_override_font_sizes/font_size = 64
+text = "Master Volume"
+
+[node name="master_slider" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_juk4f")]
+layout_mode = 2
+bus_name = "Master"
+
+[node name="bgm_label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Background Music Volume"
+
+[node name="bgm_slider" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_juk4f")]
+layout_mode = 2
+bus_name = "BGM"
+
+[node name="sfx_label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Sound Effects Volume"
+
+[node name="sfx_slider" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_juk4f")]
+layout_mode = 2
+bus_name = "SFX"
 
 [node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 64
 text = "Back"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Volume" to="." method="_on_volume_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
