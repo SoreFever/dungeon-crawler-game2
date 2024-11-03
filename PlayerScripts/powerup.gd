@@ -32,4 +32,4 @@ func _physics_process(delta: float) -> void:
 			player.buff_dash_cooldown()
 		elif effects[n-1] == "SpecialCD":
 			# reduce special cooldown
-			player.buff_special_cooldownt()
+			player.buff_special_cooldown()

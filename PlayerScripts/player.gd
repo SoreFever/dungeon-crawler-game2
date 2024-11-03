@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+signal healthChanged
+signal healthIncreased
+signal powerupChanged
+
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
 @onready var attack_sound: AudioStreamPlayer2D = $AnimatedSprite2D/SwordHit/attack_sound
@@ -9,7 +13,9 @@ extends CharacterBody2D
 @onready var die_sound: AudioStreamPlayer2D = $die_sound
 @export var speed := 400
 @export var dash_speed := speed + 500
+@export var max_hp := 3
 @export var hp := 3
+@export var powerups := []
 var can_attack := true
 var dashing := false
 var can_dash := true
@@ -111,9 +117,9 @@ func move_check():
 func hurt():
 	if !is_hurt and can_hurt:
 		is_hurt = true
-		print("You took 1 damage")
 		state_machine.travel("hurt_"+last_direction)
 		hp -= 1
+		healthChanged.emit(hp)
 		hurt_sound.play()
 		if on_second_wind:
 			die()
@@ -143,24 +149,34 @@ func second_wind():
 	
 
 func buff_movement():
+	powerups.append(1) #1 assigned to speed
+	powerupChanged.emit(powerups.size())
 	print("Gained movement speed")
-	if speed < 900:
+	if speed < 900: #limit
 		speed += 100
 		dash_speed += 100
 
-func buff_health():
+func buff_health(): 
+	powerups.append(2) #2 assigned to health
 	print("Gained an extra heart")
-	if hp < 10:
+	if hp < 10: #limit
 		hp += 1
+		max_hp += 1
+		healthIncreased.emit(hp)
+
 
 func buff_dash_cooldown():
+	powerups.append(3) #3 assigned to dash cd
+	powerupChanged.emit(powerups.size())
 	print("Dash cooldown reduced")
-	if $can_dash_timer.wait_time > .25:
+	if $can_dash_timer.wait_time > .25: #limit
 		$can_dash_timer.wait_time -= .25
 
 func buff_special_cooldown():
+	powerups.append(4) #4 assigned to special cd
+	powerupChanged.emit(powerups.size())
 	print("Special cooldown reduced")
-	if $can_special_timer.wait_time > .25:
+	if $can_special_timer.wait_time > .25: #limit
 		$can_special_timer.wait_time -= .25
 	
 
@@ -207,3 +223,4 @@ func _on_hurt_timer_timeout() -> void:
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
 	get_tree().reload_current_scene()
+	hp = 3
