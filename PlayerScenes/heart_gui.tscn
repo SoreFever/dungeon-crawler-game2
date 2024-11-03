@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://bcd7b50p0q3fc"]
+[gd_scene load_steps=3 format=3 uid="uid://buk3ipggh0s8y"]
 
 [ext_resource type="Script" path="res://PlayerScripts/heart_gui.gd" id="1_qjjid"]
-[ext_resource type="Texture2D" uid="uid://cyfdky7l5ag8o" path="res://HUD.png" id="1_u17d7"]
+[ext_resource type="Texture2D" uid="uid://c2mbbqidnwvm0" path="res://HUD.png" id="1_u17d7"]
 
 [node name="HeartGui" type="Panel"]
 self_modulate = Color(1, 1, 1, 0)

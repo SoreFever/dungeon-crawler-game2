@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=18 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
 [ext_resource type="Script" path="res://eScenes/spawn_manager.gd" id="4_ntc8e"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="5_eda5a"]
+[ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="6_hrmsi"]
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
 [ext_resource type="PackedScene" uid="uid://btmndr55f74v1" path="res://PlayerScenes/test_door.tscn" id="10_dtkbt"]
 [ext_resource type="Script" path="res://eScenes/health.gd" id="10_ti60p"]
@@ -46,6 +47,8 @@ script = ExtResource("8_kwalt")
 
 [node name="SpawnManager" type="Node" parent="."]
 script = ExtResource("4_ntc8e")
+obstacle_scene = ExtResource("10_dtkbt")
+powerup = ExtResource("6_hrmsi")
 
 [node name="Spawner" type="Marker2D" parent="SpawnManager"]
 position = Vector2(180, 111)
@@ -80,10 +83,13 @@ position = Vector2(197, 17)
 script = ExtResource("16_uvamu")
 
 [node name="PlayerMarker" type="Marker2D" parent="SpawnManager"]
+position = Vector2(0, 111)
 
-[node name="Test_Door" parent="SpawnManager" instance=ExtResource("10_dtkbt")]
-position = Vector2(1, -148)
-scale = Vector2(0.25, 0.25)
+[node name="DoorMarker" type="Marker2D" parent="SpawnManager"]
+position = Vector2(0, -142)
+
+[node name="PowerUpMarker" type="Marker2D" parent="SpawnManager"]
+position = Vector2(90, -78)
 
 [node name="VWall" parent="." instance=ExtResource("12_h1ju2")]
 
@@ -131,7 +137,7 @@ text = "Name: Mark Luu
 NSID: ogt386"
 
 [node name="Player" parent="." instance=ExtResource("12_46iyp")]
-position = Vector2(0, 126)
+position = Vector2(0, 140)
 scale = Vector2(2, 2)
 speed = 200
 
@@ -168,5 +174,6 @@ offset_bottom = 74.0
 texture = ExtResource("12_jguk7")
 
 [node name="BGM" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(1, -12)
 stream = ExtResource("14_6ooaf")
 autoplay = true

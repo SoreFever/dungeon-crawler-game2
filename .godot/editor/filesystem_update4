@@ -15,3 +15,5 @@ res://eScripts/v_wall.gd
 res://eScripts/h_wall.gd
 res://PlayerScripts/test_door.gd
 res://PlayerScenes/test_door.tscn
+res://PlayerScenes/heart_gui.tscn
+res://PlayerScenes/powerup_container.tscn

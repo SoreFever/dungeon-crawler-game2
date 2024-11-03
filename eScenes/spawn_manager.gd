@@ -2,10 +2,12 @@ extends Node
 
 @export var enemies = 0
 @export var obstacle_scene : PackedScene
+@export var powerup : PackedScene
 @onready var target_scene = get_node("/root/MainScene")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	assert(obstacle_scene)
+	assert(powerup)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -14,6 +16,10 @@ func _process(delta: float) -> void:
 		var door := obstacle_scene.instantiate()
 		door.position = $DoorMarker.position
 		target_scene.add_child(door)
+		
+		var item = powerup.instantiate()
+		item.position = $PowerUpMarker.position
+		target_scene.add_child(item)
 
 # Called when entering a door or something that triggers respawns.
 func respawn() -> void:
