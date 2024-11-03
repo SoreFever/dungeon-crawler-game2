@@ -194,6 +194,7 @@ func _on_start_timer_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == player:
 		player.hurt()
+		vector = -vector
 		# player.is_hit = true
 
 # Function for timing out invincibility.

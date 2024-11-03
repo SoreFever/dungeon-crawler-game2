@@ -10,3 +10,8 @@ res://PlayerScenes/test_enemy.tscn
 res://PlayerScenes/player.tscn
 res://eScenes/zombie.tscn
 res://PlayerScenes/game.tscn
+res://eScenes/spawn_manager.gd
+res://eScripts/v_wall.gd
+res://eScripts/h_wall.gd
+res://PlayerScripts/test_door.gd
+res://PlayerScenes/test_door.tscn
