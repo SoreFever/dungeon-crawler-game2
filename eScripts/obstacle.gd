@@ -1,5 +1,7 @@
 extends CharacterBody2D
 class_name Slime
+
+signal enemies_changed
 @export var max_distance := 400.0
 @export var accel := 5000.0
 @export var vector := Vector2.ZERO
@@ -25,6 +27,7 @@ var stopped = false
 func _ready() -> void:
 	# setAsteroidDirection()
 	vector = ((player.get_global_position() - position).normalized())
+	enemies_changed.connect(get_parent().get_node("SpawnManager").subtract_enemies)
 	
 	
 
@@ -122,8 +125,10 @@ func hurt() -> void:
 	health -= 1
 	# default invincibility is 4 seconds
 	is_hurt = true
-	$CollisionShape2D.disabled = true
-	$Area2D.disabled = true
+	
+	$CollisionPolygon2D.disabled = true
+	
+	$Area2D/CollisionPolygon2D.disabled = true
 	# $CPUParticles2D.emitting = true
 	# play animations and audio
 	$Area2D/CollisionPolygon2D/AnimatedSprite2D.play("hurt")
@@ -192,20 +197,24 @@ func _on_start_timer_timeout() -> void:
 
 # Function for hitting the player.
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body == player:
-		player.hurt()
-		vector = -vector
+	#already have a hurt detection in player
+	pass
+	#if body == player:
+		#player.hurt()
+		#vector = -vector
 		# player.is_hit = true
 
 # Function for timing out invincibility.
 func _on_hurt_timer_timeout() -> void:
 	$HurtTimer.stop()
 	is_hurt = false
-	$CollisionShape2D.disabled = false
-	$Area2D.disabled = false
+	$CollisionPolygon2D.disabled = false
+	$Area2D/CollisionPolygon2D.disabled = false
 	# reset movement
 	velocity = (0 * Vector2.ZERO)
 
 # Function for having been dead for a while.
 func _on_dead_timer_timeout() -> void:
 	self.queue_free() # Replace with function body.
+	enemies_changed.emit()
+	
