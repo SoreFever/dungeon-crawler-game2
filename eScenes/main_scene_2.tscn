@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://ccnwnt6mlx5ag"]
+[gd_scene load_steps=19 format=3 uid="uid://ccnwnt6mlx5ag"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_sxl67"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_2o80q"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://eScenes/health.gd" id="14_aca0w"]
 [ext_resource type="Texture2D" uid="uid://jfhb5jo0s3q3" path="res://eAssets/heart.png" id="15_usufe"]
 [ext_resource type="Texture2D" uid="uid://c18uj2bm5se5r" path="res://eAssets/Dash.png" id="16_s7tg6"]
+[ext_resource type="PackedScene" uid="uid://clafve4rtuujh" path="res://PlayerScenes/game_over.tscn" id="17_6kt3c"]
 [ext_resource type="AudioStream" uid="uid://cfws136mre8sw" path="res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3" id="17_cklgo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
@@ -165,4 +166,5 @@ bus = &"BGM"
 [node name="Player" parent="." instance=ExtResource("13_q7aax")]
 position = Vector2(-254, -1)
 scale = Vector2(4, 4)
-hp = 50
+
+[node name="GameOver" parent="." instance=ExtResource("17_6kt3c")]

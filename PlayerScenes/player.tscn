@@ -1194,13 +1194,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e5rp0"]
-size = Vector2(5, 29.75)
+size = Vector2(23.3333, 7.4375)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpqve"]
 radius = 22.0014
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vljxb"]
-size = Vector2(80, 88)
+size = Vector2(32, 40)
 
 [sub_resource type="Animation" id="Animation_qupct"]
 length = 0.001
@@ -3098,7 +3098,7 @@ bus = &"SFX"
 scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone"]
-position = Vector2(0, 2)
+position = Vector2(0, -2)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_vljxb")
 

@@ -1,3 +1,5 @@
+Label
+Node
 Marker2D
 AudioStreamPlayer2D
 TextureRect
@@ -10,5 +12,3 @@ AnimatedSprite2D
 Timer
 AnimationTree
 CanvasLayer
-Label
-Node
