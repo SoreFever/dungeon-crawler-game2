@@ -4,21 +4,21 @@ extends Area2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var n := randi_range(1,4)
 @export var effects := ["Movement","Health","DashCD","SpecialCD"]
-var entered := false
+var powerup_entered := false
 
 func _ready() -> void:
 	$Sprite2D.texture = load("res://PlayerAssets/sprites/powerups/base-powerups"+str(n)+".png")
 
 
 func _on_area_entered(area: Area2D) -> void:
-	entered = true
+	powerup_entered = true
 
 
 func _on_area_exited(area: Area2D) -> void:
-	entered = false
+	powerup_entered = false
 
 func _physics_process(delta: float) -> void:
-	if entered and Input.is_action_just_pressed("interact"):
+	if powerup_entered and Input.is_action_just_pressed("interact"):
 		animation_player.play("pickup_powerup")
 		var player = get_parent().get_node("Player")
 		if effects[n-1] == "Movement":

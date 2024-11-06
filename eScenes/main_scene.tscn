@@ -1,7 +1,7 @@
-[gd_scene load_steps=19 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=21 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
-[ext_resource type="Texture2D" uid="uid://bwehjxpie3cyn" path="res://eAssets/images.jpg" id="2_isrpy"]
+[ext_resource type="Texture2D" uid="uid://cogd2tmlymhka" path="res://assets/rooms/4-Doors.png" id="3_du31s"]
 [ext_resource type="Script" path="res://eScenes/spawn_manager.gd" id="4_ntc8e"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="5_eda5a"]
 [ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="6_hrmsi"]
@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://eScenes/score.gd" id="16_42ad4"]
 [ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="16_uvamu"]
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="16_yus8q"]
+[ext_resource type="PackedScene" uid="uid://bayv80kgrvtdt" path="res://PlayerScenes/test_door_3.tscn" id="18_dd8lp"]
+[ext_resource type="PackedScene" uid="uid://b3ylhxtwhd8of" path="res://PlayerScenes/test_door_2.tscn" id="19_assjn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("1_4bnn5")
@@ -40,11 +42,13 @@ offset_right = 1140.0
 offset_bottom = 601.0
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
-offset_left = -287.0
-offset_top = -161.0
-offset_right = 290.0
-offset_bottom = 183.0
-texture = ExtResource("2_isrpy")
+offset_left = -359.0
+offset_top = -194.0
+offset_right = 2529.0
+offset_bottom = 1366.0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_du31s")
+expand_mode = 1
 
 [node name="Camera2D" type="Camera2D" parent="."]
 ignore_rotation = false
@@ -53,7 +57,6 @@ script = ExtResource("8_kwalt")
 
 [node name="SpawnManager" type="Node" parent="."]
 script = ExtResource("4_ntc8e")
-obstacle_scene = ExtResource("10_dtkbt")
 powerup = ExtResource("6_hrmsi")
 
 [node name="Spawner" type="Marker2D" parent="SpawnManager"]
@@ -95,7 +98,7 @@ position = Vector2(0, 111)
 position = Vector2(0, -142)
 
 [node name="PowerUpMarker" type="Marker2D" parent="SpawnManager"]
-position = Vector2(90, -78)
+position = Vector2(-1, -44)
 
 [node name="VWall" parent="." instance=ExtResource("12_h1ju2")]
 
@@ -144,8 +147,9 @@ NSID: ogt386"
 
 [node name="Player" parent="." instance=ExtResource("12_46iyp")]
 position = Vector2(0, 140)
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
 speed = 200
+hp = 50
 
 [node name="HUD" type="Node2D" parent="."]
 position = Vector2(-223, -128)
@@ -184,3 +188,15 @@ position = Vector2(1, -12)
 stream = ExtResource("14_6ooaf")
 autoplay = true
 bus = &"BGM"
+
+[node name="Test_Door" parent="." instance=ExtResource("10_dtkbt")]
+position = Vector2(256, -2)
+scale = Vector2(0.25, 0.25)
+
+[node name="Test_Door2" parent="." instance=ExtResource("19_assjn")]
+position = Vector2(-1, -132)
+scale = Vector2(0.5, 0.5)
+
+[node name="Test_Door3" parent="." instance=ExtResource("18_dd8lp")]
+position = Vector2(-256, 2)
+scale = Vector2(0.5, 0.5)
