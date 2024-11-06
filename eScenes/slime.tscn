@@ -116,11 +116,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Obstacle" type="CharacterBody2D"]
+[node name="Obstacle" type="CharacterBody2D" groups=["Dangers", "Targets"]]
+scale = Vector2(4, 4)
 collision_layer = 3
 collision_mask = 5
 safe_margin = 0.001
 script = ExtResource("1_5jcqy")
+health = 1
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 scale = Vector2(0.25, 0.25)
@@ -135,10 +137,12 @@ scale = Vector2(0.25, 0.25)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
 polygon = PackedVector2Array(-12, 24, -20, 16, -12, -8, -12, -8, -12, -8, 4, -8, 20, 16, 8, 24)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D/CollisionPolygon2D" groups=["Dangers", "Targets"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D/CollisionPolygon2D"]
+texture_filter = 1
 position = Vector2(0, 8)
 sprite_frames = SubResource("SpriteFrames_p5r61")
-animation = &"dead"
+animation = &"stand"
+frame_progress = 0.638375
 
 [node name="StopTimer" type="Timer" parent="."]
 wait_time = 0.5

@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://PlayerScripts/game.gd" id="1_bl2av"]
 [ext_resource type="PackedScene" uid="uid://dim6j4a8h3ih6" path="res://PlayerScenes/test_enemy.tscn" id="3_asexy"]
 [ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="3_v1b3u"]
-[ext_resource type="PackedScene" path="res://PlayerScenes/hearts_container.tscn" id="4_hmfih"]
+[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="4_hmfih"]
 [ext_resource type="PackedScene" uid="uid://ck5yhiwihjchy" path="res://PlayerScenes/powerup_container.tscn" id="6_8dbxn"]
 
 [node name="Game" type="Node2D"]

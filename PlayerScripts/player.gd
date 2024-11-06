@@ -38,19 +38,20 @@ func get_input():
 	dash_check(input_direction)
 	
 	# Prevents animations from playing until hurt animation is done
+	
+	if Input.is_action_just_pressed("attack") and can_attack:
+		can_attack = false
+		$can_attack_timer.start()
+		state_machine.travel("attack_"+last_direction)
+		attack_sound.play()
+		return
+	if Input.is_action_just_pressed("special") and can_special:
+		can_special = false
+		$can_special_timer.start()
+		state_machine.travel("special_"+last_direction)
+		special_sound.play()
+		return
 	if !is_hurt:
-		if Input.is_action_just_pressed("attack") and can_attack:
-			can_attack = false
-			$can_attack_timer.start()
-			state_machine.travel("attack_"+last_direction)
-			attack_sound.play()
-			return
-		if Input.is_action_just_pressed("special") and can_special:
-			can_special = false
-			$can_special_timer.start()
-			state_machine.travel("special_"+last_direction)
-			special_sound.play()
-			return
 		move_check()
 
 func dash_check(input_direction: Vector2):
@@ -152,6 +153,7 @@ func buff_movement():
 	powerups.append(1) #1 assigned to speed
 	powerupChanged.emit(powerups.size())
 	print("Gained movement speed")
+	print("Current speed: " + str(speed))
 	if speed < 900: #limit
 		speed += 100
 		dash_speed += 100
@@ -159,6 +161,7 @@ func buff_movement():
 func buff_health(): 
 	powerups.append(2) #2 assigned to health
 	print("Gained an extra heart")
+	print("Current health: " + str(hp))
 	if hp < 10: #limit
 		hp += 1
 		max_hp += 1
@@ -169,6 +172,7 @@ func buff_dash_cooldown():
 	powerups.append(3) #3 assigned to dash cd
 	powerupChanged.emit(powerups.size())
 	print("Dash cooldown reduced")
+	print("Current dash cooldown: " + str($can_dash_timer.wait_time))
 	if $can_dash_timer.wait_time > .25: #limit
 		$can_dash_timer.wait_time -= .25
 
@@ -176,6 +180,7 @@ func buff_special_cooldown():
 	powerups.append(4) #4 assigned to special cd
 	powerupChanged.emit(powerups.size())
 	print("Special cooldown reduced")
+	print("Current special cooldown: " + str($can_special_timer.wait_time))
 	if $can_special_timer.wait_time > .25: #limit
 		$can_special_timer.wait_time -= .25
 	
@@ -222,5 +227,5 @@ func _on_hurt_timer_timeout() -> void:
 
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file("res://eScenes/main_scene.tscn")
 	hp = 3
