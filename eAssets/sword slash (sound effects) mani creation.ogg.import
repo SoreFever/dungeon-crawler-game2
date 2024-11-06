@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c6sbakjglvtuf"
+path="res://.godot/imported/sword slash (sound effects) mani creation.ogg-0d22a5ae11fc2e7cc2948b46e1064b62.oggvorbisstr"
+
+[deps]
+
+source_file="res://eAssets/sword slash (sound effects) mani creation.ogg"
+dest_files=["res://.godot/imported/sword slash (sound effects) mani creation.ogg-0d22a5ae11fc2e7cc2948b46e1064b62.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

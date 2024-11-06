@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://b441mxkpo1vfl"]
+
+[ext_resource type="Texture2D" uid="uid://cyfdky7l5ag8o" path="res://HUD.png" id="1_rwxh0"]
+[ext_resource type="Script" path="res://PlayerScripts/powerup_gui.gd" id="1_sbiry"]
+
+[node name="PowerupGui" type="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(32, 32)
+offset_right = 32.0
+offset_bottom = 32.0
+script = ExtResource("1_sbiry")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_rwxh0")
+centered = false
+hframes = 2
+vframes = 2
+frame = 3

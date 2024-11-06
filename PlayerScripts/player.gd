@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+signal healthChanged
+signal healthIncreased
+signal powerupChanged
+
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
 @onready var attack_sound: AudioStreamPlayer2D = $AnimatedSprite2D/SwordHit/attack_sound
@@ -9,7 +13,9 @@ extends CharacterBody2D
 @onready var die_sound: AudioStreamPlayer2D = $die_sound
 @export var speed := 400
 @export var dash_speed := speed + 500
+@export var max_hp := 3
 @export var hp := 3
+@export var powerups := []
 var can_attack := true
 var dashing := false
 var can_dash := true
@@ -32,19 +38,20 @@ func get_input():
 	dash_check(input_direction)
 	
 	# Prevents animations from playing until hurt animation is done
+	
+	if Input.is_action_just_pressed("attack") and can_attack:
+		can_attack = false
+		$can_attack_timer.start()
+		state_machine.travel("attack_"+last_direction)
+		attack_sound.play()
+		return
+	if Input.is_action_just_pressed("special") and can_special:
+		can_special = false
+		$can_special_timer.start()
+		state_machine.travel("special_"+last_direction)
+		special_sound.play()
+		return
 	if !is_hurt:
-		if Input.is_action_just_pressed("attack") and can_attack:
-			can_attack = false
-			$can_attack_timer.start()
-			state_machine.travel("attack_"+last_direction)
-			attack_sound.play()
-			return
-		if Input.is_action_just_pressed("special") and can_special:
-			can_special = false
-			$can_special_timer.start()
-			state_machine.travel("special_"+last_direction)
-			special_sound.play()
-			return
 		move_check()
 
 func dash_check(input_direction: Vector2):
@@ -111,9 +118,9 @@ func move_check():
 func hurt():
 	if !is_hurt and can_hurt:
 		is_hurt = true
-		print("You took 1 damage")
 		state_machine.travel("hurt_"+last_direction)
 		hp -= 1
+		healthChanged.emit(hp)
 		hurt_sound.play()
 		if on_second_wind:
 			die()
@@ -125,6 +132,7 @@ func hurt():
 			$can_hurt_timer.start()
 
 func die():
+	can_hurt = false
 	is_dying = true
 	on_second_wind = false
 	$second_wind_timer.stop()
@@ -142,24 +150,38 @@ func second_wind():
 	
 
 func buff_movement():
+	powerups.append(1) #1 assigned to speed
+	powerupChanged.emit(powerups.size())
 	print("Gained movement speed")
-	if speed < 900:
+	print("Current speed: " + str(speed))
+	if speed < 900: #limit
 		speed += 100
 		dash_speed += 100
 
-func buff_health():
+func buff_health(): 
+	powerups.append(2) #2 assigned to health
 	print("Gained an extra heart")
-	if hp < 10:
+	print("Current health: " + str(hp))
+	if hp < 10: #limit
 		hp += 1
+		max_hp += 1
+		healthIncreased.emit(hp)
+
 
 func buff_dash_cooldown():
+	powerups.append(3) #3 assigned to dash cd
+	powerupChanged.emit(powerups.size())
 	print("Dash cooldown reduced")
-	if $can_dash_timer.wait_time > .25:
+	print("Current dash cooldown: " + str($can_dash_timer.wait_time))
+	if $can_dash_timer.wait_time > .25: #limit
 		$can_dash_timer.wait_time -= .25
 
 func buff_special_cooldown():
+	powerups.append(4) #4 assigned to special cd
+	powerupChanged.emit(powerups.size())
 	print("Special cooldown reduced")
-	if $can_special_timer.wait_time > .25:
+	print("Current special cooldown: " + str($can_special_timer.wait_time))
+	if $can_special_timer.wait_time > .25: #limit
 		$can_special_timer.wait_time -= .25
 	
 
@@ -200,8 +222,10 @@ func _on_can_hurt_timer_timeout() -> void:
 	can_hurt = true
 	
 func _on_hurt_timer_timeout() -> void:
-	is_hurt = false
+	if !(is_dying):
+		is_hurt = false
 
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file("res://eScenes/main_scene.tscn")
+	hp = 3

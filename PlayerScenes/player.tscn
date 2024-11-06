@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://ca2xvejd67dve" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-left.png" id="3_6wlce"]
 [ext_resource type="Texture2D" uid="uid://cckaumoayiews" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-right.png" id="4_lx3vl"]
 [ext_resource type="Texture2D" uid="uid://c4qkcbxhvyvha" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-up.png" id="5_6ljf3"]
-[ext_resource type="Texture2D" uid="uid://b0oragj8ydcjk" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-down.png" id="6_500yw"]
-[ext_resource type="Texture2D" uid="uid://b4gf8iyfb0esi" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-right.png" id="7_5kwu0"]
 [ext_resource type="Texture2D" uid="uid://bddscwmc14rqd" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-down-Sheet.png" id="7_8x070"]
 [ext_resource type="Texture2D" uid="uid://edfqbrka87gf" path="res://PlayerAssets/sprites/Character-Base-Topdown/character-topdown-die-right.png" id="7_hnvuk"]
 [ext_resource type="Texture2D" uid="uid://de2hl7c4ie0ud" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-idle-cycle-berserk-Sheet.png" id="7_u80eh"]
@@ -22,6 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://dqbqcestgh4mh" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-right.png" id="11_xe2yh"]
 [ext_resource type="Texture2D" uid="uid://c6jale5btkehd" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-right-Sheet.png" id="12_xt2ek"]
 [ext_resource type="Texture2D" uid="uid://bl5eiqjemhr60" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-up-Sheet.png" id="13_bvbuv"]
+[ext_resource type="Texture2D" uid="uid://kfdv1giwtbck" path="res://Player.png" id="15_0rhau"]
+[ext_resource type="Texture2D" uid="uid://b0oragj8ydcjk" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-down.png" id="15_8ad4r"]
+[ext_resource type="Texture2D" uid="uid://b4gf8iyfb0esi" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-right.png" id="17_qlk3f"]
 [ext_resource type="AudioStream" uid="uid://cydcslyk2qvnr" path="res://PlayerAssets/music/slash.ogg" id="23_4itwr"]
 [ext_resource type="AudioStream" uid="uid://1ff2tns57d38" path="res://PlayerAssets/music/special.wav" id="24_fjse4"]
 [ext_resource type="AudioStream" uid="uid://cgpntg1vtwnvf" path="res://PlayerAssets/music/dash.wav" id="25_kipih"]
@@ -292,59 +293,51 @@ region = Rect2(140, 0, 28, 21)
 atlas = ExtResource("7_hnvuk")
 region = Rect2(168, 0, 28, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_o1ujp"]
-atlas = ExtResource("6_500yw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o7cw"]
+atlas = ExtResource("15_8ad4r")
 region = Rect2(0, 0, 14, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fj0hc"]
-atlas = ExtResource("6_500yw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7mbs"]
+atlas = ExtResource("15_8ad4r")
 region = Rect2(14, 0, 14, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dmwxk"]
-atlas = ExtResource("6_500yw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtd16"]
+atlas = ExtResource("15_8ad4r")
 region = Rect2(28, 0, 14, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2fb8y"]
-atlas = ExtResource("6_500yw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqg0x"]
+atlas = ExtResource("15_8ad4r")
 region = Rect2(42, 0, 14, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkuf1"]
-atlas = ExtResource("6_500yw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_inrn6"]
+atlas = ExtResource("15_8ad4r")
 region = Rect2(56, 0, 14, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ev10c"]
-atlas = ExtResource("7_5kwu0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeh2r"]
+atlas = ExtResource("15_0rhau")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rly6b"]
+atlas = ExtResource("15_0rhau")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnnao"]
+atlas = ExtResource("17_qlk3f")
 region = Rect2(0, 0, 13, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_najyk"]
-atlas = ExtResource("7_5kwu0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3whet"]
+atlas = ExtResource("17_qlk3f")
 region = Rect2(13, 0, 13, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bpo0d"]
-atlas = ExtResource("7_5kwu0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbnor"]
+atlas = ExtResource("17_qlk3f")
 region = Rect2(26, 0, 13, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ffkg8"]
-atlas = ExtResource("7_5kwu0")
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4qy2"]
+atlas = ExtResource("17_qlk3f")
 region = Rect2(39, 0, 13, 21)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_awmvd"]
-atlas = ExtResource("7_5kwu0")
-region = Rect2(0, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gocrk"]
-atlas = ExtResource("7_5kwu0")
-region = Rect2(13, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sopyj"]
-atlas = ExtResource("7_5kwu0")
-region = Rect2(26, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nn7n4"]
-atlas = ExtResource("7_5kwu0")
-region = Rect2(39, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ovsxh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm8c1"]
 atlas = ExtResource("8_hoif4")
 region = Rect2(0, 0, 14, 22)
 
@@ -892,19 +885,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_o1ujp")
+"texture": SubResource("AtlasTexture_0o7cw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fj0hc")
+"texture": SubResource("AtlasTexture_d7mbs")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dmwxk")
+"texture": SubResource("AtlasTexture_mtd16")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2fb8y")
+"texture": SubResource("AtlasTexture_iqg0x")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fkuf1")
+"texture": SubResource("AtlasTexture_inrn6")
 }],
 "loop": true,
 "name": &"idle_down",
@@ -912,16 +905,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ev10c")
+"texture": SubResource("AtlasTexture_oeh2r")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_najyk")
+"texture": SubResource("AtlasTexture_oeh2r")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bpo0d")
+"texture": SubResource("AtlasTexture_rly6b")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ffkg8")
+"texture": SubResource("AtlasTexture_rly6b")
 }],
 "loop": true,
 "name": &"idle_left",
@@ -929,16 +922,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_awmvd")
+"texture": SubResource("AtlasTexture_xnnao")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gocrk")
+"texture": SubResource("AtlasTexture_3whet")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sopyj")
+"texture": SubResource("AtlasTexture_fbnor")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nn7n4")
+"texture": SubResource("AtlasTexture_k4qy2")
 }],
 "loop": true,
 "name": &"idle_right",
@@ -946,7 +939,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ovsxh")
+"texture": SubResource("AtlasTexture_jm8c1")
 }],
 "loop": true,
 "name": &"idle_up",
@@ -1201,13 +1194,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e5rp0"]
-size = Vector2(5, 29.75)
+size = Vector2(23.3333, 7.4375)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpqve"]
 radius = 22.0014
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vljxb"]
-size = Vector2(58, 89)
+size = Vector2(32, 40)
 
 [sub_resource type="Animation" id="Animation_qupct"]
 length = 0.001
@@ -2094,43 +2087,43 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"idle_left"]
+"values": [&"idle_right"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.0667, 0.166667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 1.0, 0.0]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("AnimatedSprite2D:flip_h")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
 }
 
 [sub_resource type="Animation" id="Animation_pd17e"]
@@ -2989,6 +2982,7 @@ advance_mode = 2
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_etfvd"]
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hka7o"]
+reset_ends = true
 states/End/position = Vector2(-410.5, -12.9002)
 states/Start/position = Vector2(-322.5, -144.25)
 states/attack_down/node = SubResource("AnimationNodeAnimation_jup2m")
@@ -3060,19 +3054,24 @@ states/walk_up/position = Vector2(-52.5156, 78.8426)
 transitions = ["idle_down", "walk_down", SubResource("AnimationNodeStateMachineTransition_vbsb7"), "walk_down", "idle_down", SubResource("AnimationNodeStateMachineTransition_nfr0k"), "idle_down", "special_down", SubResource("AnimationNodeStateMachineTransition_6ayjj"), "special_down", "idle_down", SubResource("AnimationNodeStateMachineTransition_3j2mx"), "walk_down", "walk_up", SubResource("AnimationNodeStateMachineTransition_eu3pn"), "walk_up", "walk_down", SubResource("AnimationNodeStateMachineTransition_58njd"), "walk_up", "idle_up", SubResource("AnimationNodeStateMachineTransition_6vbac"), "idle_up", "walk_up", SubResource("AnimationNodeStateMachineTransition_imq56"), "idle_up", "attack_up", SubResource("AnimationNodeStateMachineTransition_67lj7"), "attack_up", "idle_up", SubResource("AnimationNodeStateMachineTransition_ghabj"), "idle_up", "special_up", SubResource("AnimationNodeStateMachineTransition_6gw6n"), "special_up", "idle_up", SubResource("AnimationNodeStateMachineTransition_qli5t"), "walk_right", "idle_right", SubResource("AnimationNodeStateMachineTransition_ww6uc"), "idle_right", "walk_right", SubResource("AnimationNodeStateMachineTransition_86jrt"), "idle_right", "attack_right", SubResource("AnimationNodeStateMachineTransition_8fqvq"), "idle_right", "special_right", SubResource("AnimationNodeStateMachineTransition_00r7t"), "special_right", "idle_right", SubResource("AnimationNodeStateMachineTransition_fqcgq"), "attack_right", "idle_right", SubResource("AnimationNodeStateMachineTransition_ieuua"), "walk_right", "walk_up", SubResource("AnimationNodeStateMachineTransition_4vebw"), "walk_up", "walk_right", SubResource("AnimationNodeStateMachineTransition_ntn0g"), "idle_left", "walk_left", SubResource("AnimationNodeStateMachineTransition_nugln"), "walk_left", "idle_left", SubResource("AnimationNodeStateMachineTransition_dl5yq"), "idle_left", "attack_left", SubResource("AnimationNodeStateMachineTransition_s4jvt"), "idle_left", "special_left", SubResource("AnimationNodeStateMachineTransition_sxkxy"), "attack_left", "idle_left", SubResource("AnimationNodeStateMachineTransition_1vww5"), "special_left", "idle_left", SubResource("AnimationNodeStateMachineTransition_yjtyl"), "walk_right", "walk_left", SubResource("AnimationNodeStateMachineTransition_1cybq"), "walk_left", "walk_right", SubResource("AnimationNodeStateMachineTransition_ug668"), "walk_down", "walk_left", SubResource("AnimationNodeStateMachineTransition_7en88"), "walk_left", "walk_down", SubResource("AnimationNodeStateMachineTransition_stj73"), "walk_down", "walk_right", SubResource("AnimationNodeStateMachineTransition_kqm3j"), "walk_right", "walk_down", SubResource("AnimationNodeStateMachineTransition_awykx"), "walk_up", "walk_left", SubResource("AnimationNodeStateMachineTransition_7lric"), "walk_left", "walk_up", SubResource("AnimationNodeStateMachineTransition_nje3a"), "Start", "idle_down", SubResource("AnimationNodeStateMachineTransition_ih6nt"), "idle_down", "attack_down", SubResource("AnimationNodeStateMachineTransition_fdbm6"), "attack_down", "idle_down", SubResource("AnimationNodeStateMachineTransition_88fg4"), "idle_up", "walk_down", SubResource("AnimationNodeStateMachineTransition_le0m4"), "idle_up", "walk_right", SubResource("AnimationNodeStateMachineTransition_bfm3u"), "idle_up", "walk_left", SubResource("AnimationNodeStateMachineTransition_t1uq4"), "idle_down", "walk_up", SubResource("AnimationNodeStateMachineTransition_htt61"), "idle_down", "walk_right", SubResource("AnimationNodeStateMachineTransition_pa2tx"), "idle_down", "walk_left", SubResource("AnimationNodeStateMachineTransition_qjp87"), "idle_right", "walk_left", SubResource("AnimationNodeStateMachineTransition_wgtau"), "idle_right", "walk_up", SubResource("AnimationNodeStateMachineTransition_l7123"), "idle_right", "walk_down", SubResource("AnimationNodeStateMachineTransition_64gg1"), "idle_left", "walk_right", SubResource("AnimationNodeStateMachineTransition_ey0rd"), "idle_left", "walk_up", SubResource("AnimationNodeStateMachineTransition_sirf4"), "idle_left", "walk_down", SubResource("AnimationNodeStateMachineTransition_sep3c"), "idle_up", "hurt_up", SubResource("AnimationNodeStateMachineTransition_n037x"), "hurt_up", "idle_up", SubResource("AnimationNodeStateMachineTransition_oes60"), "idle_down", "hurt_down", SubResource("AnimationNodeStateMachineTransition_ti3e1"), "hurt_down", "idle_down", SubResource("AnimationNodeStateMachineTransition_ubolv"), "idle_left", "hurt_left", SubResource("AnimationNodeStateMachineTransition_svees"), "hurt_left", "idle_left", SubResource("AnimationNodeStateMachineTransition_15qny"), "idle_right", "hurt_right", SubResource("AnimationNodeStateMachineTransition_h5pc1"), "hurt_right", "idle_right", SubResource("AnimationNodeStateMachineTransition_1e4pn"), "die", "End", SubResource("AnimationNodeStateMachineTransition_he6qy"), "idle_down", "die", SubResource("AnimationNodeStateMachineTransition_c0b7o"), "idle_up", "die", SubResource("AnimationNodeStateMachineTransition_5xu3j"), "idle_right", "die", SubResource("AnimationNodeStateMachineTransition_ssmq3"), "idle_left", "die", SubResource("AnimationNodeStateMachineTransition_b1y7d"), "idle_down", "dash_down", SubResource("AnimationNodeStateMachineTransition_2w66b"), "dash_down", "idle_down", SubResource("AnimationNodeStateMachineTransition_55hu6"), "dash_up", "idle_up", SubResource("AnimationNodeStateMachineTransition_fj0ct"), "idle_up", "dash_up", SubResource("AnimationNodeStateMachineTransition_0rex2"), "idle_right", "dash_right", SubResource("AnimationNodeStateMachineTransition_cn5c4"), "dash_right", "idle_right", SubResource("AnimationNodeStateMachineTransition_271q0"), "idle_left", "dash_left", SubResource("AnimationNodeStateMachineTransition_unsyp"), "dash_left", "idle_left", SubResource("AnimationNodeStateMachineTransition_dfd4l"), "idle_down", "bidle_down", SubResource("AnimationNodeStateMachineTransition_lsbnh"), "bidle_down", "idle_down", SubResource("AnimationNodeStateMachineTransition_tdhjb"), "bidle_down", "bwalk_down", SubResource("AnimationNodeStateMachineTransition_8g3fl"), "bwalk_down", "bidle_down", SubResource("AnimationNodeStateMachineTransition_r37cl"), "idle_up", "bidle_up", SubResource("AnimationNodeStateMachineTransition_1dnop"), "bidle_up", "idle_up", SubResource("AnimationNodeStateMachineTransition_stiv0"), "bidle_up", "bwalk_up", SubResource("AnimationNodeStateMachineTransition_0t3is"), "bwalk_up", "bidle_up", SubResource("AnimationNodeStateMachineTransition_2gftw"), "idle_right", "bidle_right", SubResource("AnimationNodeStateMachineTransition_mh6o3"), "bidle_right", "idle_right", SubResource("AnimationNodeStateMachineTransition_jw551"), "bidle_right", "bwalk_right", SubResource("AnimationNodeStateMachineTransition_lkqpk"), "bwalk_right", "bidle_right", SubResource("AnimationNodeStateMachineTransition_eb66b"), "idle_left", "bidle_left", SubResource("AnimationNodeStateMachineTransition_6gh08"), "bidle_left", "idle_left", SubResource("AnimationNodeStateMachineTransition_qwabm"), "bidle_left", "bwalk_left", SubResource("AnimationNodeStateMachineTransition_8fijj"), "bwalk_left", "bidle_left", SubResource("AnimationNodeStateMachineTransition_etfvd")]
 graph_offset = Vector2(-55.5798, -522.485)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l42dy"]
+size = Vector2(2, 2)
+
 [node name="Player" type="CharacterBody2D"]
 top_level = true
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_7jqoy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 material = SubResource("ShaderMaterial_tn8bj")
-scale = Vector2(4, 4)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_gps8i")
 animation = &"die"
 frame = 6
 
 [node name="SwordHit" type="Area2D" parent="AnimatedSprite2D"]
+scale = Vector2(0.5, 0.5)
 
 [node name="attack" type="CollisionShape2D" parent="AnimatedSprite2D/SwordHit"]
 position = Vector2(-5, 0)
@@ -3081,32 +3080,40 @@ shape = SubResource("RectangleShape2D_e5rp0")
 disabled = true
 
 [node name="special" type="CollisionShape2D" parent="AnimatedSprite2D/SwordHit"]
+scale = Vector2(0.5, 0.5)
 shape = SubResource("CircleShape2D_qpqve")
 disabled = true
 
 [node name="attack_sound" type="AudioStreamPlayer2D" parent="AnimatedSprite2D/SwordHit"]
+scale = Vector2(0.5, 0.5)
 stream = ExtResource("23_4itwr")
 bus = &"SFX"
 
 [node name="special_sound" type="AudioStreamPlayer2D" parent="AnimatedSprite2D/SwordHit"]
+scale = Vector2(0.5, 0.5)
 stream = ExtResource("24_fjse4")
 bus = &"SFX"
 
 [node name="DamageZone" type="Area2D" parent="."]
+scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone"]
-position = Vector2(0, -2.5)
+position = Vector2(0, -2)
+scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_vljxb")
 
 [node name="dash_sound" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(0.5, 0.5)
 stream = ExtResource("25_kipih")
 bus = &"SFX"
 
 [node name="hurt_sound" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(0.5, 0.5)
 stream = ExtResource("26_08tae")
 bus = &"SFX"
 
 [node name="die_sound" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(0.5, 0.5)
 stream = ExtResource("27_yjt8x")
 bus = &"SFX"
 
@@ -3140,6 +3147,9 @@ autoplay = "idle_down"
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeStateMachine_hka7o")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_l42dy")
 
 [connection signal="area_entered" from="AnimatedSprite2D/SwordHit" to="." method="_on_sword_hit_area_entered"]
 [connection signal="body_entered" from="AnimatedSprite2D/SwordHit" to="." method="_on_sword_hit_body_entered"]

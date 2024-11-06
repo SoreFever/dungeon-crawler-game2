@@ -1,4 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
+<<<<<<< HEAD
 ::res://::1730325049
 icon.svg::CompressedTexture2D::5249883681477244922::1728510607::1730325050::1::::<><>::
 README.md::TextFile::-1::1728511329::0::1::::<><>::
@@ -73,3 +74,185 @@ powerup.gd::GDScript::-1::1730325035::0::1::::<>Area2D<>::
 test_enemy.gd::GDScript::-1::1730325035::0::1::::<>Node2D<>::
 ::res://PlayerShaders/::1730325035
 player.gdshader::Shader::-1::1730325035::0::1::::<><>::
+=======
+::res://::1730926234
+default_bus_layout.tres::AudioBusLayout::2999170461527426903::1730925084::0::1::::<><>::
+export_presets.cfg::TextFile::-1::1730925084::0::1::::<><>::
+gitlog.txt::TextFile::-1::1730925084::0::1::::<><>::
+HUD.png::CompressedTexture2D::6692776034335070821::1730925084::1730925125::1::::<><>::
+h_wall.tscn::PackedScene::7254804245337321341::1730926234::0::1::::<><>::res://eScripts/h_wall.gd
+icon.svg::CompressedTexture2D::1040279641592259040::1730925084::1730925125::1::::<><>::
+main_scene.gdshader::Shader::-1::1730925084::0::1::::<><>::
+player.gd::GDScript::-1::1730925084::0::1::::Player<>CharacterBody2D<>::
+Player.png::CompressedTexture2D::712431353070485962::1730925084::1730925125::1::::<><>::
+player.tscn::PackedScene::955294380277611965::1730925084::0::1::::<><>::res://player.gd<>res://eScripts/invincible_timer.gd<>uid://c0yc3ymrvvfk4::::res://eAssets/suguri.png<>uid://cj07mqy35v1kf::::res://sfx/TF2_ Frying Pan Hit Sound Download.ogg<>uid://d313obvd7hcxv::::res://eAssets/QDOfWd.png
+README.md::TextFile::-1::1730925084::0::1::::<><>::
+spawn_point.tscn::PackedScene::4988048875630918309::1730925084::0::1::::<><>::res://eScenes/spawn_point.gd<>uid://bnlxqj55gdul3::::res://eScenes/slime.tscn
+v_wall.tscn::PackedScene::7690976866926791697::1730926234::0::1::::<><>::res://eScripts/v_wall.gd<>res://eScripts/area_2d.gd
+::res://assets/::1730925084
+::res://assets/rooms/::1730925126
+1-Door-D.png::CompressedTexture2D::2743260080037146980::1730925084::1730925126::1::::<><>::
+1-Door-L.png::CompressedTexture2D::2608140084550902696::1730925084::1730925126::1::::<><>::
+1-Door-R.png::CompressedTexture2D::3868370493122313001::1730925084::1730925126::1::::<><>::
+1-Door-U.png::CompressedTexture2D::518420060859343615::1730925084::1730925126::1::::<><>::
+2-Doors-DL.png::CompressedTexture2D::1150839192092618019::1730925084::1730925126::1::::<><>::
+2-Doors-RD.png::CompressedTexture2D::4375068566889808687::1730925084::1730925126::1::::<><>::
+2-Doors-RL.png::CompressedTexture2D::4922199193267342831::1730925084::1730925126::1::::<><>::
+2-Doors-UD.png::CompressedTexture2D::6632042330934282020::1730925084::1730925126::1::::<><>::
+2-Doors-UL.png::CompressedTexture2D::8264327394810317386::1730925084::1730925126::1::::<><>::
+2-Doors-UR.png::CompressedTexture2D::6908174900522259769::1730925084::1730925125::1::::<><>::
+3-Doors-RDL.png::CompressedTexture2D::28073604948801079::1730925084::1730925125::1::::<><>::
+3-Doors-UDL.png::CompressedTexture2D::1530190163367421140::1730925084::1730925125::1::::<><>::
+3-Doors-URD.png::CompressedTexture2D::641064272050709072::1730925084::1730925125::1::::<><>::
+3-Doors-URL.png::CompressedTexture2D::7165530178687053168::1730925084::1730925125::1::::<><>::
+4-Doors.png::CompressedTexture2D::5768102829270393264::1730925084::1730925125::1::::<><>::
+Room.png::CompressedTexture2D::8830174934948090616::1730925084::1730925125::1::::<><>::
+::res://eAssets/::1730925126
+Asteroid Brown.png::CompressedTexture2D::2034004954136286404::1730925084::1730925125::1::::<><>::
+Dash.png::CompressedTexture2D::6667107600120776653::1730925084::1730925125::1::::<><>::
+heart.png::CompressedTexture2D::642449876529849292::1730925084::1730925125::1::::<><>::
+heartEmpty.png::CompressedTexture2D::3645661428583308117::1730925084::1730925126::1::::<><>::
+images.jpg::CompressedTexture2D::3939275077419613861::1730925084::1730925126::1::::<><>::
+noDash.png::CompressedTexture2D::2297937907124245621::1730925084::1730925126::1::::<><>::
+QDOfWd.png::CompressedTexture2D::9179948656605483779::1730925084::1730925126::1::::<><>::
+sg_lsr00.png::CompressedTexture2D::1490367502857654724::1730925084::1730925126::1::::<><>::
+slime.png::CompressedTexture2D::6290259290143227482::1730925084::1730925126::1::::<><>::
+suguri.png::CompressedTexture2D::6577280240548669597::1730925084::1730925126::1::::<><>::
+sword slash (sound effects) mani creation.ogg::AudioStreamOggVorbis::6985915576155949905::1730925084::1730925125::1::::<><>::
+::res://eScenes/::1730926234
+bgm.tscn::PackedScene::3494610373030188909::1730925084::0::1::::<><>::res://PlayerScripts/test_door.gd
+bullet.tscn::PackedScene::8665678576287769835::1730925084::0::1::::<><>::res://eScripts/bullet.gd<>uid://vh7eudc8ausa::::res://eAssets/sg_lsr00.png<>uid://c3e17hnyln1rp::::res://sfx/SA2 Sonic andor Shadow Jump SFX (1080p HD).ogg<>uid://bo2hu703w6hep::::res://sfx/Ding - SFX.ogg
+health.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+main_scene.tscn::PackedScene::4767802234186975765::1730926233::0::1::::<><>::res://main_scene.gdshader<>uid://cogd2tmlymhka::::res://assets/rooms/4-Doors.png<>res://eScenes/spawn_manager.gd<>uid://dbmjtijkf287r::::res://h_wall.tscn<>uid://bpq4meyon2s8i::::res://PlayerScenes/powerup.tscn<>res://eScripts/camera_2d.gd<>uid://btmndr55f74v1::::res://PlayerScenes/test_door.tscn<>res://eScenes/health.gd<>uid://jfhb5jo0s3q3::::res://eAssets/heart.png<>uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>uid://dhttjayvmx0l6::::res://v_wall.tscn<>uid://c18uj2bm5se5r::::res://eAssets/Dash.png<>uid://cfws136mre8sw::::res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3<>res://eScenes/spawn_point.gd<>uid://x28fjyl5oo8e::::res://PlayerScenes/pause_menu.tscn<>uid://bayv80kgrvtdt::::res://PlayerScenes/test_door_3.tscn<>res://eScripts/gameOver.gd<>uid://b3ylhxtwhd8of::::res://PlayerScenes/test_door_2.tscn
+main_scene_2.tscn::PackedScene::4941416001020122918::1730925084::0::1::::<><>::uid://x28fjyl5oo8e::::res://PlayerScenes/pause_menu.tscn<>res://main_scene.gdshader<>uid://bdfnxlf8uq1t1::::res://assets/rooms/1-Door-L.png<>res://eScripts/camera_2d.gd<>res://eScenes/spawn_manager.gd<>uid://btmndr55f74v1::::res://PlayerScenes/test_door.tscn<>uid://bpq4meyon2s8i::::res://PlayerScenes/powerup.tscn<>res://eScenes/spawn_point.gd<>uid://dhttjayvmx0l6::::res://v_wall.tscn<>uid://dbmjtijkf287r::::res://h_wall.tscn<>res://eScripts/health_bar.gd<>uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>res://eScenes/health.gd<>uid://jfhb5jo0s3q3::::res://eAssets/heart.png<>uid://c18uj2bm5se5r::::res://eAssets/Dash.png<>uid://cfws136mre8sw::::res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3
+main_scene_3.tscn::PackedScene::7833126023039690580::1730925084::0::1::::<><>::uid://x28fjyl5oo8e::::res://PlayerScenes/pause_menu.tscn<>res://main_scene.gdshader<>uid://bfc4dfgm7gssi::::res://assets/rooms/1-Door-D.png<>res://eScripts/camera_2d.gd<>res://eScenes/spawn_manager.gd<>uid://btmndr55f74v1::::res://PlayerScenes/test_door.tscn<>uid://bpq4meyon2s8i::::res://PlayerScenes/powerup.tscn<>res://eScenes/spawn_point.gd<>uid://dhttjayvmx0l6::::res://v_wall.tscn<>uid://dbmjtijkf287r::::res://h_wall.tscn<>res://eScripts/health_bar.gd<>res://eScenes/score.gd<>uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>res://eScenes/health.gd<>uid://jfhb5jo0s3q3::::res://eAssets/heart.png<>uid://c18uj2bm5se5r::::res://eAssets/Dash.png<>uid://cfws136mre8sw::::res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3
+main_scene_4.tscn::PackedScene::3161697812276333938::1730925084::0::1::::<><>::uid://x28fjyl5oo8e::::res://PlayerScenes/pause_menu.tscn<>res://main_scene.gdshader<>uid://bvd4q5ma3b3k4::::res://assets/rooms/1-Door-R.png<>res://eScripts/camera_2d.gd<>res://eScenes/spawn_manager.gd<>uid://btmndr55f74v1::::res://PlayerScenes/test_door.tscn<>uid://bpq4meyon2s8i::::res://PlayerScenes/powerup.tscn<>res://eScenes/spawn_point.gd<>uid://dhttjayvmx0l6::::res://v_wall.tscn<>uid://dbmjtijkf287r::::res://h_wall.tscn<>res://eScripts/health_bar.gd<>res://eScenes/score.gd<>uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>res://eScenes/health.gd<>uid://jfhb5jo0s3q3::::res://eAssets/heart.png<>uid://c18uj2bm5se5r::::res://eAssets/Dash.png<>uid://cfws136mre8sw::::res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3
+score.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+skeleton.gd::GDScript::-1::1730925084::0::1::::Skeleton<>CharacterBody2D<>::
+skeleton.tscn::PackedScene::888289148108204698::1730925084::0::1::::<><>::res://eScenes/skeleton.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://38j08w4xg55q::::res://eAssets/Asteroid Brown.png<>res://eScripts/spawn_manager.gd<>uid://dvpypv38oyur0::::res://eScenes/bullet.tscn
+slime.tscn::PackedScene::3323009390243792538::1730926234::0::1::::<><>::res://eScripts/obstacle.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://cvvbwfef55a8i::::res://eAssets/slime.png
+spawn_manager.gd::GDScript::-1::1730925084::0::1::::<>Node<>::
+spawn_point.gd::GDScript::-1::1730925084::0::1::::SpawnPoint<>Node<>::
+zombie.gd::GDScript::-1::1730925084::0::1::::Zombie<>CharacterBody2D<>::
+zombie.tscn::PackedScene::2948379870189613192::1730926233::0::1::::<><>::res://eScenes/zombie.gd<>uid://c6sbakjglvtuf::::res://eAssets/sword slash (sound effects) mani creation.ogg<>uid://38j08w4xg55q::::res://eAssets/Asteroid Brown.png
+::res://eScripts/::1730925688
+area_2d.gd::GDScript::-1::1730925084::0::1::::<>Area2D<>::
+bullet.gd::GDScript::-1::1730925084::0::1::::Bullet<>CharacterBody2D<>::
+camera_2d.gd::GDScript::-1::1730925084::0::1::::<>Camera2D<>::
+health_bar.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+h_door.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+h_wall.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+invincible_timer.gd::GDScript::-1::1730925084::0::1::::<>Timer<>::
+obstacle.gd::GDScript::-1::1730925084::0::1::::Slime<>CharacterBody2D<>::
+gameOver.gd::GDScript::-1::1730925688::0::1::::<>Label<>::
+spawn_manager.gd::GDScript::-1::1730925084::0::1::::SpawnManager<>Node<>::
+v_wall.gd::GDScript::-1::1730925084::0::1::::VWall<>Node2D<>::
+::res://PlayerAssets/::1730925084
+game_over.tscn::PackedScene::5545259989731724217::1730926491::0::1::::<><>::res://eScripts/gameOver.gd
+::res://PlayerAssets/music/::1730925126
+dash.wav::AudioStreamWAV::5225763702800880515::1730925084::1730925126::1::::<><>::
+die.wav::AudioStreamWAV::6428588082423206109::1730925084::1730925126::1::::<><>::
+hurt.wav::AudioStreamWAV::4790005702910808698::1730925084::1730925126::1::::<><>::
+power_up.wav::AudioStreamWAV::4572976746260405516::1730925084::1730925126::1::::<><>::
+slash.ogg::AudioStreamOggVorbis::6463720941560226191::1730925084::1730925125::1::::<><>::
+special.wav::AudioStreamWAV::1835584643643705413::1730925084::1730925126::1::::<><>::
+::res://PlayerAssets/sprites/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/::1730925125
+character-topdown-die-right.png::CompressedTexture2D::287280744721333209::1730925084::1730925125::1::::<><>::
+Read me... Please....txt::TextFile::-1::1730925084::0::1::::<><>::
+::res://PlayerAssets/sprites/Character-Base-Topdown/_BASE/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/IDLE/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/JUST SWORD/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/WALK/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/WITH SWORD/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/GIFS/WITHOUT SWORD/::1730925084
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/::1730925125
+character-topdown-dash-cycle-down-Sheet.png::CompressedTexture2D::2604277999505115439::1730925084::1730925125::1::::<><>::
+character-topdown-dash-cycle-right-Sheet.png::CompressedTexture2D::4031171889083301448::1730925084::1730925125::1::::<><>::
+character-topdown-dash-cycle-up-Sheet.png::CompressedTexture2D::1649640073516817174::1730925084::1730925125::1::::<><>::
+character-topdown-idle-cycle-berserk-Sheet.png::CompressedTexture2D::7496201972838683983::1730925084::1730925125::1::::<><>::
+character-topdown-idle-cycle-right-berserk-Sheet.png::CompressedTexture2D::3499588749045556325::1730925084::1730925125::1::::<><>::
+character-topdown-special-down-Sheet.png::CompressedTexture2D::6693610988246583886::1730925084::1730925125::1::::<><>::
+character-topdown-special-right-Sheet.png::CompressedTexture2D::6967294820193454625::1730925084::1730925125::1::::<><>::
+character-topdown-special-up-Sheet.png::CompressedTexture2D::3220687305130471219::1730925084::1730925125::1::::<><>::
+character-topdown-walk-cycle-down-berserk-Sheet.png::CompressedTexture2D::931393592410726421::1730925084::1730925125::1::::<><>::
+character-topdown-walk-cycle-right-berserk-Sheet.png::CompressedTexture2D::5519949081192990223::1730925084::1730925125::1::::<><>::
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/::1730925126
+character-topdown-idle-cycle-down.png::CompressedTexture2D::4171075582652679612::1730925084::1730925126::1::::<><>::
+character-topdown-idle-cycle-right.png::CompressedTexture2D::4434646389374701172::1730925084::1730925126::1::::<><>::
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/JUST SWORD/::1730925126
+character-sword-attack-down.png::CompressedTexture2D::5409667068966976985::1730925084::1730925126::1::::<><>::
+character-sword-attack-left.png::CompressedTexture2D::5630995834461561225::1730925084::1730925126::1::::<><>::
+character-sword-attack-right.png::CompressedTexture2D::3489597088900040904::1730925084::1730925126::1::::<><>::
+character-sword-attack-up.png::CompressedTexture2D::7283047864081384614::1730925084::1730925126::1::::<><>::
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/::1730925126
+character-topdown-walk-cycle-down.png::CompressedTexture2D::4212403845509221230::1730925084::1730925126::1::::<><>::
+character-topdown-walk-cycle-right.png::CompressedTexture2D::8285323209285434507::1730925084::1730925125::1::::<><>::
+character-topdown-walk-cycle-up.png::CompressedTexture2D::4765303271611002501::1730925084::1730925125::1::::<><>::
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/::1730925125
+character-topdown-attack-down.png::CompressedTexture2D::384857585060869692::1730925084::1730925125::1::::<><>::
+character-topdown-attack-left.png::CompressedTexture2D::4830013783427082474::1730925084::1730925125::1::::<><>::
+character-topdown-attack-right.png::CompressedTexture2D::4933899200020817998::1730925084::1730925125::1::::<><>::
+character-topdown-attack-up.png::CompressedTexture2D::6841958706870502642::1730925084::1730925125::1::::<><>::
+::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITHOUT SWORD/::1730925125
+character-topdown-attack-down-no-sword.png::CompressedTexture2D::7834815465990905673::1730925084::1730925125::1::::<><>::
+character-topdown-attack-left-no-sword.png::CompressedTexture2D::6820023438600699562::1730925084::1730925125::1::::<><>::
+character-topdown-attack-right-no-sword.png::CompressedTexture2D::8293829469112346557::1730925084::1730925125::1::::<><>::
+character-topdown-attack-up-no-sword.png::CompressedTexture2D::8396661628275571331::1730925084::1730925125::1::::<><>::
+::res://PlayerAssets/sprites/enemies/::1730925125
+slime_green.png::CompressedTexture2D::5318355683746411072::1730925084::1730925125::1::::<><>::
+slime_purple.png::CompressedTexture2D::1596373240230338023::1730925084::1730925125::1::::<><>::
+::res://PlayerAssets/sprites/MyCharacter/::1730925125
+base-attack-sheet.png::CompressedTexture2D::2397801809522997259::1730925084::1730925125::1::::<><>::
+base-Sheet.png::CompressedTexture2D::1533218147531212592::1730925084::1730925125::1::::<><>::
+base-special-Sheet.png::CompressedTexture2D::8928253002098054035::1730925084::1730925125::1::::<><>::
+::res://PlayerAssets/sprites/powerups/::1730925125
+base-powerups1.png::CompressedTexture2D::5790172185016239766::1730925084::1730925125::1::::<><>::
+base-powerups2.png::CompressedTexture2D::6251909077325414808::1730925084::1730925125::1::::<><>::
+base-powerups3.png::CompressedTexture2D::824880180368253757::1730925084::1730925125::1::::<><>::
+base-powerups4.png::CompressedTexture2D::4367000337945450303::1730925084::1730925125::1::::<><>::
+::res://PlayerScenes/::1730926233
+game.tscn::PackedScene::9102198524956056110::1730926233::0::1::::<><>::uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn<>res://PlayerScripts/game.gd<>uid://dim6j4a8h3ih6::::res://PlayerScenes/test_enemy.tscn<>uid://bpq4meyon2s8i::::res://PlayerScenes/powerup.tscn<>uid://dplt4yw4l3o6i::::res://PlayerScenes/hearts_container.tscn<>uid://ck5yhiwihjchy::::res://PlayerScenes/powerup_container.tscn
+hearts_container.tscn::PackedScene::8236009567709796622::1730925084::0::1::::<><>::res://PlayerScripts/hearts_container.gd
+heart_gui.tscn::PackedScene::3812556493545096762::1730926233::0::1::::<><>::res://PlayerScripts/heart_gui.gd<>uid://c2mbbqidnwvm0::::res://HUD.png
+main_menu.tscn::PackedScene::1239951408764054041::1730925084::0::1::::<><>::res://PlayerScripts/main_menu.gd
+option_menu.tscn::PackedScene::5009790948303939322::1730925084::0::1::::<><>::res://PlayerScripts/option_menu.gd<>uid://co23lr34ioukj::::res://PlayerScenes/volume_slider.tscn
+pause_menu.tscn::PackedScene::1672094703091081166::1730925084::0::1::::<><>::res://PlayerScripts/pause_menu.gd<>res://PlayerShaders/pause_menu.gdshader<>uid://co23lr34ioukj::::res://PlayerScenes/volume_slider.tscn
+player.tscn::PackedScene::8478670691253853251::1730926233::0::1::::<><>::res://PlayerScripts/player.gd<>uid://fqosvymem2my::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-down.png<>res://PlayerShaders/player.gdshader<>uid://ca2xvejd67dve::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-left.png<>uid://cckaumoayiews::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-right.png<>uid://c4qkcbxhvyvha::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-up.png<>uid://bddscwmc14rqd::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-down-Sheet.png<>uid://edfqbrka87gf::::res://PlayerAssets/sprites/Character-Base-Topdown/character-topdown-die-right.png<>uid://de2hl7c4ie0ud::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-idle-cycle-berserk-Sheet.png<>uid://b85l34b5exath::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-up.png<>uid://bxoy2uy42txwy::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-right-Sheet.png<>uid://bp4hyladnp37n::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-idle-cycle-right-berserk-Sheet.png<>uid://xrdlivpb6t2m::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-dash-cycle-up-Sheet.png<>uid://njf6fl0hbefd::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-walk-cycle-down-berserk-Sheet.png<>uid://b1arw8lnwwk7w::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-down.png<>uid://ckv50wwkfd8kp::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-walk-cycle-right-berserk-Sheet.png<>uid://c2mo2bb1a4kne::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-down-Sheet.png<>uid://dqbqcestgh4mh::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WALK/character-topdown-walk-cycle-right.png<>uid://c6jale5btkehd::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-right-Sheet.png<>uid://bl5eiqjemhr60::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/character-topdown-special-up-Sheet.png<>uid://kfdv1giwtbck::::res://Player.png<>uid://b0oragj8ydcjk::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-down.png<>uid://b4gf8iyfb0esi::::res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/IDLE/character-topdown-idle-cycle-right.png<>uid://cydcslyk2qvnr::::res://PlayerAssets/music/slash.ogg<>uid://1ff2tns57d38::::res://PlayerAssets/music/special.wav<>uid://cgpntg1vtwnvf::::res://PlayerAssets/music/dash.wav<>uid://caikxum3u2nmw::::res://PlayerAssets/music/hurt.wav<>uid://cxub525v60jr6::::res://PlayerAssets/music/die.wav
+powerup.tscn::PackedScene::3474065852468887450::1730926233::0::1::::<><>::res://PlayerScripts/powerup.gd<>uid://coq2j4frg5l3c::::res://PlayerAssets/sprites/powerups/base-powerups1.png<>uid://b6fgi2jo5hh0g::::res://PlayerAssets/music/power_up.wav
+powerup_container.tscn::PackedScene::5538131299317740998::1730926233::0::1::::<><>::res://PlayerScripts/powerup_container.gd
+powerup_gui.tscn::PackedScene::4483365399588944409::1730925084::0::1::::<><>::uid://cyfdky7l5ag8o::::res://HUD.png<>res://PlayerScripts/powerup_gui.gd
+test_door.tscn::PackedScene::3745576864764233704::1730926233::0::1::::<><>::res://PlayerScripts/test_door.gd
+test_door_2.tscn::PackedScene::4401934997530635245::1730925084::0::1::::<><>::res://PlayerScripts/test_door_2.gd
+test_door_3.tscn::PackedScene::2437301066665468477::1730925084::0::1::::<><>::res://PlayerScripts/test_door_3.gd
+test_enemy.tscn::PackedScene::7747445156840171549::1730926233::0::1::::<><>::uid://w0kbflwiru5t::::res://PlayerAssets/sprites/enemies/slime_purple.png<>res://PlayerScripts/test_enemy.gd
+volume_slider.tscn::PackedScene::5812944034689052093::1730925084::0::1::::<><>::res://PlayerScripts/volume_slider.gd
+world.tscn::PackedScene::1799671535731922555::1730925084::0::1::::<><>::uid://dim6j4a8h3ih6::::res://PlayerScenes/test_enemy.tscn<>uid://btmndr55f74v1::::res://PlayerScenes/test_door.tscn<>uid://ds2ep5qay7h6j::::res://PlayerScenes/player.tscn
+::res://PlayerScripts/::1730925084
+area_2d.gd::GDScript::-1::1730925084::0::1::::<>Area2D<>::
+game.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+hearts_container.gd::GDScript::-1::1730925084::0::1::::<>HBoxContainer<>::
+heart_gui.gd::GDScript::-1::1730925084::0::1::::<>Panel<>::
+main_menu.gd::GDScript::-1::1730925084::0::1::::<>Control<>::
+option_menu.gd::GDScript::-1::1730925084::0::1::::<>Control<>::
+pause_menu.gd::GDScript::-1::1730925084::0::1::::<>Control<>::
+player.gd::GDScript::-1::1730925084::0::1::::<>CharacterBody2D<>::
+powerup.gd::GDScript::-1::1730925084::0::1::::<>Area2D<>::
+powerup_container.gd::GDScript::-1::1730925084::0::1::::<>VBoxContainer<>::
+powerup_gui.gd::GDScript::-1::1730925084::0::1::::<>Panel<>::
+test_door.gd::GDScript::-1::1730925084::0::1::::<>Area2D<>::
+test_door_2.gd::GDScript::-1::1730925084::0::1::::<>Area2D<>::
+test_door_3.gd::GDScript::-1::1730925084::0::1::::<>Area2D<>::
+test_enemy.gd::GDScript::-1::1730925084::0::1::::<>Node2D<>::
+volume_slider.gd::GDScript::-1::1730925084::0::1::::<>HSlider<>::
+::res://PlayerShaders/::1730926234
+pause_menu.gdshader::Shader::-1::1730925084::0::1::::<><>::
+player.gdshader::Shader::-1::1730926234::0::1::::<><>::
+::res://sfx/::1730925125
+2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3::AudioStreamMP3::5170342751787882478::1730925084::1730925125::1::::<><>::
+Ding - SFX.ogg::AudioStreamOggVorbis::3425265149482764491::1730925084::1730925125::1::::<><>::
+Pew Sound Effect.ogg::AudioStreamOggVorbis::8125439424471148128::1730925084::1730925125::1::::<><>::
+SA2 Sonic andor Shadow Jump SFX (1080p HD).ogg::AudioStreamOggVorbis::6748022676335832593::1730925084::1730925125::1::::<><>::
+TF2_ Frying Pan Hit Sound Download.ogg::AudioStreamOggVorbis::5458115656037419593::1730925084::1730925125::1::::<><>::
+>>>>>>> 47cc3af1a48b16d0e00353dd79eb2b55303051cd
