@@ -1,0 +1,24 @@
+Group 6
+
+- Textures
+	- Added somes sprites for player animation
+	- Added sprites for slime animation
+	- Added dungeon room with different combo of doors
+- Player Mechanics
+	- Added basic actions
+	- Added basic animations
+	- Added powerups
+	- Added SFX
+- Main Menu
+	- Added starting menu
+	- Added pause menu
+	- Added volume settings
+- Enemy mechanics
+	- Added slime basic actions
+	- Added slime animations
+- Room Generation
+	- Added enemy spawner
+	- Added doors and walls
+	- Background musics
+
+	
