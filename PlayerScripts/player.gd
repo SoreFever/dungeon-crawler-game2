@@ -11,11 +11,11 @@ signal dashChanged
 @onready var dash_sound: AudioStreamPlayer2D = $dash_sound
 @onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
 @onready var die_sound: AudioStreamPlayer2D = $die_sound
-@export var speed := 100
-@export var dash_speed := speed + 500
-@export var max_hp := 3
-@export var hp := 3
-@export var powerups := []
+var speed : int
+var dash_speed : int
+var max_hp : int
+var hp : int
+var powerups : Array
 var can_attack := true
 var dashing := false
 var can_dash := true
@@ -204,6 +204,7 @@ func _on_sword_hit_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Targets"):
 		if on_second_wind:
 			on_second_wind = false
+			is_hurt = false
 			hp = 1
 			healthChanged.emit(hp)
 			print("Entering normal mode")
