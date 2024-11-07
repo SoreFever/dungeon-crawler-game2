@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=19 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://cogd2tmlymhka" path="res://assets/rooms/4-Doors.png" id="3_du31s"]
@@ -125,14 +125,14 @@ layout_mode = 2
 
 [node name="Test_Door" parent="." instance=ExtResource("10_dtkbt")]
 position = Vector2(256, -2)
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.125, 0.125)
 
 [node name="Test_Door2" parent="." instance=ExtResource("19_assjn")]
 position = Vector2(-1, -132)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.25, 0.25)
 
 [node name="Test_Door3" parent="." instance=ExtResource("18_dd8lp")]
-position = Vector2(-256, 2)
-scale = Vector2(0.5, 0.5)
+position = Vector2(-250, 0)
+scale = Vector2(0.25, 0.25)
 
 [node name="GameOver" parent="." instance=ExtResource("18_u53k7")]
