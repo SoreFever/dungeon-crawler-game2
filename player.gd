@@ -1,5 +1,5 @@
 extends CharacterBody2D
-class_name Player
+#class_name Player
 
 @export var max_speed := 500.0
 @export var accel := 1000.0
