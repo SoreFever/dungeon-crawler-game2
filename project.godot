@@ -15,6 +15,11 @@ run/main_scene="res://PlayerScenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*res://PlayerScripts/game_state.gd"
+AudioManager="*res://PlayerScripts/audio_manager.gd"
+
 [global_group]
 
 Dangers="Can damage player"

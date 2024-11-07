@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://ccnwnt6mlx5ag"]
+[gd_scene load_steps=16 format=3 uid="uid://ccnwnt6mlx5ag"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_sxl67"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_2o80q"]
@@ -10,12 +10,10 @@
 [ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="8_2wi7e"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_qkdqc"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_7qjfs"]
-[ext_resource type="Script" path="res://eScripts/health_bar.gd" id="11_hnwxs"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="13_q7aax"]
 [ext_resource type="Script" path="res://eScenes/health.gd" id="14_aca0w"]
-[ext_resource type="Texture2D" uid="uid://jfhb5jo0s3q3" path="res://eAssets/heart.png" id="15_usufe"]
-[ext_resource type="Texture2D" uid="uid://c18uj2bm5se5r" path="res://eAssets/Dash.png" id="16_s7tg6"]
-[ext_resource type="AudioStream" uid="uid://cfws136mre8sw" path="res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3" id="17_cklgo"]
+[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="15_8v6b7"]
+[ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="16_tapf8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("2_2o80q")
@@ -105,64 +103,22 @@ position = Vector2(0, -50)
 
 [node name="HWall" parent="." instance=ExtResource("10_7qjfs")]
 
-[node name="HealthBar" type="Node2D" parent="."]
-visible = false
-position = Vector2(-38, -20)
-script = ExtResource("11_hnwxs")
-
-[node name="ProgressBar" type="ProgressBar" parent="HealthBar"]
-offset_left = -272.0
-offset_top = -124.0
-offset_right = -72.0
-offset_bottom = -92.0
-max_value = 2.0
-show_percentage = false
-
-[node name="Label" type="Label" parent="HealthBar"]
-offset_left = -271.0
-offset_top = -163.0
-offset_right = -231.0
-offset_bottom = -140.0
-
-[node name="HUD" type="Node2D" parent="."]
-position = Vector2(-223, -128)
-script = ExtResource("14_aca0w")
-
-[node name="Health1" type="TextureRect" parent="HUD"]
-offset_left = -91.0
-offset_top = -52.0
-offset_right = 22.0
-offset_bottom = 55.0
-texture = ExtResource("15_usufe")
-
-[node name="Health2" type="TextureRect" parent="HUD"]
-offset_left = -56.0
-offset_top = -52.0
-offset_right = 57.0
-offset_bottom = 55.0
-texture = ExtResource("15_usufe")
-
-[node name="Health3" type="TextureRect" parent="HUD"]
-offset_left = -22.0
-offset_top = -52.0
-offset_right = 91.0
-offset_bottom = 55.0
-texture = ExtResource("15_usufe")
-
-[node name="Dash" type="TextureRect" parent="HUD"]
-offset_left = -69.0
-offset_top = 10.0
-offset_right = -5.0
-offset_bottom = 74.0
-texture = ExtResource("16_s7tg6")
-
-[node name="BGM" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(1, -12)
-stream = ExtResource("17_cklgo")
-autoplay = true
-bus = &"BGM"
-
 [node name="Player" parent="." instance=ExtResource("13_q7aax")]
 position = Vector2(-254, -1)
-scale = Vector2(4, 4)
-hp = 50
+scale = Vector2(2, 2)
+
+[node name="HUD" type="Node2D" parent="."]
+position = Vector2(-266, -143)
+script = ExtResource("14_aca0w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 24.0
+offset_bottom = 26.0
+
+[node name="Hearts_Container" parent="HUD/VBoxContainer" instance=ExtResource("15_8v6b7")]
+layout_mode = 2
+
+[node name="Dash_Gui" parent="HUD/VBoxContainer" instance=ExtResource("16_tapf8")]
+layout_mode = 2

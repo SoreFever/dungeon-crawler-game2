@@ -2,6 +2,7 @@ extends Control
 
 
 func _on_play_pressed() -> void:
+	AudioManager.music_player.play()
 	get_tree().change_scene_to_file("res://eScenes/main_scene.tscn")
 
 

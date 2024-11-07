@@ -3,13 +3,13 @@ class_name Slime
 
 signal enemies_changed
 @export var max_distance := 400.0
-@export var accel := 5000.0
+@export var accel := 1000.0
 @export var vector := Vector2.ZERO
 @export var rotate_speed := 0.0
 @export var corner := 1
 @export var min_speed := 200.0
 @export var max_speed := 200.0
-@export var this_speed := 200.0
+@export var this_speed := 100.0
 @export var knockback := 300.0
 # set to -1 to invert direction
 # @export var rebound := 1
@@ -18,7 +18,7 @@ signal enemies_changed
 @export var is_hit := false
 @export var is_hurt := false
 @export var is_dead := false
-@export var health := 3
+@export var health := 1
 var stopped = false
 @onready var player = get_node("/root/MainScene/Player")
 

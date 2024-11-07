@@ -122,7 +122,6 @@ collision_layer = 3
 collision_mask = 5
 safe_margin = 0.001
 script = ExtResource("1_5jcqy")
-health = 1
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 scale = Vector2(0.25, 0.25)
@@ -135,7 +134,7 @@ stream = ExtResource("2_gs7vm")
 scale = Vector2(0.25, 0.25)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
-polygon = PackedVector2Array(-12, 24, -20, 16, -12, -8, -12, -8, -12, -8, 4, -8, 20, 16, 8, 24)
+polygon = PackedVector2Array(-5, 16, -10, 14, -12, -8, -12, -8, -12, -8, 4, -8, 13, 9, 6, 14)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D/CollisionPolygon2D"]
 texture_filter = 1
