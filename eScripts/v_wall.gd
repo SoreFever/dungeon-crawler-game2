@@ -8,9 +8,9 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	# back up a bit from the wall, then invert y
 	if body.position.y > 0:
-		body.position.y -= 25
+		body.position.y -= 5
 	else:
-		body.position.y += 25
+		body.position.y += 5
 	# body.position.y = -body.position.y
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
