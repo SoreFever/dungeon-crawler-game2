@@ -1,4 +1,5 @@
 extends Area2D
+@onready var player := $"../Player"
 
 var entered := false
 
@@ -11,4 +12,14 @@ func _on_area_exited(area: Area2D) -> void:
 func _physics_process(delta: float) -> void:
 	if entered and get_parent().get_node("SpawnManager").enemies == 0:
 		if Input.is_action_just_pressed("interact"):
+			# Save the game state before we changed states
+			GameState.speed = player.speed
+			GameState.dash_speed = player.dash_speed
+			GameState.max_hp = player.max_hp
+			GameState.hp = player.hp
+			GameState.powerups = player.powerups
+			GameState.can_dash_wait_time = player.get_node("can_dash_timer").wait_time
+			GameState.can_special_timer = player.get_node("can_special_timer").wait_time
+			GameState.last_direction = player.last_direction
+			
 			get_tree().change_scene_to_file("res://eScenes/main_scene_3.tscn")
