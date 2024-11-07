@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 signal healthChanged
 signal healthIncreased
-signal powerupChanged
+signal dashChanged
 
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
@@ -11,7 +11,7 @@ signal powerupChanged
 @onready var dash_sound: AudioStreamPlayer2D = $dash_sound
 @onready var hurt_sound: AudioStreamPlayer2D = $hurt_sound
 @onready var die_sound: AudioStreamPlayer2D = $die_sound
-@export var speed := 400
+@export var speed := 100
 @export var dash_speed := speed + 500
 @export var max_hp := 3
 @export var hp := 3
@@ -26,6 +26,16 @@ var is_dying := false
 var on_second_wind := false
 var last_direction := "down"
 
+func _ready() -> void:
+	speed = GameState.speed
+	dash_speed = GameState.dash_speed
+	max_hp = GameState.max_hp
+	hp = GameState.hp
+	powerups = GameState.powerups
+	$can_dash_timer.wait_time = GameState.can_dash_wait_time
+	$can_special_timer.wait_time = GameState.can_special_timer
+	last_direction = GameState.last_direction
+	
 
 func _physics_process(delta: float) -> void:
 	get_input()
@@ -58,6 +68,7 @@ func dash_check(input_direction: Vector2):
 	if Input.is_action_just_pressed("dash") and can_dash:
 		dashing = true
 		can_dash = false
+		dashChanged.emit(can_dash)
 		$dash_timer.start()
 		$can_dash_timer.start()
 		dash_sound.play()
@@ -151,38 +162,41 @@ func second_wind():
 
 func buff_movement():
 	powerups.append(1) #1 assigned to speed
-	powerupChanged.emit(powerups.size())
+	#powerupChanged.emit(powerups.size())
 	print("Gained movement speed")
-	print("Current speed: " + str(speed))
 	if speed < 900: #limit
 		speed += 100
 		dash_speed += 100
+	print("Current speed: " + str(speed))
+
 
 func buff_health(): 
 	powerups.append(2) #2 assigned to health
 	print("Gained an extra heart")
-	print("Current health: " + str(hp))
 	if hp < 10: #limit
 		hp += 1
 		max_hp += 1
 		healthIncreased.emit(hp)
+	print("Current health: " + str(hp))
+
 
 
 func buff_dash_cooldown():
 	powerups.append(3) #3 assigned to dash cd
-	powerupChanged.emit(powerups.size())
+	#powerupChanged.emit(powerups.size())
 	print("Dash cooldown reduced")
-	print("Current dash cooldown: " + str($can_dash_timer.wait_time))
 	if $can_dash_timer.wait_time > .25: #limit
 		$can_dash_timer.wait_time -= .25
+	print("Current dash cooldown: " + str($can_dash_timer.wait_time))
+
 
 func buff_special_cooldown():
 	powerups.append(4) #4 assigned to special cd
-	powerupChanged.emit(powerups.size())
+	#powerupChanged.emit(powerups.size())
 	print("Special cooldown reduced")
-	print("Current special cooldown: " + str($can_special_timer.wait_time))
 	if $can_special_timer.wait_time > .25: #limit
 		$can_special_timer.wait_time -= .25
+	print("Current special cooldown: " + str($can_special_timer.wait_time))
 	
 
 # Attack checks
@@ -191,6 +205,7 @@ func _on_sword_hit_body_entered(body: Node2D) -> void:
 		if on_second_wind:
 			on_second_wind = false
 			hp = 1
+			healthChanged.emit(hp)
 			print("Entering normal mode")
 			# The enemy contains a hurt function
 			body.hurt()
@@ -211,6 +226,7 @@ func _on_dash_timer_timeout() -> void:
 
 func _on_can_dash_timer_timeout() -> void:
 	can_dash = true
+	dashChanged.emit(can_dash)
 
 func _on_can_special_timer_timeout() -> void:
 	can_special = true
@@ -227,5 +243,5 @@ func _on_hurt_timer_timeout() -> void:
 
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
+	GameState.restart()
 	get_tree().change_scene_to_file("res://eScenes/main_scene.tscn")
-	hp = 3

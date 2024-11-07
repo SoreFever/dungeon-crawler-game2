@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://b86tahgf5vrmr"]
+[gd_scene load_steps=18 format=3 uid="uid://b86tahgf5vrmr"]
 
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="1_4bnn5"]
 [ext_resource type="Texture2D" uid="uid://cogd2tmlymhka" path="res://assets/rooms/4-Doors.png" id="3_du31s"]
@@ -8,11 +8,10 @@
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="8_kwalt"]
 [ext_resource type="PackedScene" uid="uid://btmndr55f74v1" path="res://PlayerScenes/test_door.tscn" id="10_dtkbt"]
 [ext_resource type="Script" path="res://eScenes/health.gd" id="10_ti60p"]
-[ext_resource type="Texture2D" uid="uid://jfhb5jo0s3q3" path="res://eAssets/heart.png" id="11_fnn31"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="12_46iyp"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="12_h1ju2"]
-[ext_resource type="Texture2D" uid="uid://c18uj2bm5se5r" path="res://eAssets/Dash.png" id="12_jguk7"]
-[ext_resource type="AudioStream" uid="uid://cfws136mre8sw" path="res://sfx/2018-11-28_-_Action_Fight_-_David_Fesliyan.mp3" id="14_6ooaf"]
+[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="14_ouqps"]
+[ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="15_824iv"]
 [ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="16_uvamu"]
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="16_yus8q"]
 [ext_resource type="PackedScene" uid="uid://bayv80kgrvtdt" path="res://PlayerScenes/test_door_3.tscn" id="18_dd8lp"]
@@ -105,46 +104,24 @@ position = Vector2(-1, -44)
 
 [node name="Player" parent="." instance=ExtResource("12_46iyp")]
 position = Vector2(0, 140)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 speed = 200
 
 [node name="HUD" type="Node2D" parent="."]
-position = Vector2(-223, -128)
+position = Vector2(-266, -143)
 script = ExtResource("10_ti60p")
 
-[node name="Health1" type="TextureRect" parent="HUD"]
-offset_left = -91.0
-offset_top = -52.0
-offset_right = 22.0
-offset_bottom = 55.0
-texture = ExtResource("11_fnn31")
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 24.0
+offset_bottom = 26.0
 
-[node name="Health2" type="TextureRect" parent="HUD"]
-offset_left = -56.0
-offset_top = -52.0
-offset_right = 57.0
-offset_bottom = 55.0
-texture = ExtResource("11_fnn31")
+[node name="Hearts_Container" parent="HUD/VBoxContainer" instance=ExtResource("14_ouqps")]
+layout_mode = 2
 
-[node name="Health3" type="TextureRect" parent="HUD"]
-offset_left = -22.0
-offset_top = -52.0
-offset_right = 91.0
-offset_bottom = 55.0
-texture = ExtResource("11_fnn31")
-
-[node name="Dash" type="TextureRect" parent="HUD"]
-offset_left = -69.0
-offset_top = 10.0
-offset_right = -5.0
-offset_bottom = 74.0
-texture = ExtResource("12_jguk7")
-
-[node name="BGM" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(1, -12)
-stream = ExtResource("14_6ooaf")
-autoplay = true
-bus = &"BGM"
+[node name="Dash_Gui" parent="HUD/VBoxContainer" instance=ExtResource("15_824iv")]
+layout_mode = 2
 
 [node name="Test_Door" parent="." instance=ExtResource("10_dtkbt")]
 position = Vector2(256, -2)
