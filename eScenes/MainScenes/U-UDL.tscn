@@ -1,0 +1,129 @@
+[gd_scene load_steps=18 format=3 uid="uid://xfqgwq2errmu"]
+
+[ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_hnu3w"]
+[ext_resource type="Shader" path="res://main_scene.gdshader" id="2_y5r2s"]
+[ext_resource type="Texture2D" uid="uid://v2iaj0hn8oe3" path="res://assets/rooms/3-Doors-UDL.png" id="3_6amqy"]
+[ext_resource type="PackedScene" uid="uid://b3ylhxtwhd8of" path="res://PlayerScenes/test_door_2.tscn" id="4_iyox4"]
+[ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="4_pl3mp"]
+[ext_resource type="Script" path="res://eScenes/spawn_manager.gd" id="5_7o6w5"]
+[ext_resource type="PackedScene" uid="uid://bayv80kgrvtdt" path="res://PlayerScenes/test_door_3.tscn" id="5_h4shd"]
+[ext_resource type="PackedScene" uid="uid://btmndr55f74v1" path="res://PlayerScenes/test_door.tscn" id="6_h2l0w"]
+[ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="7_b3gq0"]
+[ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="8_yudo5"]
+[ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_6lw6l"]
+[ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_s5y16"]
+[ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="11_eyoqh"]
+[ext_resource type="Script" path="res://eScenes/health.gd" id="12_3qq0w"]
+[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="13_1kvl7"]
+[ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="14_adbiw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
+shader = ExtResource("2_y5r2s")
+
+[node name="MainScene" type="Node2D"]
+
+[node name="PauseMenu" parent="." instance=ExtResource("1_hnu3w")]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_077v0")
+offset_left = -1156.0
+offset_top = -707.0
+offset_right = 1140.0
+offset_bottom = 601.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_left = -359.0
+offset_top = -194.0
+offset_right = 2529.0
+offset_bottom = 1366.0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_6amqy")
+expand_mode = 1
+
+[node name="Test_Door2" parent="CanvasLayer" instance=ExtResource("4_iyox4")]
+position = Vector2(-1, -154)
+
+[node name="Test_Door" parent="CanvasLayer" instance=ExtResource("5_h4shd")]
+position = Vector2(-281, -1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+ignore_rotation = false
+zoom = Vector2(2, 2)
+script = ExtResource("4_pl3mp")
+
+[node name="SpawnManager" type="Node" parent="."]
+script = ExtResource("5_7o6w5")
+obstacle_scene = ExtResource("6_h2l0w")
+powerup = ExtResource("7_b3gq0")
+
+[node name="Spawner" type="Marker2D" parent="SpawnManager"]
+position = Vector2(180, 111)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner2" type="Marker2D" parent="SpawnManager"]
+position = Vector2(-1, 17)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner3" type="Marker2D" parent="SpawnManager"]
+position = Vector2(-203, 122)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner4" type="Marker2D" parent="SpawnManager"]
+position = Vector2(-204, 32)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner5" type="Marker2D" parent="SpawnManager"]
+position = Vector2(-204, 32)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner6" type="Marker2D" parent="SpawnManager"]
+position = Vector2(-1, -112)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner7" type="Marker2D" parent="SpawnManager"]
+position = Vector2(194, -110)
+script = ExtResource("8_yudo5")
+
+[node name="Spawner8" type="Marker2D" parent="SpawnManager"]
+position = Vector2(197, 17)
+script = ExtResource("8_yudo5")
+
+[node name="PlayerMarker" type="Marker2D" parent="SpawnManager"]
+position = Vector2(0, 111)
+
+[node name="DoorMarker" type="Marker2D" parent="SpawnManager"]
+position = Vector2(0, -142)
+
+[node name="PowerUpMarker" type="Marker2D" parent="SpawnManager"]
+position = Vector2(1, -66)
+
+[node name="VWall" parent="." instance=ExtResource("9_6lw6l")]
+
+[node name="HWall" parent="." instance=ExtResource("10_s5y16")]
+
+[node name="Player" parent="." instance=ExtResource("11_eyoqh")]
+position = Vector2(0, 140)
+scale = Vector2(2, 2)
+
+[node name="HUD" type="Node2D" parent="."]
+position = Vector2(-266, -143)
+script = ExtResource("12_3qq0w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 24.0
+offset_bottom = 26.0
+
+[node name="Hearts_Container" parent="HUD/VBoxContainer" instance=ExtResource("13_1kvl7")]
+layout_mode = 2
+
+[node name="Dash_Gui" parent="HUD/VBoxContainer" instance=ExtResource("14_adbiw")]
+layout_mode = 2
