@@ -24,9 +24,9 @@ func _physics_process(delta: float) -> void:
 			GameState.can_special_timer = player.get_node("can_special_timer").wait_time
 			GameState.last_direction = player.last_direction
 			
-			#var name_list = ["DL","RL","UL","RDL","URL","A"]
-			#var random_name = name_list[randi_range(0,len(name_list)-1)]
-			#get_tree().change_scene_to_file("res://eScenes/main_scene_"+random_name+".tscn")
+			var name_list = ["DL","RL","UL","RDL","URL","A"]
+			var random_name = name_list[randi_range(0,len(name_list)-1)]
+			get_tree().change_scene_to_file("res://eScenes/MainScenes/R-"+random_name+".tscn")
 
-			get_tree().change_scene_to_file("res://eScenes/main_scene_2.tscn")
+			#get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene-R.tscn")
 			
