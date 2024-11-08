@@ -13,6 +13,7 @@ size = Vector2(576, 16)
 script = ExtResource("1_px4k4")
 
 [node name="Area2D" type="Area2D" parent="."]
+monitorable = false
 script = ExtResource("2_3anlu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
