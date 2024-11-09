@@ -15,8 +15,3 @@ func updateHearts(currentHealth: int):
 	
 	for i in range(currentHealth,hearts.size()):
 		hearts[i].update(false)
-
-func addHearts(currentHealth: int):
-	var heart = HeartGuiClass.instantiate()
-	add_child(heart)
-	updateHearts(currentHealth)
