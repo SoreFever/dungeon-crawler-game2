@@ -47,12 +47,6 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_desb1")
 expand_mode = 1
 
-[node name="Test_Door" parent="CanvasLayer" instance=ExtResource("4_mtg21")]
-position = Vector2(288, -2)
-
-[node name="Test_Door2" parent="CanvasLayer" instance=ExtResource("5_2d174")]
-position = Vector2(2, -160)
-
 [node name="Camera2D" type="Camera2D" parent="."]
 ignore_rotation = false
 zoom = Vector2(2, 2)
@@ -127,3 +121,9 @@ layout_mode = 2
 
 [node name="Dash_Gui" parent="HUD/VBoxContainer" instance=ExtResource("14_5bk1j")]
 layout_mode = 2
+
+[node name="Test_Door" parent="." instance=ExtResource("4_mtg21")]
+position = Vector2(288, -2)
+
+[node name="Test_Door2" parent="." instance=ExtResource("5_2d174")]
+position = Vector2(2, -160)
