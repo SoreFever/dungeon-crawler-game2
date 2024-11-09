@@ -105,9 +105,6 @@ position = Vector2(0, -50)
 
 [node name="HWall" parent="." instance=ExtResource("10_nw0le")]
 
-[node name="Test_Door" parent="." instance=ExtResource("12_ckinv")]
-position = Vector2(276, 2)
-
 [node name="HUD" type="Node2D" parent="."]
 position = Vector2(-266, -143)
 script = ExtResource("14_lg77g")
@@ -127,6 +124,9 @@ layout_mode = 2
 [node name="Player" parent="." instance=ExtResource("11_xlrii")]
 position = Vector2(0, 140)
 scale = Vector2(2, 2)
+
+[node name="Test_Door" parent="." instance=ExtResource("12_ckinv")]
+position = Vector2(276, 2)
 
 [node name="Test_Door2" parent="." instance=ExtResource("16_rn3bn")]
 position = Vector2(-262, -4)

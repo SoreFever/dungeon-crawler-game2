@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 signal healthChanged
-signal healthIncreased
+#signal healthIncreased
 signal dashChanged
 
 @onready var animation_player := $AnimationPlayer
@@ -132,7 +132,6 @@ func hurt():
 		is_hurt = true
 		state_machine.travel("hurt_"+last_direction)
 		hp -= 1
-		healthChanged.emit(hp)
 		hurt_sound.play()
 		if on_second_wind:
 			die()
@@ -142,6 +141,8 @@ func hurt():
 			can_hurt = false
 			$hurt_timer.start()
 			$can_hurt_timer.start()
+		healthChanged.emit(hp)
+
 
 func die():
 	can_hurt = false
@@ -173,11 +174,10 @@ func buff_movement():
 
 func buff_health(): 
 	powerups.append(2) #2 assigned to health
-	print("Gained an extra heart")
-	if hp < 10: #limit
+	if hp < max_hp: #limit
 		hp += 1
-		max_hp += 1
-		healthIncreased.emit(hp)
+		healthChanged.emit(hp)
+		print("Recovered an extra heart")
 	print("Current health: " + str(hp))
 
 
@@ -246,4 +246,4 @@ func _on_hurt_timer_timeout() -> void:
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
 	GameState.restart()
-	get_tree().change_scene_to_file("res://eScenes/main_scene.tscn")
+	get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene.tscn")
