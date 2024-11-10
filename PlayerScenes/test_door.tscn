@@ -6,6 +6,7 @@
 radius = 117.098
 
 [node name="Test_Door" type="Area2D"]
+collision_layer = 4
 script = ExtResource("1_hst5r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

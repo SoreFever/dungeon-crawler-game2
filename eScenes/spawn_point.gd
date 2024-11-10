@@ -11,7 +11,6 @@ class_name SpawnPoint
 
 # set this to amount of enemies in array - 1
 @export var enemy_index = 0
-
 @export var spawned = false
 
 # variable to store instance of monster
