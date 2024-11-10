@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="8_v4fea"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="9_sxfye"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="10_m6a31"]
-[ext_resource type="Script" path="res://eScenes/health.gd" id="11_wlp4i"]
+[ext_resource type="Script" path="res://PlayerScripts/hud-main.gd" id="11_k6qji"]
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="12_m3hy1"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="13_2h7tk"]
 [ext_resource type="PackedScene" uid="uid://b68cp3xgdv8ku" path="res://PlayerScenes/test_door_1.tscn" id="14_ig3rq"]
@@ -105,10 +105,11 @@ position = Vector2(-1, -44)
 [node name="Player" parent="." instance=ExtResource("10_m6a31")]
 position = Vector2(0, 140)
 scale = Vector2(2, 2)
+collision_mask = 5
 
 [node name="HUD" type="Node2D" parent="."]
 position = Vector2(-266, -143)
-script = ExtResource("11_wlp4i")
+script = ExtResource("11_k6qji")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
 offset_left = -16.0

@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="8_aqbfq"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_js2gh"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_8vqew"]
-[ext_resource type="Script" path="res://eScenes/health.gd" id="11_xb4tl"]
+[ext_resource type="Script" path="res://eScenes/hud-other.gd" id="11_xb4tl"]
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="12_fgqfs"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="13_k3v08"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="14_jeupa"]

@@ -77,15 +77,6 @@ func _process(delta: float) -> void:
 		#hurt(delta)
 
 func _physics_process(delta: float) -> void:
-	# $CollisionPolygon2D.scale -= Vector2.ONE * shrink_speed*delta
-	# $CollisionPolygon2D.rotation_degrees += rotate_speed * delta
-	
-	# once tiny, delete
-	# if $CollisionPolygon2D.scale.x < 0.5:
-		# self.queue_free()
-	
-	# move asteroid along randomized vector
-	# velocity += (this_speed * vector * delta)
 	
 	# if hurt, use movement settings in hurt function
 	if is_hurt:
@@ -193,16 +184,6 @@ func _on_start_timer_timeout() -> void:
 	vector = ((player.get_global_position() - position).normalized())
 	$StopTimer.start(0.5)
 	$StartTimer.stop()
-	
-
-# Function for hitting the player.
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	#already have a hurt detection in player
-	pass
-	#if body == player:
-		#player.hurt()
-		#vector = -vector
-		# player.is_hit = true
 
 # Function for timing out invincibility.
 func _on_hurt_timer_timeout() -> void:
