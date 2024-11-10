@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_s3sqw"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_5ehio"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="13_o6u5l"]
-[ext_resource type="Script" path="res://eScenes/health.gd" id="14_ra4v1"]
+[ext_resource type="Script" path="res://eScenes/hud-other.gd" id="14_ra4v1"]
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="16_4moug"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="17_dv2r2"]
 

@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_fmq1n"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_kcb5c"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="11_e65t6"]
-[ext_resource type="Script" path="res://eScenes/health.gd" id="12_ha5sf"]
+[ext_resource type="Script" path="res://eScenes/hud-other.gd" id="12_ha5sf"]
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="13_wbo68"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="14_ipjgi"]
 [ext_resource type="PackedScene" uid="uid://bnb0r7oxgqeem" path="res://PlayerScenes/test_door_4.tscn" id="15_5ku1h"]
@@ -40,14 +40,13 @@ offset_bottom = 601.0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
-offset_left = -331.0
-offset_top = -172.0
-offset_right = 2381.0
-offset_bottom = 1232.0
+offset_left = -359.0
+offset_top = -194.0
+offset_right = 2529.0
+offset_bottom = 1366.0
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_33coe")
 expand_mode = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
 ignore_rotation = false

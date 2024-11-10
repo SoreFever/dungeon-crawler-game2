@@ -1,8 +1,6 @@
 extends CharacterBody2D
-class_name Player
 
 signal healthChanged
-#signal healthIncreased
 signal dashChanged
 
 @onready var animation_player := $AnimationPlayer
@@ -132,6 +130,7 @@ func hurt():
 		is_hurt = true
 		state_machine.travel("hurt_"+last_direction)
 		hp -= 1
+		healthChanged.emit(hp)
 		hurt_sound.play()
 		if on_second_wind:
 			die()
@@ -141,7 +140,7 @@ func hurt():
 			can_hurt = false
 			$hurt_timer.start()
 			$can_hurt_timer.start()
-		healthChanged.emit(hp)
+		
 
 
 func die():
@@ -164,11 +163,9 @@ func second_wind():
 
 func buff_movement():
 	powerups.append(1) #1 assigned to speed
-	#powerupChanged.emit(powerups.size())
 	print("Gained movement speed")
-	if speed < 900: #limit
-		speed += 100
-		dash_speed += 100
+	if speed < 400: #limit
+		speed += 25
 	print("Current speed: " + str(speed))
 
 
@@ -184,19 +181,17 @@ func buff_health():
 
 func buff_dash_cooldown():
 	powerups.append(3) #3 assigned to dash cd
-	#powerupChanged.emit(powerups.size())
 	print("Dash cooldown reduced")
-	if $can_dash_timer.wait_time > .25: #limit
-		$can_dash_timer.wait_time -= .25
+	if $can_dash_timer.wait_time > .5: #limit
+		$can_dash_timer.wait_time -= .1
 	print("Current dash cooldown: " + str($can_dash_timer.wait_time))
 
 
 func buff_special_cooldown():
 	powerups.append(4) #4 assigned to special cd
-	#powerupChanged.emit(powerups.size())
 	print("Special cooldown reduced")
-	if $can_special_timer.wait_time > .25: #limit
-		$can_special_timer.wait_time -= .25
+	if $can_special_timer.wait_time > 2: #limit
+		$can_special_timer.wait_time -= .1
 	print("Current special cooldown: " + str($can_special_timer.wait_time))
 	
 
@@ -209,8 +204,7 @@ func _on_sword_hit_body_entered(body: Node2D) -> void:
 			hp = 1
 			healthChanged.emit(hp)
 			print("Entering normal mode")
-			# The enemy contains a hurt function
-			body.hurt()
+			body.hurt() # The enemy's hurt function
 			$second_wind_timer.stop()
 		else:
 			body.hurt()
