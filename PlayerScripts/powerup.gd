@@ -1,6 +1,5 @@
 extends Area2D
 
-@onready var game_manager: Node = %GameManager
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var n := randi_range(1,4)
 @export var effects := ["Movement","Health","DashCD","SpecialCD"]

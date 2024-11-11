@@ -25,5 +25,6 @@ func _physics_process(delta: float) -> void:
 			var name_list = ["DL","RD","UD","RDL","UDL","URD","A"]
 			var random_name = name_list[randi_range(0,len(name_list)-1)]
 			get_tree().change_scene_to_file("res://eScenes/MainScenes/U-"+random_name+".tscn")
+			#get_tree().change_scene_to_file("res://eScenes/MainScenes/U-DL.tscn")
+
 			
-			#get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene-U.tscn")
