@@ -136,10 +136,9 @@ func hurt():
 			die()
 		elif hp <= 0:
 			second_wind()
-		else:
-			can_hurt = false
-			$hurt_timer.start()
-			$can_hurt_timer.start()
+		can_hurt = false
+		$hurt_timer.start()
+		$can_hurt_timer.start()
 		
 
 
