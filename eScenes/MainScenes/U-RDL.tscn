@@ -102,6 +102,7 @@ position = Vector2(1, -66)
 
 [node name="HWall" parent="." instance=ExtResource("10_nw0le")]
 
+
 [node name="Player" parent="." instance=ExtResource("11_xlrii")]
 position = Vector2(0, 140)
 scale = Vector2(2, 2)
@@ -124,6 +125,9 @@ layout_mode = 2
 
 [node name="Test_Door" parent="." instance=ExtResource("12_ckinv")]
 position = Vector2(279, 0)
+
+[node name="Test_Door" parent="." instance=ExtResource("12_ckinv")]
+position = Vector2(276, 2)
 
 [node name="Test_Door2" parent="." instance=ExtResource("16_rn3bn")]
 position = Vector2(-279, 3)

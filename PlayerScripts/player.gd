@@ -130,17 +130,23 @@ func hurt():
 		is_hurt = true
 		state_machine.travel("hurt_"+last_direction)
 		hp -= 1
-		healthChanged.emit(hp)
 		hurt_sound.play()
 		if on_second_wind:
 			die()
 		elif hp <= 0:
 			second_wind()
+<<<<<<< HEAD
 		else:
 			can_hurt = false
 			$hurt_timer.start()
 			$can_hurt_timer.start()
+		healthChanged.emit(hp)
+=======
+		can_hurt = false
+		$hurt_timer.start()
+		$can_hurt_timer.start()
 		
+>>>>>>> main
 
 
 func die():
