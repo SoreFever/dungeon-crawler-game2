@@ -23,11 +23,6 @@ shader = ExtResource("2_os534")
 
 [node name="MainScene" type="Node2D"]
 
-[node name="PauseMenu" parent="." instance=ExtResource("1_uj6ys")]
-anchors_preset = 14
-anchor_top = 0.5
-anchor_bottom = 0.5
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
 follow_viewport_enabled = true
@@ -131,4 +126,17 @@ position = Vector2(3, -165)
 [node name="Test_Door3" parent="." instance=ExtResource("16_ece34")]
 position = Vector2(-283, 2)
 
-[node name="GameOver" parent="." instance=ExtResource("17_1vdtk")]
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="PauseMenu" parent="CanvasLayer2" instance=ExtResource("1_uj6ys")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+
+[node name="GameOver" parent="CanvasLayer2" instance=ExtResource("17_1vdtk")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
