@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://2cau78xgwecl"]
+[gd_scene load_steps=19 format=3 uid="uid://2cau78xgwecl"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_sf8ma"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_cexe7"]
@@ -16,16 +16,12 @@
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="15_7pucm"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="16_nfmes"]
 [ext_resource type="PackedScene" uid="uid://bayv80kgrvtdt" path="res://PlayerScenes/test_door_3.tscn" id="16_rn3bn"]
+[ext_resource type="PackedScene" uid="uid://clafve4rtuujh" path="res://PlayerScenes/game_over.tscn" id="17_15odv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("2_cexe7")
 
 [node name="MainScene" type="Node2D"]
-
-[node name="PauseMenu" parent="." instance=ExtResource("1_sf8ma")]
-anchors_preset = 14
-anchor_top = 0.5
-anchor_bottom = 0.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -102,7 +98,6 @@ position = Vector2(1, -66)
 
 [node name="HWall" parent="." instance=ExtResource("10_nw0le")]
 
-
 [node name="Player" parent="." instance=ExtResource("11_xlrii")]
 position = Vector2(0, 140)
 scale = Vector2(2, 2)
@@ -126,8 +121,23 @@ layout_mode = 2
 [node name="Test_Door" parent="." instance=ExtResource("12_ckinv")]
 position = Vector2(279, 0)
 
-[node name="Test_Door" parent="." instance=ExtResource("12_ckinv")]
+[node name="Test_Door2" parent="." instance=ExtResource("12_ckinv")]
 position = Vector2(276, 2)
 
-[node name="Test_Door2" parent="." instance=ExtResource("16_rn3bn")]
+[node name="Test_Door3" parent="." instance=ExtResource("16_rn3bn")]
 position = Vector2(-279, 3)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="PauseMenu" parent="CanvasLayer2" instance=ExtResource("1_sf8ma")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+
+[node name="GameOver" parent="CanvasLayer2" instance=ExtResource("17_15odv")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0

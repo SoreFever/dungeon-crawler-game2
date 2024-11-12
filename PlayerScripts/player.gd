@@ -22,6 +22,7 @@ var can_special := true
 var is_hurt := false
 var can_hurt := true
 var is_dying := false
+var is_dead := false
 var on_second_wind := false
 var last_direction := "down"
 
@@ -235,5 +236,6 @@ func _on_hurt_timer_timeout() -> void:
 
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
+	is_dead = true
 	GameState.restart()
-	get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene.tscn")
+	#get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene.tscn")

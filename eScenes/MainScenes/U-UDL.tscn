@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://xfqgwq2errmu"]
+[gd_scene load_steps=19 format=3 uid="uid://xfqgwq2errmu"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_hnu3w"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_y5r2s"]
@@ -16,16 +16,12 @@
 [ext_resource type="Script" path="res://eScenes/hud-other.gd" id="12_3qq0w"]
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="13_1kvl7"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="14_adbiw"]
+[ext_resource type="PackedScene" uid="uid://clafve4rtuujh" path="res://PlayerScenes/game_over.tscn" id="17_dr1b8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("2_y5r2s")
 
 [node name="MainScene" type="Node2D"]
-
-[node name="PauseMenu" parent="." instance=ExtResource("1_hnu3w")]
-anchors_preset = 14
-anchor_top = 0.5
-anchor_bottom = 0.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -127,3 +123,18 @@ position = Vector2(-1, -154)
 
 [node name="Test_Door" parent="." instance=ExtResource("5_h4shd")]
 position = Vector2(-281, -1)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="PauseMenu" parent="CanvasLayer2" instance=ExtResource("1_hnu3w")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+
+[node name="GameOver" parent="CanvasLayer2" instance=ExtResource("17_dr1b8")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
