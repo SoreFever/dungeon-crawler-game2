@@ -4,6 +4,7 @@ extends Node
 @export var obstacle_scene : PackedScene
 @export var powerup : PackedScene
 @onready var target_scene = get_node("/root/MainScene")
+var item
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,7 +27,6 @@ func subtract_enemies():
 	
 	#signal that all enemies are dead
 	if enemies <= 0:
-		var item = powerup.instantiate()
+		item = powerup.instantiate()
 		item.position = $PowerUpMarker.position
 		target_scene.add_child(item)
-		pass

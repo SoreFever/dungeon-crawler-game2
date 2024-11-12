@@ -22,11 +22,6 @@ shader = ExtResource("2_4b4eq")
 
 [node name="MainScene" type="Node2D"]
 
-[node name="PauseMenu" parent="." instance=ExtResource("1_386ld")]
-anchors_preset = 14
-anchor_top = 0.5
-anchor_bottom = 0.5
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
 follow_viewport_enabled = true
@@ -121,10 +116,23 @@ layout_mode = 2
 [node name="Dash_Gui" parent="HUD/VBoxContainer" instance=ExtResource("13_nmbc5")]
 layout_mode = 2
 
-[node name="GameOver" parent="." instance=ExtResource("14_rrp37")]
-
 [node name="Test_Door" parent="." instance=ExtResource("15_yyqvd")]
 position = Vector2(-274, 8)
 
 [node name="Test_Door2" parent="." instance=ExtResource("16_yebm0")]
 position = Vector2(0, 160)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="PauseMenu" parent="CanvasLayer2" instance=ExtResource("1_386ld")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+
+[node name="GameOver" parent="CanvasLayer2" instance=ExtResource("14_rrp37")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0

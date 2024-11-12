@@ -10,7 +10,7 @@ func _on_area_exited(area: Area2D) -> void:
 	entered = false
 
 func _physics_process(delta: float) -> void:
-	if entered and get_parent().get_node("SpawnManager").enemies == 0:
+	if entered and get_parent().get_node("SpawnManager").enemies == 0 and get_parent().get_node("SpawnManager").item.picked_up:
 		if Input.is_action_just_pressed("interact"):
 			# Save the game state before we changed states
 			GameState.speed = player.speed
