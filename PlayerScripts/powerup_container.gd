@@ -1,7 +1,5 @@
 extends VBoxContainer
 
-@onready var PowerupGuiClass = preload("res://PlayerScenes/powerup_gui.tscn")
-
 func setMaxPowerups(max: int):
 	for i in range(max):
 		var powerup = PowerupGuiClass.instantiate()
