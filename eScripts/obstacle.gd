@@ -196,6 +196,7 @@ func _on_hurt_timer_timeout() -> void:
 
 # Function for having been dead for a while.
 func _on_dead_timer_timeout() -> void:
-	self.queue_free() # Replace with function body.
 	enemies_changed.emit()
+	self.queue_free() # Replace with function body.
+	
 	

@@ -59,11 +59,11 @@ position = Vector2(-1, 17)
 script = ExtResource("7_8hdhb")
 
 [node name="Spawner3" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-203, 122)
+position = Vector2(-180, -75)
 script = ExtResource("7_8hdhb")
 
 [node name="Spawner4" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-204, 32)
+position = Vector2(-204, 92)
 script = ExtResource("7_8hdhb")
 
 [node name="Spawner5" type="Marker2D" parent="SpawnManager"]
@@ -75,7 +75,7 @@ position = Vector2(-1, -112)
 script = ExtResource("7_8hdhb")
 
 [node name="Spawner7" type="Marker2D" parent="SpawnManager"]
-position = Vector2(194, -110)
+position = Vector2(194, -80)
 script = ExtResource("7_8hdhb")
 
 [node name="Spawner8" type="Marker2D" parent="SpawnManager"]
@@ -128,6 +128,7 @@ offset_right = -576.0
 offset_bottom = -324.0
 
 [node name="GameOver" parent="CanvasLayer2" instance=ExtResource("14_3geys")]
+visible = false
 offset_left = -576.0
 offset_top = -324.0
 offset_right = -576.0

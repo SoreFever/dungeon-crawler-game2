@@ -66,7 +66,7 @@ position = Vector2(-203, 122)
 script = ExtResource("8_3w0km")
 
 [node name="Spawner4" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-204, 32)
+position = Vector2(-204, -32)
 script = ExtResource("8_3w0km")
 
 [node name="Spawner5" type="Marker2D" parent="SpawnManager"]
