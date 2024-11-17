@@ -8,14 +8,16 @@ var picked_up := false
 
 func _ready() -> void:
 	$Sprite2D.texture = load("res://PlayerAssets/sprites/powerups/base-powerups"+str(n)+".png")
-
+	$AnimatedSprite2D.sprite_frames = load("res://PlayerAssets/sprites/powerups/base-powerups"+str(n)+".tres")
+	$AnimatedSprite2D.play("default")
 
 func _on_area_entered(area: Area2D) -> void:
 	powerup_entered = true
-
+	$AnimatedSprite2D.play("collect")
 
 func _on_area_exited(area: Area2D) -> void:
 	powerup_entered = false
+	$AnimatedSprite2D.play("default")
 
 func _physics_process(delta: float) -> void:
 	if powerup_entered and Input.is_action_just_pressed("interact"):
