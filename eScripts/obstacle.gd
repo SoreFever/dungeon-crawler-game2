@@ -21,6 +21,7 @@ signal enemies_changed
 @export var health := 1
 var stopped = false
 @onready var player = get_node("/root/MainScene/Player")
+var point_for_kill = 100
 
 
 # Called when the node enters the scene tree for the first time.
@@ -196,6 +197,8 @@ func _on_hurt_timer_timeout() -> void:
 
 # Function for having been dead for a while.
 func _on_dead_timer_timeout() -> void:
-	self.queue_free() # Replace with function body.
+	GameState.current_score += point_for_kill
 	enemies_changed.emit()
+	self.queue_free() # Replace with function body.
+	
 	

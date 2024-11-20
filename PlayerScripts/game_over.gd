@@ -2,6 +2,7 @@ extends Control
 
 func _ready() -> void:
 	$AnimationPlayer.play("RESET")
+	self.visible = false
 
 func _process(delta: float) -> void:
 	testIsPlayerDead()
@@ -16,6 +17,7 @@ func pause():
 
 func testIsPlayerDead():
 	if get_parent().get_parent().get_node("Player").is_dead and !get_tree().paused:
+		self.visible = true
 		pause()
 
 

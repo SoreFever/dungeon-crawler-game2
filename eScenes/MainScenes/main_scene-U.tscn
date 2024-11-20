@@ -1,29 +1,20 @@
-[gd_scene load_steps=16 format=3 uid="uid://djuoo88tilega"]
+[gd_scene load_steps=12 format=3 uid="uid://djuoo88tilega"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_gvf8s"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_rssos"]
 [ext_resource type="Texture2D" uid="uid://bfc4dfgm7gssi" path="res://assets/rooms/1-Door-D.png" id="3_78a51"]
 [ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="4_wqsmi"]
-[ext_resource type="Script" path="res://eScenes/spawn_manager.gd" id="5_vmbfy"]
-[ext_resource type="PackedScene" uid="uid://btmndr55f74v1" path="res://PlayerScenes/test_door.tscn" id="6_fx6b1"]
-[ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="7_m3mqy"]
-[ext_resource type="Script" path="res://eScenes/spawn_point.gd" id="8_hfaur"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_a440i"]
+[ext_resource type="PackedScene" uid="uid://c0kqjlxhirf5v" path="res://PlayerScripts/hud.tscn" id="9_tut5c"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_1i3rc"]
+[ext_resource type="PackedScene" uid="uid://clafve4rtuujh" path="res://PlayerScenes/game_over.tscn" id="10_b3uqm"]
+[ext_resource type="PackedScene" uid="uid://tnb0mrhfhpnx" path="res://eScenes/spawn_manager.tscn" id="11_oxbyc"]
 [ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="13_iaw7r"]
-[ext_resource type="Script" path="res://eScenes/hud-other.gd" id="14_bll82"]
-[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="16_l0w4n"]
-[ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="17_aqnad"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("2_rssos")
 
 [node name="MainScene" type="Node2D"]
-
-[node name="PauseMenu" parent="." instance=ExtResource("1_gvf8s")]
-anchors_preset = 14
-anchor_top = 0.5
-anchor_bottom = 0.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -50,52 +41,6 @@ ignore_rotation = false
 zoom = Vector2(2, 2)
 script = ExtResource("4_wqsmi")
 
-[node name="SpawnManager" type="Node" parent="."]
-script = ExtResource("5_vmbfy")
-obstacle_scene = ExtResource("6_fx6b1")
-powerup = ExtResource("7_m3mqy")
-
-[node name="Spawner" type="Marker2D" parent="SpawnManager"]
-position = Vector2(180, 111)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner2" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-1, 17)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner3" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-203, 122)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner4" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-204, 32)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner5" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-204, 32)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner6" type="Marker2D" parent="SpawnManager"]
-position = Vector2(-1, -112)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner7" type="Marker2D" parent="SpawnManager"]
-position = Vector2(194, -110)
-script = ExtResource("8_hfaur")
-
-[node name="Spawner8" type="Marker2D" parent="SpawnManager"]
-position = Vector2(197, 17)
-script = ExtResource("8_hfaur")
-
-[node name="PlayerMarker" type="Marker2D" parent="SpawnManager"]
-position = Vector2(0, 111)
-
-[node name="DoorMarker" type="Marker2D" parent="SpawnManager"]
-position = Vector2(0, -142)
-
-[node name="PowerUpMarker" type="Marker2D" parent="SpawnManager"]
-position = Vector2(1, -66)
-
 [node name="VWall" parent="." instance=ExtResource("9_a440i")]
 
 [node name="HWall" parent="." instance=ExtResource("10_1i3rc")]
@@ -104,18 +49,21 @@ position = Vector2(1, -66)
 position = Vector2(0, 140)
 scale = Vector2(2, 2)
 
-[node name="HUD" type="Node2D" parent="."]
-position = Vector2(-266, -143)
-script = ExtResource("14_bll82")
+[node name="SpawnManager" parent="." instance=ExtResource("11_oxbyc")]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
-offset_left = -16.0
-offset_top = -14.0
-offset_right = 24.0
-offset_bottom = 26.0
+[node name="HUD" parent="." instance=ExtResource("9_tut5c")]
 
-[node name="Hearts_Container" parent="HUD/VBoxContainer" instance=ExtResource("16_l0w4n")]
-layout_mode = 2
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
 
-[node name="Dash_Gui" parent="HUD/VBoxContainer" instance=ExtResource("17_aqnad")]
-layout_mode = 2
+[node name="PauseMenu" parent="CanvasLayer2" instance=ExtResource("1_gvf8s")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+
+[node name="GameOver" parent="CanvasLayer2" instance=ExtResource("10_b3uqm")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
