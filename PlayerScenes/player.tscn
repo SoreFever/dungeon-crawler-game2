@@ -3372,10 +3372,9 @@ script = ExtResource("1_7jqoy")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 material = SubResource("ShaderMaterial_tn8bj")
-scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_gps8i")
-animation = &"die"
-frame = 6
+animation = &"idle_down"
+frame = 1
 
 [node name="SwordHit" type="Area2D" parent="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
@@ -3453,6 +3452,7 @@ libraries = {
 autoplay = "idle_down"
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+active = false
 tree_root = SubResource("AnimationNodeStateMachine_hka7o")
 anim_player = NodePath("../AnimationPlayer")
 
