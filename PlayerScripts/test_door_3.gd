@@ -21,6 +21,7 @@ func _physics_process(delta: float) -> void:
 			GameState.can_dash_wait_time = player.get_node("can_dash_timer").wait_time
 			GameState.can_special_timer = player.get_node("can_special_timer").wait_time
 			GameState.last_direction = player.last_direction
+			GameState.current_level += 1
 			
 			var name_list = ["RD","RL","UR","RDL","URD","URL","A"]
 			var random_name = name_list[randi_range(0,len(name_list)-1)]

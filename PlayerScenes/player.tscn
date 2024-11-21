@@ -3348,8 +3348,8 @@ script = ExtResource("1_7jqoy")
 texture_filter = 1
 material = SubResource("ShaderMaterial_tn8bj")
 sprite_frames = SubResource("SpriteFrames_gps8i")
-animation = &"die"
-frame = 6
+animation = &"idle_down"
+frame = 1
 
 [node name="SwordHit" type="Area2D" parent="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
@@ -3427,6 +3427,7 @@ libraries = {
 autoplay = "idle_down"
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+active = false
 tree_root = SubResource("AnimationNodeStateMachine_hka7o")
 anim_player = NodePath("../AnimationPlayer")
 
@@ -3434,6 +3435,7 @@ anim_player = NodePath("../AnimationPlayer")
 [connection signal="body_entered" from="AnimatedSprite2D/SwordHit" to="." method="_on_sword_hit_body_entered"]
 [connection signal="area_entered" from="DamageZone" to="." method="_on_damage_zone_area_entered"]
 [connection signal="body_entered" from="DamageZone" to="." method="_on_damage_zone_body_entered"]
+[connection signal="body_exited" from="DamageZone" to="." method="_on_damage_zone_body_exited"]
 [connection signal="timeout" from="can_attack_timer" to="." method="_on_can_attack_timer_timeout"]
 [connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="can_dash_timer" to="." method="_on_can_dash_timer_timeout"]

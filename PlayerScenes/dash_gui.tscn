@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://PlayerScripts/dash_gui.gd" id="1_slsut"]
 [ext_resource type="Texture2D" uid="uid://c2mbbqidnwvm0" path="res://HUD.png" id="2_v70by"]
 
-[node name="PowerupGui" type="Panel"]
+[node name="DashGui" type="Panel"]
 self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(32, 32)
 offset_right = 32.0

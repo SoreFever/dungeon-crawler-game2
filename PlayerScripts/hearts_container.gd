@@ -1,6 +1,12 @@
 extends HBoxContainer
 
 @onready var HeartGuiClass = preload("res://PlayerScenes/heart_gui.tscn")
+@onready var player = get_node("/root/MainScene/Player")
+
+func ready() -> void:
+	setMaxHearts(player.max_hp)
+func _process(delta: float) -> void:
+	updateHearts(player.hp)
 
 func setMaxHearts(max: int):
 	for i in range(max):

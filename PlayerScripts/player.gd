@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal healthChanged
 signal dashChanged
+signal specialChanged
 
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
@@ -26,6 +27,9 @@ var is_dead := false
 var on_second_wind := false
 var last_direction := "down"
 
+# If no one is attacking player, player will not constantly take damage.
+var attackers := 0
+
 func _ready() -> void:
 	speed = GameState.speed
 	dash_speed = GameState.dash_speed
@@ -35,6 +39,10 @@ func _ready() -> void:
 	$can_dash_timer.wait_time = GameState.can_dash_wait_time
 	$can_special_timer.wait_time = GameState.can_special_timer
 	last_direction = GameState.last_direction
+	
+func _process(delta: float) -> void:
+	if attackers > 0:
+		hurt()
 	
 
 func _physics_process(delta: float) -> void:
@@ -57,6 +65,7 @@ func get_input():
 		return
 	if Input.is_action_just_pressed("special") and can_special:
 		can_special = false
+		specialChanged.emit(can_special)
 		$can_special_timer.start()
 		state_machine.travel("special_"+last_direction)
 		special_sound.play()
@@ -209,6 +218,7 @@ func _on_sword_hit_body_entered(body: Node2D) -> void:
 func _on_damage_zone_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Dangers"):
 		hurt()
+		attackers += 1
 
 # Timers for transition states
 func _on_can_attack_timer_timeout() -> void:
@@ -223,6 +233,7 @@ func _on_can_dash_timer_timeout() -> void:
 
 func _on_can_special_timer_timeout() -> void:
 	can_special = true
+	specialChanged.emit(can_special)
 
 func _on_second_wind_timer_timeout() -> void:
 	die()
@@ -237,5 +248,16 @@ func _on_hurt_timer_timeout() -> void:
 func _on_dying_timer_timeout() -> void:
 	is_dying = false
 	is_dead = true
+	update_score()
 	GameState.restart()
 	#get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene.tscn")
+
+func update_score():
+	GameState.previous_score = GameState.current_score
+	if GameState.current_score > GameState.high_score:
+		GameState.high_score = GameState.current_score
+	GameState.current_score = 0
+	GameState.current_level = 1
+
+func _on_damage_zone_body_exited(body: Node2D) -> void:
+	attackers -= 1 # Replace with function body.

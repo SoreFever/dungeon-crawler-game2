@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://clafve4rtuujh"]
+[gd_scene load_steps=9 format=3 uid="uid://clafve4rtuujh"]
 
 [ext_resource type="Script" path="res://PlayerScripts/game_over.gd" id="1_ksfre"]
 [ext_resource type="Shader" path="res://PlayerShaders/pause_menu.gdshader" id="2_35rit"]
+[ext_resource type="Script" path="res://PlayerScripts/highscore_label.gd" id="3_wyd0v"]
+[ext_resource type="Script" path="res://PlayerScripts/prevscore_label.gd" id="4_mntsv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s1nkv"]
 shader = ExtResource("2_35rit")
@@ -107,10 +109,20 @@ layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer"]
+[node name="gameover_label" type="Label" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2
 text = "Game Over"
 horizontal_alignment = 1
+
+[node name="highscore_label" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+script = ExtResource("3_wyd0v")
+
+[node name="prevscore_label" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+script = ExtResource("4_mntsv")
 
 [node name="restart_button" type="Button" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2

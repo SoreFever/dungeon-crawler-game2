@@ -12,3 +12,5 @@ func _ready() -> void:
 	dash_gui.update(true)
 	player.dashChanged.connect(dash_gui.update)
 	
+
+	
