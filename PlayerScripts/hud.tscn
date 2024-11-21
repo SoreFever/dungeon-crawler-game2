@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://c0kqjlxhirf5v"]
+[gd_scene load_steps=7 format=3 uid="uid://c0kqjlxhirf5v"]
 
 [ext_resource type="Script" path="res://PlayerScripts/hud-main.gd" id="1_wn1ro"]
 [ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="2_itst4"]
 [ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="3_hp3o8"]
+[ext_resource type="PackedScene" uid="uid://bx6acxafv8lrp" path="res://PlayerScenes/special_gui.tscn" id="4_khbw1"]
 [ext_resource type="Script" path="res://PlayerScripts/score_label.gd" id="4_vpl3v"]
 [ext_resource type="Script" path="res://PlayerScripts/level_label.gd" id="5_pnqls"]
 
@@ -20,6 +21,9 @@ offset_bottom = 26.0
 layout_mode = 2
 
 [node name="Dash_Gui" parent="VBoxContainer" instance=ExtResource("3_hp3o8")]
+layout_mode = 2
+
+[node name="SpecialGui" parent="VBoxContainer" instance=ExtResource("4_khbw1")]
 layout_mode = 2
 
 [node name="score_label" type="Label" parent="."]

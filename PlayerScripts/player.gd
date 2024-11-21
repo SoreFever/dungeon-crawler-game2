@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal healthChanged
 signal dashChanged
+signal specialChanged
 
 @onready var animation_player := $AnimationPlayer
 @onready var state_machine = $AnimationTree.get("parameters/playback")
@@ -64,6 +65,7 @@ func get_input():
 		return
 	if Input.is_action_just_pressed("special") and can_special:
 		can_special = false
+		specialChanged.emit(can_special)
 		$can_special_timer.start()
 		state_machine.travel("special_"+last_direction)
 		special_sound.play()
@@ -231,6 +233,7 @@ func _on_can_dash_timer_timeout() -> void:
 
 func _on_can_special_timer_timeout() -> void:
 	can_special = true
+	specialChanged.emit(can_special)
 
 func _on_second_wind_timer_timeout() -> void:
 	die()
