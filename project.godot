@@ -25,6 +25,10 @@ AudioManager="*res://PlayerScripts/audio_manager.gd"
 Dangers="Can damage player"
 Targets="Stuff that can be damaged by player"
 
+[gui]
+
+theme/custom_font="res://PlayerAssets/fonts/stormfaze.tres"
+
 [input]
 
 move_up={
