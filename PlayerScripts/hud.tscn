@@ -27,17 +27,17 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="score_label" type="Label" parent="."]
-offset_left = 457.0
+offset_left = 377.0
 offset_top = -17.0
-offset_right = 541.0
+offset_right = 461.0
 offset_bottom = 6.0
 text = "SCORE: 0"
 script = ExtResource("4_vpl3v")
 
 [node name="level_label" type="Label" parent="."]
-offset_left = 459.0
+offset_left = 381.0
 offset_top = 2.0
-offset_right = 592.0
+offset_right = 514.0
 offset_bottom = 25.0
 text = "LEVEL: 0"
 script = ExtResource("5_pnqls")

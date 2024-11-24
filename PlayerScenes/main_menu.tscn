@@ -48,6 +48,7 @@ text = "Quit"
 stream = ExtResource("2_3bcrr")
 volume_db = -9.0
 autoplay = true
+bus = &"BGM"
 
 [node name="Logo(1)" type="Sprite2D" parent="."]
 position = Vector2(581, 130)

@@ -27,6 +27,7 @@ func _on_resume_button_pressed() -> void:
 func _on_restart_button_pressed() -> void:
 	resume()
 	get_tree().reload_current_scene()
+	AudioManager.music_player.play()
 
 
 func _on_quit_button_pressed() -> void:

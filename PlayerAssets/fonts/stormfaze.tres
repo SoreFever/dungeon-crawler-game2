@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://bfbhnos32bw0q"]
+
+[ext_resource type="FontFile" uid="uid://c6sxxpi03apdy" path="res://PlayerAssets/fonts/stormfaze.ttf" id="1_13frs"]
+
+[resource]
+base_font = ExtResource("1_13frs")
+opentype_features = {
+1667329140: 0
+}

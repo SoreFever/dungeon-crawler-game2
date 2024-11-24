@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=159 format=3 uid="uid://vfvax3cqsq6k"]
+[gd_resource type="SpriteFrames" load_steps=160 format=3 uid="uid://vfvax3cqsq6k"]
 
 [ext_resource type="Texture2D" uid="uid://fqosvymem2my" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-down.png" id="1_oup7i"]
 [ext_resource type="Texture2D" uid="uid://ca2xvejd67dve" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-left.png" id="2_pdq8n"]
@@ -179,6 +179,10 @@ region = Rect2(32, 32, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_il8ew"]
 atlas = ExtResource("6_2ytfc")
 region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jn2nf"]
+atlas = ExtResource("5_4v8xs")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rci6a"]
 atlas = ExtResource("7_5b4o1")
@@ -726,6 +730,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"bidle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jn2nf")
+}],
+"loop": true,
+"name": &"bidle_up",
 "speed": 5.0
 }, {
 "frames": [{
