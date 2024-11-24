@@ -1128,16 +1128,16 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e5rp0"]
-size = Vector2(16, 83.3594)
+size = Vector2(128, 158)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpqve"]
-radius = 22.0014
+radius = 45.607
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ule4q"]
-size = Vector2(12, 18)
+size = Vector2(6, 8)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a0utb"]
-radius = 11.0
+radius = 8.0
 
 [sub_resource type="Animation" id="Animation_qupct"]
 length = 0.001
@@ -3355,6 +3355,7 @@ frame = 1
 scale = Vector2(0.5, 0.5)
 
 [node name="attack" type="CollisionShape2D" parent="AnimatedSprite2D/SwordHit"]
+position = Vector2(6, -9)
 shape = SubResource("RectangleShape2D_e5rp0")
 disabled = true
 
@@ -3373,7 +3374,6 @@ stream = ExtResource("24_fjse4")
 bus = &"SFX"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_ule4q")
 
 [node name="DamageZone" type="Area2D" parent="."]

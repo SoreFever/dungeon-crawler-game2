@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://clafve4rtuujh"]
+[gd_scene load_steps=10 format=3 uid="uid://clafve4rtuujh"]
 
 [ext_resource type="Script" path="res://PlayerScripts/game_over.gd" id="1_ksfre"]
 [ext_resource type="Shader" path="res://PlayerShaders/pause_menu.gdshader" id="2_35rit"]
 [ext_resource type="Script" path="res://PlayerScripts/highscore_label.gd" id="3_wyd0v"]
 [ext_resource type="Script" path="res://PlayerScripts/prevscore_label.gd" id="4_mntsv"]
+[ext_resource type="AudioStream" uid="uid://k0r00gosfr3v" path="res://PlayerAssets/music/'Filaments' by @Scott Buckley Sad Ambiental Music (No Copyright).mp3" id="5_n2rc4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s1nkv"]
 shader = ExtResource("2_35rit")
@@ -136,6 +137,9 @@ text = "Quit"
 libraries = {
 "": SubResource("AnimationLibrary_prtgo")
 }
+
+[node name="GameOverTheme" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_n2rc4")
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/restart_button" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
