@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://PlayerScripts/player.gd" id="1_7jqoy"]
 [ext_resource type="Shader" path="res://PlayerShaders/player.gdshader" id="2_kapqq"]
-[ext_resource type="SpriteFrames" path="res://PlayerAssets/sprites/player.tres" id="3_kqc81"]
+[ext_resource type="SpriteFrames" uid="uid://8hwg5u38pjkq" path="res://PlayerAssets/sprites/player.tres" id="3_kqc81"]
 [ext_resource type="AudioStream" uid="uid://cydcslyk2qvnr" path="res://PlayerAssets/music/slash.ogg" id="23_4itwr"]
 [ext_resource type="AudioStream" uid="uid://1ff2tns57d38" path="res://PlayerAssets/music/special.wav" id="24_fjse4"]
 [ext_resource type="AudioStream" uid="uid://cgpntg1vtwnvf" path="res://PlayerAssets/music/dash.wav" id="25_kipih"]
@@ -2342,7 +2342,8 @@ script = ExtResource("1_7jqoy")
 texture_filter = 1
 material = SubResource("ShaderMaterial_tn8bj")
 sprite_frames = ExtResource("3_kqc81")
-animation = &"bwalk_right"
+animation = &"die"
+frame = 6
 
 [node name="SwordHit" type="Area2D" parent="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
@@ -2413,14 +2414,12 @@ wait_time = 2.0
 [node name="can_hurt_timer" type="Timer" parent="."]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-active = false
 libraries = {
 "": SubResource("AnimationLibrary_mgjxg")
 }
 autoplay = "idle_down"
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-active = false
 tree_root = SubResource("AnimationNodeStateMachine_hka7o")
 anim_player = NodePath("../AnimationPlayer")
 
