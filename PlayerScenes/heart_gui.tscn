@@ -5,14 +5,15 @@
 
 [node name="HeartGui" type="Panel"]
 self_modulate = Color(1, 1, 1, 0)
-custom_minimum_size = Vector2(17, 16)
+custom_minimum_size = Vector2(34, 32)
 offset_right = 17.0
 offset_bottom = 16.0
 script = ExtResource("1_qjjid")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(-6, -13)
+position = Vector2(-12, -26)
+scale = Vector2(2, 2)
 texture = ExtResource("1_u17d7")
 centered = false
 hframes = 2

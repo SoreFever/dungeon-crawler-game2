@@ -1,7 +1,7 @@
 extends Node
 
 #Player
-var speed := 200
+var speed := 400
 var dash_speed := speed + 500
 var max_hp := 3
 var hp := 3
@@ -17,7 +17,7 @@ var previous_score: int
 var current_level := 1
 
 func restart():
-	speed = 200
+	speed = 400
 	dash_speed = speed + 500
 	max_hp = 3
 	hp = 3
