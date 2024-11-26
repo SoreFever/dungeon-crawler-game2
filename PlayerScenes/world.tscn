@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dim6j4a8h3ih6" path="res://PlayerScenes/test_enemy.tscn" id="1_ajhtw"]
 [ext_resource type="PackedScene" uid="uid://btmndr55f74v1" path="res://PlayerScenes/test_door.tscn" id="2_a1djt"]
-[ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="3_7yjwg"]
+[ext_resource type="PackedScene" uid="uid://ddq5cp76rcna4" path="res://PlayerScenes/player.tscn" id="3_7yjwg"]
 
 [node name="Node2D" type="Node2D"]
 

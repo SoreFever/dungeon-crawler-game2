@@ -1,7 +1,7 @@
 [gd_scene load_steps=2 format=3 uid="uid://dhttjayvmx0l6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ywxn"]
-size = Vector2(573, 53.5)
+size = Vector2(1920, 184)
 
 [node name="VWall" type="Node2D"]
 
@@ -9,9 +9,10 @@ size = Vector2(573, 53.5)
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Static"]
-position = Vector2(0, -157.5)
+position = Vector2(0, -448)
 shape = SubResource("RectangleShape2D_2ywxn")
+one_way_collision_margin = 128.0
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Static"]
-position = Vector2(0, 160.75)
+position = Vector2(0, 448)
 shape = SubResource("RectangleShape2D_2ywxn")

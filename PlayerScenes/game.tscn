@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://d2xf46d7fn5yo"]
 
-[ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="1_b4k4d"]
+[ext_resource type="PackedScene" uid="uid://ddq5cp76rcna4" path="res://PlayerScenes/player.tscn" id="1_b4k4d"]
 [ext_resource type="Script" path="res://PlayerScripts/game.gd" id="1_bl2av"]
 [ext_resource type="PackedScene" uid="uid://dim6j4a8h3ih6" path="res://PlayerScenes/test_enemy.tscn" id="3_asexy"]
 [ext_resource type="PackedScene" uid="uid://bpq4meyon2s8i" path="res://PlayerScenes/powerup.tscn" id="3_v1b3u"]
