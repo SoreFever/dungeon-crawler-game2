@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bayv80kgrvtdt"]
 
-[ext_resource type="Script" path="res://PlayerScripts/test_door_3.gd" id="1_4mpp5"]
+[ext_resource type="Script" path="res://PlayerScripts/door_left.gd" id="1_4mpp5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b7te1"]
 radius = 52.4976

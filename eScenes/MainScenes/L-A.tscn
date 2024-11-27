@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_00cyt"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_j8inr"]
 [ext_resource type="PackedScene" uid="uid://ddq5cp76rcna4" path="res://PlayerScenes/player.tscn" id="11_kyusw"]
-[ext_resource type="PackedScene" uid="uid://c0kqjlxhirf5v" path="res://PlayerScripts/hud.tscn" id="13_rnvp0"]
+[ext_resource type="PackedScene" uid="uid://c0kqjlxhirf5v" path="res://PlayerScenes/hud.tscn" id="13_rnvp0"]
 [ext_resource type="PackedScene" uid="uid://b3ylhxtwhd8of" path="res://PlayerScenes/door_up.tscn" id="15_qtutp"]
 [ext_resource type="PackedScene" uid="uid://tnb0mrhfhpnx" path="res://eScenes/spawn_manager.tscn" id="15_w5aih"]
 [ext_resource type="PackedScene" uid="uid://bayv80kgrvtdt" path="res://PlayerScenes/door_left.tscn" id="16_y06fy"]
