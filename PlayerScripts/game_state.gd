@@ -18,8 +18,6 @@ var current_level := 1
 var time: float = 0.0;
 var stopped: bool = false;
 
-#Input settings
-
 
 func restart():
 	speed = 400

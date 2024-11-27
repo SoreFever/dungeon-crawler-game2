@@ -36,4 +36,4 @@ func start_remapping(action, button):
 	remapping_in_progress = true
 	action_to_remap = action
 	remapping_button = button
-	button.text = "Press key to bind..."
+	button.find_child("LabelInput").text = "Press key to bind..."
