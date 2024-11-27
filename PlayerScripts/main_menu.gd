@@ -2,7 +2,7 @@ extends Control
 
 
 func _on_play_pressed() -> void:
-	$MenuTheme.stop()
+	AudioManager.music_player_2.stop()
 	AudioManager.music_player.play()
 	get_tree().change_scene_to_file("res://eScenes/MainScenes/main_scene.tscn")
 

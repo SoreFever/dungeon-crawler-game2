@@ -14,12 +14,16 @@ func _create_action_list():
 	for item in action_list.get_children():
 		item.queue_free()
 	
-	for action in InputManager.input_actions.keys():
+	var current_inputs = InputManager.input_actions
+	if len(InputManager.custom_key_bindings) > 0:
+		current_inputs = InputManager.custom_key_bindings
+	
+	for action in current_inputs.keys():
 		var button = input_button_scene.instantiate()
 		var action_label = button.find_child("LabelAction")
 		var input_label = button.find_child("LabelInput")
 		
-		action_label.text = InputManager.input_actions[action]
+		action_label.text = current_inputs[action]
 		
 		var events = InputMap.action_get_events(action)
 		if events.size() > 0:

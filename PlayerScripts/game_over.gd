@@ -30,5 +30,8 @@ func _on_restart_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
+	resume()
 	$GameOverTheme.stop()
-	get_tree().quit()
+	AudioManager.music_player.stop()
+	AudioManager.music_player_2.play()
+	get_tree().change_scene_to_file("res://PlayerScenes/main_menu.tscn")
