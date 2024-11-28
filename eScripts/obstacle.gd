@@ -106,10 +106,8 @@ func normalMove(delta: float) -> void:
 	if (move_and_slide()):
 		var collision = get_last_slide_collision()
 		if collision.get_collider().name == "Player":
-			pass
-			# vector = -vector
-			# to let full audio play, instead of immediate deleting
-			# we disable collision instead
+			vector = -((player.get_global_position() - position).normalized())
+			velocity = knockback * vector
 
 
 func hurt() -> void:
