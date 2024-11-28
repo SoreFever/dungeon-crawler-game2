@@ -131,7 +131,7 @@ text = "Restart"
 
 [node name="quit_button" type="Button" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2
-text = "Quit"
+text = "Main Menu"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -140,6 +140,7 @@ libraries = {
 
 [node name="GameOverTheme" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_n2rc4")
+bus = &"BGM"
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/restart_button" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]

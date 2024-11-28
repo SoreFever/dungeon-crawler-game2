@@ -7,9 +7,9 @@ signal enemies_changed
 @export var vector := Vector2.ZERO
 @export var rotate_speed := 0.0
 @export var corner := 1
-@export var min_speed := 200.0
-@export var max_speed := 200.0
-@export var this_speed := 100.0
+@export var min_speed := 400.0
+@export var max_speed := 400.0
+@export var this_speed := 200.0
 @export var knockback := 300.0
 # set to -1 to invert direction
 # @export var rebound := 1

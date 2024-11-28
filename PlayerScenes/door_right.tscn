@@ -1,13 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://bnb0r7oxgqeem"]
+[gd_scene load_steps=3 format=3 uid="uid://b68cp3xgdv8ku"]
 
-[ext_resource type="Script" path="res://PlayerScripts/test_door_4.gd" id="1_rp6md"]
+[ext_resource type="Script" path="res://PlayerScripts/door_right.gd" id="1_tbkor"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b7te1"]
 radius = 52.4976
 
-[node name="Test_Door" type="Area2D"]
+[node name="Right Door" type="Area2D"]
+position = Vector2(675, 0)
 collision_layer = 4
-script = ExtResource("1_rp6md")
+script = ExtResource("1_tbkor")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_b7te1")

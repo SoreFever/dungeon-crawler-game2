@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://rwv23iayi48d"]
+[gd_scene load_steps=6 format=3 uid="uid://rwv23iayi48d"]
 
 [ext_resource type="Script" path="res://PlayerScripts/main_menu.gd" id="1_grd8c"]
-[ext_resource type="AudioStream" uid="uid://dnsc3j13lt01s" path="res://PlayerAssets/music/Planning.mp3" id="2_3bcrr"]
+[ext_resource type="Shader" path="res://main_scene.gdshader" id="3_57s8v"]
 [ext_resource type="Texture2D" uid="uid://bie7h7lk037hs" path="res://eAssets/logo(1).png" id="3_d0r22"]
 [ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/rooms/Room.png" id="4_5yleq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cnqu1"]
+shader = ExtResource("3_57s8v")
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -13,6 +16,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_grd8c")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Node2D"]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/CanvasLayer"]
+material = SubResource("ShaderMaterial_cnqu1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Node2D/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_5yleq")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="Node2D/CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -378.0
+offset_top = -440.0
+offset_right = 2142.0
+offset_bottom = 740.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_d0r22")
+stretch_mode = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -34,33 +75,23 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Play"
 
+[node name="Controls" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Controls"
+
 [node name="Options" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
-text = "Options"
+text = "Volume
+"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Quit"
 
-[node name="MenuTheme" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("2_3bcrr")
-volume_db = -9.0
-autoplay = true
-bus = &"BGM"
-
-[node name="Logo(1)" type="Sprite2D" parent="."]
-position = Vector2(581, 130)
-scale = Vector2(0.233333, 0.216949)
-texture = ExtResource("3_d0r22")
-
-[node name="Room" type="Sprite2D" parent="."]
-z_index = -30
-position = Vector2(579, 328)
-scale = Vector2(0.679167, 0.607407)
-texture = ExtResource("4_5yleq")
-
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

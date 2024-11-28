@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://c0kqjlxhirf5v"]
+
+[ext_resource type="Script" path="res://PlayerScripts/hud-main.gd" id="1_wn1ro"]
+[ext_resource type="PackedScene" uid="uid://dplt4yw4l3o6i" path="res://PlayerScenes/hearts_container.tscn" id="2_itst4"]
+[ext_resource type="PackedScene" uid="uid://b441mxkpo1vfl" path="res://PlayerScenes/dash_gui.tscn" id="3_hp3o8"]
+[ext_resource type="PackedScene" uid="uid://bx6acxafv8lrp" path="res://PlayerScenes/special_gui.tscn" id="4_khbw1"]
+[ext_resource type="Script" path="res://PlayerScripts/score_label.gd" id="4_vpl3v"]
+[ext_resource type="Script" path="res://PlayerScripts/level_label.gd" id="5_pnqls"]
+[ext_resource type="Shader" path="res://speedrunTimerShader.gdshader" id="8_crmr4"]
+[ext_resource type="Script" path="res://PlayerScripts/speedrun_timer_label.gd" id="9_hgy1r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0k3jr"]
+shader = ExtResource("8_crmr4")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4u6p6"]
+font_size = 34
+
+[node name="HUD" type="Node2D"]
+script = ExtResource("1_wn1ro")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = -935.0
+offset_top = -515.0
+offset_right = -871.0
+offset_bottom = -379.0
+
+[node name="Hearts_Container" parent="VBoxContainer" instance=ExtResource("2_itst4")]
+layout_mode = 2
+
+[node name="Dash_Gui" parent="VBoxContainer" instance=ExtResource("3_hp3o8")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="SpecialGui" parent="VBoxContainer" instance=ExtResource("4_khbw1")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 801.0
+offset_top = -515.0
+offset_right = 935.0
+offset_bottom = -465.0
+grow_horizontal = 0
+
+[node name="score_label" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+text = "SCORE: 0"
+script = ExtResource("4_vpl3v")
+
+[node name="level_label" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+text = "LEVEL: 0"
+script = ExtResource("5_pnqls")
+
+[node name="SpeedrunTimerLabel" type="Label" parent="."]
+material = SubResource("ShaderMaterial_0k3jr")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -81.0
+offset_top = -500.0
+offset_right = 81.0
+offset_bottom = -458.0
+grow_horizontal = 2
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_4u6p6")
+vertical_alignment = 1
+script = ExtResource("9_hgy1r")

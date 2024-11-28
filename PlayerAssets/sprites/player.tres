@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=167 format=3 uid="uid://8hwg5u38pjkq"]
+[gd_resource type="SpriteFrames" load_steps=166 format=3 uid="uid://8hwg5u38pjkq"]
 
 [ext_resource type="Texture2D" uid="uid://fqosvymem2my" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-down.png" id="1_oup7i"]
 [ext_resource type="Texture2D" uid="uid://ca2xvejd67dve" path="res://PlayerAssets/sprites/Character-Base-Topdown/SHEEFT/WITH SWORD/character-topdown-attack-left.png" id="2_pdq8n"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://bd5go3lnwkytl" path="res://PlayerAssets/sprites/Enraged updown dash.png" id="5_tlqch"]
 [ext_resource type="Texture2D" uid="uid://mbkmuorshklb" path="res://PlayerAssets/sprites/Enraged dash.png" id="6_1ekdt"]
 [ext_resource type="Texture2D" uid="uid://cywiia2kj76bm" path="res://PlayerAssets/sprites/Player enraged.png" id="6_2ytfc"]
-[ext_resource type="Texture2D" uid="uid://c7g2kltphwhld" path="res://PlayerAssets/sprites/Enraged up down walk.png" id="7_f4tev"]
 [ext_resource type="Texture2D" uid="uid://dclk8kqe7r7ak" path="res://PlayerAssets/sprites/Enraged walk.png" id="8_8t8nb"]
 [ext_resource type="Texture2D" uid="uid://c3rk6ntddhmxl" path="res://PlayerAssets/sprites/Dash updown.png" id="11_7bnnb"]
 [ext_resource type="Texture2D" uid="uid://b81m46qx1sxsy" path="res://PlayerAssets/sprites/Player Death.png" id="12_1f7fo"]
@@ -225,15 +224,12 @@ atlas = ExtResource("5_4v8xs")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m7b7m"]
-atlas = ExtResource("7_f4tev")
 region = Rect2(0, 0, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7k0bb"]
-atlas = ExtResource("7_f4tev")
 region = Rect2(480, 0, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_12ggm"]
-atlas = ExtResource("7_f4tev")
 region = Rect2(0, 480, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_714sd"]
@@ -245,15 +241,12 @@ atlas = ExtResource("8_8t8nb")
 region = Rect2(480, 0, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xr0hx"]
-atlas = ExtResource("7_f4tev")
 region = Rect2(480, 480, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u3qlp"]
-atlas = ExtResource("7_f4tev")
 region = Rect2(0, 960, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0v0bq"]
-atlas = ExtResource("7_f4tev")
 region = Rect2(480, 960, 480, 480)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xw8l1"]

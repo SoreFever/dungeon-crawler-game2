@@ -1,15 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://bwvvy1ciwfmpj"]
+[gd_scene load_steps=12 format=3 uid="uid://bwvvy1ciwfmpj"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_wnd48"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_4jhx4"]
 [ext_resource type="Texture2D" uid="uid://b3lk0fssps6dn" path="res://assets/rooms/2-Doors-RD.png" id="3_mfjg0"]
-[ext_resource type="Script" path="res://eScripts/camera_2d.gd" id="4_gljvc"]
+[ext_resource type="PackedScene" uid="uid://cu4i3oj73xmvr" path="res://PlayerScenes/door_down.tscn" id="6_brbbw"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_c3mjw"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_seam6"]
-[ext_resource type="PackedScene" uid="uid://ds2ep5qay7h6j" path="res://PlayerScenes/player.tscn" id="11_stf26"]
-[ext_resource type="PackedScene" uid="uid://c0kqjlxhirf5v" path="res://PlayerScripts/hud.tscn" id="11_v417p"]
+[ext_resource type="PackedScene" uid="uid://ddq5cp76rcna4" path="res://PlayerScenes/player.tscn" id="11_stf26"]
+[ext_resource type="PackedScene" uid="uid://c0kqjlxhirf5v" path="res://PlayerScenes/hud.tscn" id="11_v417p"]
 [ext_resource type="PackedScene" uid="uid://tnb0mrhfhpnx" path="res://eScenes/spawn_manager.tscn" id="13_hk38w"]
-[ext_resource type="PackedScene" uid="uid://bnb0r7oxgqeem" path="res://PlayerScenes/test_door_4.tscn" id="15_v7v3f"]
 [ext_resource type="PackedScene" uid="uid://clafve4rtuujh" path="res://PlayerScenes/game_over.tscn" id="16_pt0r4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
@@ -19,54 +18,40 @@ shader = ExtResource("2_4jhx4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
-follow_viewport_enabled = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
 material = SubResource("ShaderMaterial_077v0")
-offset_left = -1156.0
-offset_top = -707.0
-offset_right = 1140.0
-offset_bottom = 601.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
-offset_left = -359.0
-offset_top = -194.0
-offset_right = 2529.0
-offset_bottom = 1366.0
-scale = Vector2(0.25, 0.25)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_mfjg0")
-expand_mode = 1
+stretch_mode = 3
 
 [node name="Camera2D" type="Camera2D" parent="."]
-ignore_rotation = false
-zoom = Vector2(2, 2)
-script = ExtResource("4_gljvc")
 
 [node name="VWall" parent="." instance=ExtResource("9_c3mjw")]
 
 [node name="HWall" parent="." instance=ExtResource("10_seam6")]
 
 [node name="Player" parent="." instance=ExtResource("11_stf26")]
-position = Vector2(265, -3)
-scale = Vector2(2, 2)
+position = Vector2(623, 0)
 
-[node name="Test_Door" parent="." instance=ExtResource("15_v7v3f")]
-position = Vector2(0, 154)
+[node name="Down Door" parent="." instance=ExtResource("6_brbbw")]
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="."]
-follow_viewport_enabled = true
 
 [node name="PauseMenu" parent="CanvasLayer2" instance=ExtResource("1_wnd48")]
-offset_left = -576.0
-offset_top = -324.0
-offset_right = -576.0
-offset_bottom = -324.0
 
 [node name="GameOver" parent="CanvasLayer2" instance=ExtResource("16_pt0r4")]
-offset_left = -576.0
-offset_top = -324.0
-offset_right = -576.0
-offset_bottom = -324.0
 
 [node name="SpawnManager" parent="." instance=ExtResource("13_hk38w")]
 
