@@ -1,9 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://b3ylhxtwhd8of"]
+[gd_scene load_steps=6 format=3 uid="uid://b3ylhxtwhd8of"]
 
 [ext_resource type="Script" path="res://PlayerScripts/door_top.gd" id="1_tis7k"]
+[ext_resource type="Texture2D" uid="uid://corvtla81ij6c" path="res://assets/door.png" id="2_ouohx"]
+[ext_resource type="Shader" path="res://PlayerScenes/door_outline.gdshader" id="2_ug1r4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b7te1"]
 radius = 52.4976
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wusqp"]
+shader = ExtResource("2_ug1r4")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 2
+shader_parameter/inside = true
+shader_parameter/add_margins = true
 
 [node name="Up Door" type="Area2D"]
 position = Vector2(0, -355)
@@ -12,6 +22,25 @@ script = ExtResource("1_tis7k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_b7te1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Door" type="TextureRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_wusqp")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -480.0
+offset_right = 100.0
+offset_bottom = -344.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 0)
+texture = ExtResource("2_ouohx")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

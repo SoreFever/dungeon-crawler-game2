@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccel5whlsccep"
-path="res://.godot/imported/2-Doors-RL.png-bad900b4994f5792a1f4a84255aeb8dc.ctex"
+uid="uid://corvtla81ij6c"
+path="res://.godot/imported/door.png-b71998044d513d047c9b0091ee4a07ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/2-Doors-RL.png"
-dest_files=["res://.godot/imported/2-Doors-RL.png-bad900b4994f5792a1f4a84255aeb8dc.ctex"]
+source_file="res://assets/door.png"
+dest_files=["res://.godot/imported/door.png-b71998044d513d047c9b0091ee4a07ff.ctex"]
 
 [params]
 
