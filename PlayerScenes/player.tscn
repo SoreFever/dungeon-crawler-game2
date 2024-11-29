@@ -2523,7 +2523,6 @@ wait_time = 2.0
 [node name="can_hurt_timer" type="Timer" parent="."]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-active = false
 libraries = {
 "": SubResource("AnimationLibrary_mgjxg")
 }
