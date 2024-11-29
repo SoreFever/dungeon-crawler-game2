@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://b1j28x0pq7lce"]
+[gd_scene load_steps=13 format=3 uid="uid://b1j28x0pq7lce"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_hop8w"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_2dxf0"]
-[ext_resource type="Texture2D" uid="uid://qnqfhjosrwqd" path="res://assets/rooms/2-Doors-DL.png" id="3_33coe"]
+[ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/Room.png" id="2_rkijm"]
+[ext_resource type="Texture2D" uid="uid://dusrvjh3e7cfo" path="res://assets/door-closed.png" id="3_8tw3q"]
 [ext_resource type="PackedScene" uid="uid://cu4i3oj73xmvr" path="res://PlayerScenes/door_down.tscn" id="6_4vy4w"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_fmq1n"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_kcb5c"]
@@ -34,8 +35,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_33coe")
+texture = ExtResource("2_rkijm")
 stretch_mode = 3
+
+[node name="ClosedDoor" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -900.0
+offset_right = -700.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5708
+pivot_offset = Vector2(100, 0)
+texture = ExtResource("3_8tw3q")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

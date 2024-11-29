@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://PlayerScripts/main_menu.gd" id="1_grd8c"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="3_57s8v"]
 [ext_resource type="Texture2D" uid="uid://bie7h7lk037hs" path="res://eAssets/logo(1).png" id="3_d0r22"]
-[ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/rooms/Room.png" id="4_5yleq"]
+[ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/Room.png" id="4_5yleq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cnqu1"]
 shader = ExtResource("3_57s8v")
