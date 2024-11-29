@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_6tjx0"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_1gkxq"]
+[ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/Room.png" id="2_adlcb"]
 [ext_resource type="Texture2D" uid="uid://dusrvjh3e7cfo" path="res://assets/door-closed.png" id="3_leonk"]
-[ext_resource type="Texture2D" uid="uid://dadbh83f7lqyi" path="res://assets/rooms/3-Doors-URL.png" id="3_qi3qc"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_wrm34"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_ddoky"]
 [ext_resource type="PackedScene" uid="uid://ddq5cp76rcna4" path="res://PlayerScenes/player.tscn" id="11_htyf6"]
@@ -35,7 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_qi3qc")
+texture = ExtResource("2_adlcb")
 stretch_mode = 3
 
 [node name="ClosedDoor" type="TextureRect" parent="CanvasLayer"]
@@ -62,9 +62,9 @@ texture = ExtResource("3_leonk")
 [node name="Player" parent="." instance=ExtResource("11_htyf6")]
 position = Vector2(623, 0)
 
-[node name="Test_Door2" parent="." instance=ExtResource("15_dhcn6")]
+[node name="Up Door" parent="." instance=ExtResource("15_dhcn6")]
 
-[node name="Test_Door" parent="." instance=ExtResource("16_gjmql")]
+[node name="Left Door" parent="." instance=ExtResource("16_gjmql")]
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="."]
 

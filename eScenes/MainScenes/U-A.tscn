@@ -1,9 +1,9 @@
 [gd_scene load_steps=15 format=3 uid="uid://dv0ib66vptsld"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_uj6ys"]
+[ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/Room.png" id="2_ndfei"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_os534"]
 [ext_resource type="Texture2D" uid="uid://dusrvjh3e7cfo" path="res://assets/door-closed.png" id="3_d4adq"]
-[ext_resource type="Texture2D" uid="uid://cogd2tmlymhka" path="res://assets/rooms/4-Doors.png" id="3_s3syu"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="8_e1v6j"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="9_1a2y7"]
 [ext_resource type="PackedScene" uid="uid://ddq5cp76rcna4" path="res://PlayerScenes/player.tscn" id="10_i1jly"]
@@ -36,7 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_s3syu")
+texture = ExtResource("2_ndfei")
 stretch_mode = 3
 
 [node name="ClosedDoor" type="TextureRect" parent="CanvasLayer"]
