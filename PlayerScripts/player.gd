@@ -104,20 +104,36 @@ func dash_check(input_direction: Vector2):
 
 func move_check():
 	if dashing:
-		if velocity.y < 0:
-			state_machine.travel("dash_up")
-			last_direction = "up"
-		if velocity.y > 0:
-			state_machine.travel("dash_down")
-			last_direction = "down"
-		if velocity.x > 0:
-			state_machine.travel("dash_right")
-			last_direction = "right"
-		if velocity.x < 0:
-			state_machine.travel("dash_left")
-			last_direction = "left"
-		if velocity.x == 0 and velocity.y == 0:
-			state_machine.travel("idle_"+last_direction)
+		if on_second_wind:
+			if velocity.y < 0:
+				state_machine.travel("bdash_up")
+				last_direction = "up"
+			if velocity.y > 0:
+				state_machine.travel("bdash_down")
+				last_direction = "down"
+			if velocity.x > 0:
+				state_machine.travel("bdash_right")
+				last_direction = "right"
+			if velocity.x < 0:
+				state_machine.travel("bdash_left")
+				last_direction = "left"
+			if velocity.x == 0 and velocity.y == 0:
+				state_machine.travel("bidle_"+last_direction)
+		else:
+			if velocity.y < 0:
+				state_machine.travel("dash_up")
+				last_direction = "up"
+			if velocity.y > 0:
+				state_machine.travel("dash_down")
+				last_direction = "down"
+			if velocity.x > 0:
+				state_machine.travel("dash_right")
+				last_direction = "right"
+			if velocity.x < 0:
+				state_machine.travel("dash_left")
+				last_direction = "left"
+			if velocity.x == 0 and velocity.y == 0:
+				state_machine.travel("idle_"+last_direction)
 	elif on_second_wind:
 		if velocity.y < 0:
 			state_machine.travel("bwalk_up")
