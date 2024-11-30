@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://bimpeptxowu1l"]
+[gd_scene load_steps=16 format=3 uid="uid://bimpeptxowu1l"]
 
 [ext_resource type="PackedScene" uid="uid://x28fjyl5oo8e" path="res://PlayerScenes/pause_menu.tscn" id="1_ll1ai"]
 [ext_resource type="Shader" path="res://main_scene.gdshader" id="2_6ahvl"]
 [ext_resource type="Texture2D" uid="uid://dx2nxq476jg4o" path="res://assets/Room.png" id="2_yeso0"]
 [ext_resource type="Texture2D" uid="uid://dusrvjh3e7cfo" path="res://assets/door-closed.png" id="3_bq6ex"]
+[ext_resource type="Texture2D" uid="uid://bgfayxgk2q55y" path="res://eAssets/BQ39dt.png" id="4_tea06"]
 [ext_resource type="PackedScene" uid="uid://dhttjayvmx0l6" path="res://v_wall.tscn" id="9_dcbes"]
 [ext_resource type="PackedScene" uid="uid://dbmjtijkf287r" path="res://h_wall.tscn" id="10_iblq5"]
 [ext_resource type="PackedScene" uid="uid://c0kqjlxhirf5v" path="res://PlayerScenes/hud.tscn" id="11_j6i2r"]
@@ -14,6 +15,21 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_077v0"]
 shader = ExtResource("2_6ahvl")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7l0k"]
+atlas = ExtResource("4_tea06")
+region = Rect2(165, 0, 33, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3dxs0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7l0k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MainScene" type="Node2D"]
 
@@ -52,6 +68,10 @@ grow_vertical = 2
 rotation = -1.5708
 pivot_offset = Vector2(100, 0)
 texture = ExtResource("3_bq6ex")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer"]
+position = Vector2(1357, 555)
+sprite_frames = SubResource("SpriteFrames_3dxs0")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
