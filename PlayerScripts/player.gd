@@ -58,18 +58,33 @@ func get_input():
 	# Prevents animations from playing until hurt animation is done
 	
 	if Input.is_action_just_pressed("attack") and can_attack:
-		can_attack = false
-		$can_attack_timer.start()
-		state_machine.travel("attack_"+last_direction)
-		attack_sound.play()
-		return
+		if on_second_wind:
+			can_attack = false
+			$can_attack_timer.start()
+			state_machine.travel("battack_"+last_direction)
+			attack_sound.play()
+			return
+		else:
+			can_attack = false
+			$can_attack_timer.start()
+			state_machine.travel("attack_"+last_direction)
+			attack_sound.play()
+			return
 	if Input.is_action_just_pressed("special") and can_special:
-		can_special = false
-		specialChanged.emit(can_special)
-		$can_special_timer.start()
-		state_machine.travel("special_"+last_direction)
-		special_sound.play()
-		return
+		if on_second_wind:
+			can_special = false
+			specialChanged.emit(can_special)
+			$can_special_timer.start()
+			state_machine.travel("bspecial_"+last_direction)
+			special_sound.play()
+			return
+		else:
+			can_special = false
+			specialChanged.emit(can_special)
+			$can_special_timer.start()
+			state_machine.travel("special_"+last_direction)
+			special_sound.play()
+			return
 	if !is_hurt:
 		move_check()
 
