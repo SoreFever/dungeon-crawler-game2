@@ -14,10 +14,10 @@ shader = ExtResource("2_kapqq")
 shader_parameter/hit_opacity = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e5rp0"]
-size = Vector2(12, 68)
+size = Vector2(12, 82)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpqve"]
-radius = 26.0768
+radius = 41.6083
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ule4q"]
 size = Vector2(10, 17)
